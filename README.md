@@ -9,20 +9,19 @@ Thèmes Keycloak complets (login, email, account, admin). Un thème prend ses va
 
 Thèmes prévus :
 
-1. un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui) ;
-2. un thème basé sur `aucoin-ui`, design system Lit + Web Awesome alimenté par
-   [aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens)
-   ([ADR-002](docs/adr/002-source-visuelle-aucoin.md), [ADR-003](docs/adr/003-ordre-des-themes.md)).
+- un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui) ;
+- un thème Aucoin.
 
-Reste à décider : la technique des thèmes (natif Keycloak ou Keycloakify).
+Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Restent à décider : la source
+visuelle du thème Aucoin, et la forme sous laquelle un thème entre dans l'image (JAR ou dossier).
 
 Aucun thème n'existe encore.
 
-| Dossier     | Contenu                                                     |
-| ----------- | ----------------------------------------------------------- |
-| `themes/`   | Thèmes, organisation fixée par la décision sur la technique |
-| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md)              |
-| `.claude/`  | Agents, skills et permissions de l'IA                       |
+| Dossier     | Contenu                                        |
+| ----------- | ---------------------------------------------- |
+| `themes/`   | Thèmes natifs Keycloak, un dossier par thème   |
+| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md) |
+| `.claude/`  | Agents, skills et permissions de l'IA          |
 
 Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 
