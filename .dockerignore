@@ -1,0 +1,4 @@
+*
+!Dockerfile
+!providers/
+providers/.gitkeep
