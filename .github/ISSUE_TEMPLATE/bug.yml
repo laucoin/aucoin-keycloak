@@ -1,0 +1,54 @@
+name: "🐛 Bug"
+description: Une page mal affichée, un parcours cassé ou une règle non respectée
+title: "🐛 bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "🔄 Comportement observé vs attendu"
+      value: |
+        - **Observé** :
+        - **Attendu** :
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: "🎨 Thème et version"
+      placeholder: "ex. sgdf 0.3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: keycloak
+    attributes:
+      label: "🔑 Version de Keycloak"
+      placeholder: "ex. 26.8.2"
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: "📄 Page"
+      placeholder: "ex. login / mot de passe oublié"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: "🌐 Navigateur et appareil"
+      placeholder: "ex. Safari iOS 20, mode sombre"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "📸 Captures d'écran"
+      placeholder: "Glissez ou collez vos captures ici..."
+    validations:
+      required: false

@@ -1,0 +1,162 @@
+# Aucoin Keycloak
+
+[![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white)](https://www.keycloak.org)
+
+## Ce dépôt 📖
+
+Thèmes Keycloak complets (login, email, account, admin). Un thème prend ses valeurs visuelles d'une source externe
+épinglée sur un tag ; il ne définit ni couleur, ni typographie, ni composant.
+
+Thèmes prévus :
+
+- un thème basé sur [aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens) ;
+- un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui).
+
+Restent à décider : la technique des thèmes (natif Keycloak ou Keycloakify), et pour le thème Aucoin, jetons en direct
+ou design system web components entre les deux.
+
+Aucun thème n'existe encore.
+
+| Dossier     | Contenu                                                     |
+| ----------- | ----------------------------------------------------------- |
+| `themes/`   | Thèmes, organisation fixée par la décision sur la technique |
+| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md)              |
+| `.claude/`  | Agents, skills et permissions de l'IA                       |
+
+Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
+
+## Comment l'utiliser ? ⚙️
+
+### Prérequis pour contribuer
+
+- [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
+  [pnpm](https://pnpm.io/installation)
+- [Docker](https://docs.docker.com/get-docker/) pour lancer Keycloak en local
+
+#### Versions supportées
+
+| Outil    | Version                             | Politique                                 |
+| -------- | ----------------------------------- | ----------------------------------------- |
+| Node     | Celle de [`.nvmrc`](.nvmrc)         | LTS seulement, montée par une PR dédiée   |
+| Keycloak | Celle de [`Dockerfile`](Dockerfile) | Dernière stable, montée par une PR dédiée |
+
+### Installer
+
+1. Cloner ce dépôt avec :
+   ```shell
+   git clone git@github.com:laucoin/aucoin-keycloak.git
+   ```
+2. Se placer dans le répertoire du projet
+   ```shell
+   cd aucoin-keycloak/
+   ```
+3. Installer Node et les dépendances
+   ```shell
+   nvm install && npm install --global pnpm && pnpm install
+   ```
+4. Créer le fichier de variables locales, puis y choisir les mots de passe
+   ```shell
+   cp .env.example .env
+   ```
+5. Activer les hooks git : message de commit en Conventional Commits, confirmation avant un push sur `main`, un push
+   forcé ou une suppression de branche
+   ```shell
+   git config core.hooksPath .githooks
+   ```
+
+### Lancer Keycloak en local
+
+```shell
+docker compose up
+```
+
+Keycloak sur PostgreSQL, données dans `data/` (jamais commité ; le supprimer repart d'une base vide). Console d'admin
+sur [localhost:8080](http://localhost:8080), identifiants de `.env`. Le dossier `themes/` est monté sans cache : une
+modification se voit en rechargeant la page. L'image locale est construite depuis le même [`Dockerfile`](Dockerfile) que
+l'image publiée.
+
+Les identifiants d'admin de `.env` ne servent qu'à la création de la base : après un changement, supprimer `data/`.
+
+Vérifier que l'image construite démarre, comme le fait la CI :
+
+```shell
+./build-image.sh aucoin-keycloak
+```
+
+### Utiliser en remote
+
+Deux possibilités, selon qu'on déploie son propre Keycloak ou qu'on ajoute les thèmes à un Keycloak existant.
+
+| Possibilité    | Pour qui                                         | Montées de Keycloak                          |
+| -------------- | ------------------------------------------------ | -------------------------------------------- |
+| Image Docker   | Un Keycloak déployé à partir de ce dépôt         | Suivies ici : Dependabot, image reconstruite |
+| JAR des thèmes | Un Keycloak existant, géré par quelqu'un d'autre | À la charge de l'exploitant de ce Keycloak   |
+
+Dans les deux cas, le thème se choisit ensuite par realm : console d'admin, _Realm settings_ > _Themes_.
+
+#### Image Docker
+
+Image publiée sur GHCR (package à rendre public par le propriétaire du dépôt), à épingler sur `X.Y.Z-kc<keycloak>`, le
+seul tag qui ne bouge jamais. Pour l'essayer :
+
+```shell
+docker run -p 8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=<mot de passe> \
+	ghcr.io/laucoin/aucoin-keycloak:X.Y.Z start-dev
+```
+
+En production : `start`, avec nom d'hôte, HTTPS et base de données, voir la
+[documentation Keycloak](https://www.keycloak.org/server/containers).
+
+| Tag d'image          | Contenu                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| `X.Y.Z`              | Version `X.Y.Z` du dépôt, suit les correctifs de Keycloak          |
+| `X.Y.Z-kc<keycloak>` | Version `X.Y.Z` du dépôt sur une version précise de Keycloak, fixe |
+| `latest`             | Dernière version du dépôt                                          |
+| `main`, `main-kc<…>` | État courant de `main`, pour tester avant une version              |
+
+Dependabot propose chaque nouvelle version de Keycloak dans une PR ; une fois fusionnée à la main, la dernière version
+du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
+
+#### JAR des thèmes
+
+> [!NOTE] Le JAR sera publié avec chaque version dès le premier thème.
+
+1. Télécharger le JAR de la version voulue dans les assets de sa
+   [release](https://github.com/laucoin/aucoin-keycloak/releases), en vérifiant que la version de Keycloak visée est
+   celle du serveur (tag d'image `X.Y.Z-kc<keycloak>` correspondant).
+2. Le copier dans `/opt/keycloak/providers/` du Keycloak.
+3. Reconstruire puis redémarrer Keycloak : `kc.sh build` (inutile en `start-dev` ou sans `--optimized`), puis
+   `kc.sh start`.
+
+## Contribuer 💻
+
+La branche `main` contient la dernière version des thèmes. Chaque version publiée porte un tag `X.Y.Z`, sans préfixe.
+
+> [!WARNING] Tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une pull
+> request.
+
+| Élément | Nommage                                                                    | Exemple                                  |
+| ------- | -------------------------------------------------------------------------- | ---------------------------------------- |
+| Branche | `<pseudo>/<type>/<n° issue>`                                               | `laucoin/feat/4`                         |
+| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue  | `feat(#4): habille la page de connexion` |
+| PR      | Vers `main`, avec le niveau de version attendu (majeur, mineur, correctif) |                                          |
+| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé après la fusion     | `0.1.0`                                  |
+
+| Changement                                                  | Version   |
+| ----------------------------------------------------------- | --------- |
+| Thème ou clé de message retiré, version Keycloak abandonnée | Majeure   |
+| Thème, type ou page ajouté                                  | Mineure   |
+| Correction visuelle                                         | Correctif |
+
+- Issues et pull requests suivent les gabarits de [`.github/`](.github).
+
+## Contributeurs 🧑‍💻
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://doc.laucoin.fr/resume"><img src="https://avatars.githubusercontent.com/u/31480129?v=4?s=100" width="100px;" alt="Luc AUCOIN"/><br /><sub><b>Luc AUCOIN</b></sub></a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://claude.ai"><img src="https://github.com/anthropics.png" width="100px;" alt="Claude"/><br /><sub><b>Claude</b></sub></a><br />un ami fidèle</td>
+    </tr>
+  </tbody>
+</table>
