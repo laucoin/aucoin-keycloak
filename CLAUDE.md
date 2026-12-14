@@ -3,20 +3,17 @@
 Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A theme takes its visual values from an
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
-Planned themes, in this order (ADR-003): one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web
-Awesome web components), then one based on `aucoin-ui`, a Lit + Web Awesome design system fed by
-`laucoin/aucoin-design-tokens` (ADR-002). No theme exists yet.
+Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
+and an Aucoin theme. Themes are native Keycloak themes, not Keycloakify (ADR-002). No theme exists yet.
 
 ## Open decisions
 
 Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
 
-- Theme technique: native Keycloak themes or Keycloakify.
-
-Placeholders until the theme technique is decided: `compose.yaml` mounts `themes/` as native theme folders, and
-`providers/` stays empty. That decision brings the theme build and the JAR published with each version. Constraint: the
-release rebuild (`image.yml`) only checks out the tag and runs `docker build`, so the theme build must run inside
-`docker build` for a rebuilt `X.Y.Z` to hold its themes.
+- Visual source of the Aucoin theme: `laucoin/aucoin-design-tokens` or a design system built on it.
+- How a theme reaches the image: JAR in `providers/` or theme folder. Constraint: the release rebuild (`image.yml`) only
+  checks out the tag and runs `docker build`, so the theme build runs inside `docker build` for a rebuilt `X.Y.Z` to
+  hold its themes.
 
 ## Languages
 
@@ -33,7 +30,7 @@ release rebuild (`image.yml`) only checks out the tag and runs `docker build`, s
 
 | Path           | Content                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------- |
-| `themes/`      | Themes, layout set by the theme technique decision                                       |
+| `themes/`      | Native Keycloak themes, one folder per theme                                             |
 | `docs/adr/`    | One decision per file, `NNN-title.md`, in French                                         |
 | `Dockerfile`   | The published image: Keycloak version pinned in `FROM`, `providers/` copied in           |
 | `providers/`   | Theme JARs put into the image, built, never committed                                    |
