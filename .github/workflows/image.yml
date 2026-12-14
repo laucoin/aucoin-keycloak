@@ -22,7 +22,7 @@ jobs:
     if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: keycloak
         run: |
           KEYCLOAK=$(sed -n "$KEYCLOAK_VERSION" Dockerfile)
@@ -39,7 +39,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: cp build-image.sh "$RUNNER_TEMP/"
