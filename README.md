@@ -9,11 +9,12 @@ Thèmes Keycloak complets (login, email, account, admin). Un thème prend ses va
 
 Thèmes prévus :
 
-- un thème basé sur [aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens) ;
-- un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui).
+1. un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui) ;
+2. un thème basé sur `aucoin-ui`, design system Lit + Web Awesome alimenté par
+   [aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens)
+   ([ADR-002](docs/adr/002-source-visuelle-aucoin.md), [ADR-003](docs/adr/003-ordre-des-themes.md)).
 
-Restent à décider : la technique des thèmes (natif Keycloak ou Keycloakify), et pour le thème Aucoin, jetons en direct
-ou design system web components entre les deux.
+Reste à décider : la technique des thèmes (natif Keycloak ou Keycloakify).
 
 Aucun thème n'existe encore.
 
