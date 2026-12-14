@@ -1,0 +1,157 @@
+# CLAUDE.md
+
+Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A theme takes its visual values from an
+external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
+
+Planned themes: one based on `laucoin/aucoin-design-tokens`, one based on `sgdf-ui`
+(`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components). No theme exists yet.
+
+## Open decisions
+
+Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
+
+- Theme technique: native Keycloak themes or Keycloakify.
+- Aucoin theme: `aucoin-design-tokens` used directly, or through a web component design system in between, built now or
+  later.
+- Order of the two themes.
+
+Placeholders until the theme technique is decided: `compose.yaml` mounts `themes/` as native theme folders, and
+`providers/` stays empty. That decision brings the theme build and the JAR published with each version. Constraint: the
+release rebuild (`image.yml`) only checks out the tag and runs `docker build`, so the theme build must run inside
+`docker build` for a rebuilt `X.Y.Z` to hold its themes.
+
+## Languages
+
+| What                                                          | Language |
+| ------------------------------------------------------------- | -------- |
+| Theme names, files, CSS classes, identifiers                  | English  |
+| Anything read by an AI: CLAUDE.md, skills, agents, prompts    | English  |
+| Talking with the user                                         | French   |
+| README, ADRs, issues, PRs, commit summaries, the few comments | French   |
+| Keycloak messages: `messages_fr.properties` first             | French   |
+| Technical terms inside French text (commit, theme, PR…)       | English  |
+
+## Structure
+
+| Path           | Content                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `themes/`      | Themes, layout set by the theme technique decision                                       |
+| `docs/adr/`    | One decision per file, `NNN-title.md`, in French                                         |
+| `Dockerfile`   | The published image: Keycloak version pinned in `FROM`, `providers/` copied in           |
+| `providers/`   | Theme JARs put into the image, built, never committed                                    |
+| `compose.yaml` | Local Keycloak built from `Dockerfile` on PostgreSQL, `themes/` mounted, theme cache off |
+| `data/`        | Local PostgreSQL data, never committed                                                   |
+| `.env.example` | Local variables of `compose.yaml`, copied to `.env` (never committed)                    |
+| `.claude/`     | Agents, skills and permissions of this repository                                        |
+
+## Keycloak rules
+
+- Override the least: what Keycloak offers (theme properties, CSS, message keys) before rewriting a page. Every
+  rewritten or copied upstream page is listed in the theme's `README.md` with the Keycloak version it comes from.
+- Emails: no JavaScript, no web component.
+- No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source.
+- Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
+  focus visible, WCAG 2.2 AA in light and dark (no tool checks it: ratios are computed and given in the PR). Exception:
+  a gap inherited from Keycloak that properties, CSS or messages cannot fix is listed in the theme's `README.md` with
+  its criterion and the upstream Keycloak issue; a gap the theme introduces is a blocker.
+- Every label is a Keycloak message key; a new key exists in French and English.
+- Keycloak version pinned only in the `FROM` of `Dockerfile`: local and remote run the same image. A bump is a dedicated
+  PR (`upgrade-keycloak` skill).
+
+## Versions
+
+- Semver tags `X.Y.Z`, without a `v` prefix, set by the user only.
+- Major: a theme or message key removed, or a Keycloak version dropped. Minor: a theme, type or page added. Patch: a
+  visual fix.
+- Every PR says which bump it calls for.
+- Image `ghcr.io/laucoin/aucoin-keycloak`, published by `.github/workflows/image.yml`, never by hand:
+  - each push on `main`: `main` and `main-kc<keycloak>`;
+  - each tag: `X.Y.Z`, `X.Y.Z-kc<keycloak>` and `latest` for the highest version;
+  - each push on `main` while the highest `X.Y.Z` has no image on the current Keycloak: it is rebuilt on it, without a
+    new tag (a Keycloak bump, or a retry after a failed run).
+- Keycloak, PostgreSQL, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never an
+  automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below.
+
+## Way of working
+
+Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then `deliver-issue`.
+
+- Epic = one theme (or one cross-theme change); story = one theme type or one coherent group of pages, 200 to 400 lines
+  excluding generated files; task = one commit, a checkbox in its story. A small fix is a single issue.
+- The AI proposes the epic, then each story; the user validates each one before any code.
+- One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `claude`
+  for the AI (`claude/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one
+  PR into `main` titled like a commit, `<type>(#<issue>): <summary in French>`
+  (`feat(#4): habille la page de connexion`), whose summary starts with `Closes #<issue>`. No stacked PRs.
+- Conventional Commits with the issue number: `feat(#15): …`, plus the task number: `feat(#15-2): …`. At most 5 commits
+  per PR, each one builds. Review feedback fixes the faulty commit (`git commit --fixup`, then
+  `git rebase --autosquash main`).
+- Visual source upgrades and theme changes in separate commits.
+- `.github/` templates for PRs, epics, stories and bugs; never an improvised format.
+- Design: the AI proposes and takes initiative; the `ui-designer` and `keycloak` agents challenge every change before it
+  is written. Implementation: what the issue requires, nothing more.
+- The AI refuses "everything at once" and brings the user back to one issue at a time.
+
+| Agent         | Use                                                                               |
+| ------------- | --------------------------------------------------------------------------------- |
+| `ui-designer` | Challenges the mapping of the visual source, accessibility and messages of a page |
+| `keycloak`    | Challenges every override and its cost at the next Keycloak upgrade               |
+| `reviewer`    | Fresh-context review of a diff, from `review-code`                                |
+
+Skills: `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code`, `write-adr`,
+`upgrade-keycloak`.
+
+## Expected code
+
+Dumb code: the simplest thing that works, readable by someone who did not write it. KISS, YAGNI.
+
+- Keycloak and the visual source first; a custom template, script or build step only when neither fits.
+- No magic values, no dead code, no commented-out code, zero comments outside the allowed French ones.
+- No third-party script or font loaded from a CDN: everything is served by Keycloak.
+
+## Review before PR
+
+1. Automated checks, blocking: `pnpm format:check`, and `./build-image.sh <tag>` (builds the image, checks Keycloak
+   starts) when `Dockerfile`, `providers/` or the theme build changes.
+2. Every touched page tried in the local Keycloak (`docker compose up`), light and dark, keyboard only.
+3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
+4. Epic flagged "attack surface" (sign-in, registration, credentials, account): `/security-review` on the diff.
+
+## Setup
+
+- Node through NVM (`.nvmrc`), pnpm installed globally (it then follows `packageManager`), Docker for the local
+  Keycloak.
+- Line length: 120 everywhere, set once in `.editorconfig` and mirrored by Prettier (`proseWrap: always` for Markdown);
+  only tables may exceed it. Tabs, except YAML whose specification forbids them.
+- Markdown, YAML and JSON formatted by Prettier: `pnpm format`; the `pre-commit` hook runs `prettier --check` on staged
+  files.
+- `git config core.hooksPath .githooks`: enables the hooks. `commit-msg` enforces Conventional Commits and fills
+  `<type>(#<issue>)` from the branch name; `pre-push` asks for confirmation before pushing to `main`, force pushing
+  (except on `claude/` branches) or deleting a remote branch or tag, and aborts without a terminal.
+
+## AI permissions
+
+Allowed without asking: create, edit, move and close issues and sub-issues; create `claude/` branches, write code,
+commit and push on them, force push with `--force-with-lease` on them only (never `main`, a user's branch or a tag);
+open and update pull requests; answer and resolve review threads; read `laucoin/aucoin-design-tokens`,
+`laucoin/aucoin-habitat` and `sgdf-ui` for reference.
+
+Forbidden, unless the user asks explicitly in the conversation:
+
+- Reading or writing outside this repository on the local machine.
+- Merging a pull request.
+- Changing repository settings (branches, rules, merge options, secrets, webhooks): say what to change, the user does
+  it.
+- Writing to any other repository.
+- Touching the user's account settings (GitHub, GitLab, IdP, any service).
+- Creating, editing, moving or deleting a release or a tag.
+
+`.claude/settings.json` enforces what a tool can block; this section is the rule for the rest.
+
+## Forbidden
+
+- Pushing to `main` outside a PR.
+- Rewriting a Keycloak page that properties, CSS or messages could handle.
+- Settling an open decision without the user.
+- Adding a dependency, theme or abstraction for an assumed need.
+- Committing a secret or `.env`; `.env.example` lists the variables and leaves every password empty, even local ones.

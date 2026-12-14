@@ -1,0 +1,14 @@
+{
+	"printWidth": 120,
+	"useTabs": true,
+	"proseWrap": "always",
+	"overrides": [
+		{
+			"files": ["*.yml", "*.yaml"],
+			"options": {
+				"useTabs": false,
+				"tabWidth": 2
+			}
+		}
+	]
+}

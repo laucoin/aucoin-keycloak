@@ -1,0 +1,94 @@
+name: "🗺️ Epic"
+description: Un thème complet, ou un changement commun à plusieurs thèmes, avant ses stories
+title: "🗺️ epic: "
+labels: ["epic"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: "🎯 But"
+      description: Ce que gagne l'utilisateur final, en une ou deux phrases.
+      placeholder: "Un bénévole se connecte avec un écran aux couleurs de sgdf-ui."
+    validations:
+      required: true
+
+  - type: textarea
+    id: design-system
+    attributes:
+      label: "🎨 Thème et source visuelle"
+      description: Nom du thème, source visuelle (jetons ou design system) et tag épinglé.
+      value: |
+        - Thème :
+        - Source visuelle :
+        - Tag :
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: types
+    attributes:
+      label: "🧱 Types de thème couverts"
+      options:
+        - label: "login"
+        - label: "email"
+        - label: "account"
+        - label: "admin"
+
+  - type: textarea
+    id: pages
+    attributes:
+      label: "📄 Pages"
+      description: Les pages de chaque type couvertes par l'epic.
+      value: |
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: "📚 Doc et ADR à écrire"
+      value: |
+        -
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: attack-surface
+    attributes:
+      label: "🛡️ Surface d'attaque"
+      description: "Connexion, inscription, identifiants, compte"
+      options:
+        - label:
+            "Cette epic touche une page de connexion, d'inscription, d'identifiants ou de compte : revue de sécurité
+            avant la dernière fusion"
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### 🧩 Stories : sous-issues de cette epic, label `story`
+
+  - type: checkboxes
+    id: definition-of-ready
+    attributes:
+      label: "🚦 Définition de prêt"
+      options:
+        - label: "Epic validée : but, thème, source visuelle, types, pages"
+        - label: "Toutes les stories rédigées et validées"
+        - label: "Critères d'acceptation testables, en given / when / then"
+        - label: "États et erreurs prévus"
+        - label: "Doc et ADR à écrire identifiés"
+        - label: "Plus aucune question ouverte"
+
+  - type: checkboxes
+    id: definition-of-done
+    attributes:
+      label: "🏁 Définition de terminé"
+      options:
+        - label: "Chaque story : critères d'acceptation verts, PR relue"
+        - label: "Contrôles automatiques et relecture IA sans blocage ni nit"
+        - label: "Toutes les pages testées en clair et en sombre, au clavier seul"
+        - label: "L'utilisateur a essayé le thème"
+        - label: "Doc et ADR à jour"
+        - label: "Si surface d'attaque : revue de sécurité sans blocage"

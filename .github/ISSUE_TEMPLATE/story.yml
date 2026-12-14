@@ -1,0 +1,77 @@
+name: "🧩 Story"
+description: Un type de thème ou un groupe de pages cohérent, utilisable seul dans Keycloak
+title: "🧩 story: "
+labels: ["story"]
+body:
+  - type: input
+    id: epic
+    attributes:
+      label: "🗺️ Epic"
+      description: Vide pour une issue seule.
+      placeholder: "#12"
+    validations:
+      required: false
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "🎯 But"
+      placeholder: "En tant qu'utilisateur, je veux ... afin de ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pages
+    attributes:
+      label: "📄 Pages concernées"
+      description: Type de thème et pages, pages Keycloak éventuellement réécrites.
+      value: |
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "✅ Critères d'acceptation"
+      description: Un scénario par comportement, testable dans Keycloak local.
+      render: gherkin
+      value: |
+        Scénario :
+          Étant donné
+          Quand
+          Alors
+    validations:
+      required: true
+
+  - type: textarea
+    id: states-errors
+    attributes:
+      label: "⚠️ États et erreurs"
+      description: Ce que voit l'utilisateur à chaque erreur et ce qu'il peut faire ensuite.
+      value: |
+        -
+    validations:
+      required: true
+
+  - type: dropdown
+    id: bump
+    attributes:
+      label: "🏷️ Version attendue"
+      options:
+        - Majeure (thème ou clé retiré, version de Keycloak abandonnée)
+        - Mineure (thème, type ou page ajouté)
+        - Correctif (correction visuelle)
+        - Aucune (outillage, doc, CI)
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: "☑️ Tâches"
+      description: Prérequis de la story, un commit chacune.
+      value: |
+        - [ ]
+    validations:
+      required: false
