@@ -125,8 +125,6 @@ du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
 
 #### JAR des thèmes
 
-> [!NOTE] Le JAR sera publié avec chaque version dès le premier thème.
-
 1. Télécharger le JAR de la version voulue dans les assets de sa
    [release](https://github.com/laucoin/aucoin-keycloak/releases), en vérifiant que la version de Keycloak visée est
    celle du serveur (tag d'image `X.Y.Z-kc<keycloak>` correspondant).

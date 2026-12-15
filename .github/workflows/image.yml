@@ -18,6 +18,7 @@ env:
   PACKAGE: /users/${{ github.repository_owner }}/packages/container/${{ github.event.repository.name }}/versions
   KEYCLOAK_VERSION: 's|^FROM quay\.io/keycloak/keycloak:\([0-9][0-9.]*\)\( .*\)\{0,1\}$|\1|p'
   VERSIONS_KEPT: 5
+  JAR: aucoin-keycloak-themes.jar
 
 jobs:
   pr:
@@ -94,7 +95,7 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
     steps:
       - uses: actions/checkout@v7
@@ -126,6 +127,16 @@ jobs:
         run: |
           sh "$RUNNER_TEMP/build-image.sh" "$IMAGE:$VERSION" "$IMAGE:$VERSION-kc$KEYCLOAK" "$IMAGE:latest"
           docker push --all-tags "$IMAGE"
+      - if: steps.release.outputs.version
+        name: Joindre le JAR des thèmes à la release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          CONTAINER=$(docker create "$IMAGE:$VERSION")
+          docker cp "$CONTAINER:/opt/keycloak/providers/$JAR" "$RUNNER_TEMP/"
+          docker rm "$CONTAINER"
+          gh release upload "$VERSION" "$RUNNER_TEMP/$JAR" --clobber --repo "$GITHUB_REPOSITORY"
       - if: steps.release.outputs.version
         name: Garder les dernières versions
         env:

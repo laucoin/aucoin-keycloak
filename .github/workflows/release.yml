@@ -49,7 +49,7 @@ jobs:
   image:
     needs: release
     permissions:
-      contents: read
+      contents: write
       packages: write
       pull-requests: write
     uses: ./.github/workflows/image.yml
