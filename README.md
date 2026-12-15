@@ -23,7 +23,9 @@ Aucun thème n'existe encore.
 | `docs/adr/` | [Décisions d'architecture](docs/adr/README.md) |
 | `.claude/`  | Agents, skills et permissions de l'IA          |
 
-Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
+Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md). Elles s'appuient en partie sur la configuration
+globale de [Ponos](https://github.com/laucoin/Ponos), dépôt privé : format de réponse, rédaction des issues et des ADR,
+livraison, relecture. Ce dépôt ne garde que ce qui lui est propre.
 
 ## Comment l'utiliser ? ⚙️
 
