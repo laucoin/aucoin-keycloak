@@ -97,7 +97,7 @@ Dans les deux cas, le thème se choisit ensuite par realm : console d'admin, _Re
 #### Image Docker
 
 Image publiée sur GHCR (package à rendre public par le propriétaire du dépôt), à épingler sur `X.Y.Z-kc<keycloak>`, le
-seul tag qui ne bouge jamais. Pour l'essayer :
+seul tag qui ne bouge pas tant que sa version reste parmi les 5 dernières. Pour l'essayer :
 
 ```shell
 docker run -p 8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=<mot de passe> \
@@ -113,6 +113,9 @@ En production : `start`, avec nom d'hôte, HTTPS et base de données, voir la
 | `X.Y.Z-kc<keycloak>` | Version `X.Y.Z` du dépôt sur une version précise de Keycloak, fixe |
 | `latest`             | Dernière version du dépôt                                          |
 | `main`, `main-kc<…>` | État courant de `main`, pour tester avant une version              |
+| `pr-<n>`             | État d'une PR ouverte, supprimé à sa fermeture                     |
+
+Seules les 5 dernières versions restent dans le registre, avec tous leurs tags.
 
 Dependabot propose chaque nouvelle version de Keycloak dans une PR ; une fois fusionnée à la main, la dernière version
 du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
@@ -130,23 +133,25 @@ du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
 
 ## Contribuer 💻
 
-La branche `main` contient la dernière version des thèmes. Chaque version publiée porte un tag `X.Y.Z`, sans préfixe.
+La branche `main` contient la dernière version des thèmes. Une version est publiée quand le propriétaire lance le
+workflow `Release` : semantic-release calcule `X.Y.Z` (sans préfixe) depuis les commits de `main` et écrit ses notes
+dans la release GitHub et dans `CHANGELOG.md`.
 
 > [!WARNING] Tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une pull
 > request.
 
-| Élément | Nommage                                                                   | Exemple                                  |
-| ------- | ------------------------------------------------------------------------- | ---------------------------------------- |
-| Branche | `<pseudo>/<type>/<n° issue>`, `claude/…` pour l'IA                        | `laucoin/feat/4`                         |
-| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue | `feat(#4): habille la page de connexion` |
-| PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu    | `feat(#4): habille la page de connexion` |
-| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé après la fusion    | `0.1.0`                                  |
+| Élément | Nommage                                                                          | Exemple                                  |
+| ------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| Branche | `<pseudo>/<type>/<n° issue>`, `claude/…` pour l'IA                               | `laucoin/feat/4`                         |
+| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue        | `feat(#4): habille la page de connexion` |
+| PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu           | `feat(#4): habille la page de connexion` |
+| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par le workflow `Release` | `1.0.0`                                  |
 
-| Changement                                                  | Version   |
-| ----------------------------------------------------------- | --------- |
-| Thème ou clé de message retiré, version Keycloak abandonnée | Majeure   |
-| Thème, type ou page ajouté                                  | Mineure   |
-| Correction visuelle                                         | Correctif |
+| Changement                                                  | Version           |
+| ----------------------------------------------------------- | ----------------- |
+| Thème ou clé de message retiré, version Keycloak abandonnée | Majeure (`feat!`) |
+| Thème, type ou page ajouté                                  | Mineure (`feat`)  |
+| Correction visuelle                                         | Correctif (`fix`) |
 
 - Issues et pull requests suivent les gabarits de [`.github/`](.github).
 
