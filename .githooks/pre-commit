@@ -1,7 +1,17 @@
 #!/bin/sh
-FILES=$(git diff --cached --name-only --diff-filter=ACMR)
-[ -z "$FILES" ] && exit 0
-printf '%s\n' "$FILES" | xargs pnpm exec prettier --check --ignore-unknown || {
-	echo "✖ Formatting issues: run \"pnpm format\" then stage again." >&2
-	exit 1
+STATUS=0
+git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | {
+	while IFS= read -r FILE; do
+		git cat-file -e ":$FILE" 2>/dev/null || {
+			echo "✖ $FILE: unreadable path, rename it" >&2
+			STATUS=1
+			continue
+		}
+		git show ":$FILE" | pnpm exec prettier --check --ignore-unknown --stdin-filepath "$FILE" >/dev/null 2>&1 || {
+			echo "✖ $FILE" >&2
+			STATUS=1
+		}
+	done
+	[ "$STATUS" -eq 0 ] || echo "✖ Formatting issues: run \"pnpm format\" then stage again." >&2
+	exit "$STATUS"
 }
