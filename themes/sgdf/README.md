@@ -8,7 +8,7 @@ composant ni page réécrite.
 | Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices  |
 | Base Keycloak   | 26.8.2                                                                       |
 | Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`) |
-| Pages réécrites | Aucune                                                                       |
+| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, copiés de Keycloak 26.8.2          |
 
 ## Fonctionnement
 
