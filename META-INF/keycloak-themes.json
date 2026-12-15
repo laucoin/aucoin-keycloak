@@ -2,7 +2,7 @@
 	"themes": [
 		{
 			"name": "sgdf",
-			"types": ["common", "login"]
+			"types": ["common", "login", "account", "admin"]
 		}
 	]
 }

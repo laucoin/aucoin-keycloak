@@ -1,0 +1,91 @@
+:root {
+	--pf-v5-c-page--BackgroundColor: var(--sgdf-color-bg-page);
+	--pf-v5-c-page__main-section--BackgroundColor: var(--sgdf-color-bg-page);
+	--pf-v5-c-page__main-section--m-light--BackgroundColor: var(--sgdf-color-bg-default);
+}
+
+.keycloak__loading-container {
+	color: var(--sgdf-color-text-default);
+	background-color: var(--sgdf-color-bg-default);
+}
+
+.pf-v5-c-masthead,
+.pf-v5-c-page__sidebar {
+	--nav-hover-background: color-mix(in srgb, var(--sgdf-nav-text) 14%, transparent);
+	--nav-current-background: color-mix(in srgb, var(--sgdf-nav-text) 20%, transparent);
+	--pf-v5-global--Color--light-100: var(--sgdf-nav-text);
+	--pf-v5-global--Color--light-200: var(--sgdf-nav-text);
+	--pf-v5-global--active-color--100: var(--sgdf-nav-text);
+	--pf-v5-global--primary-color--light-100: var(--sgdf-nav-text);
+}
+
+:is(.pf-v5-c-masthead, .pf-v5-c-page__sidebar) :focus-visible:not(.pf-v5-c-menu *) {
+	outline-color: var(--sgdf-nav-text);
+}
+
+.pf-v5-c-masthead {
+	--pf-v5-c-masthead--BackgroundColor: var(--sgdf-nav-bg);
+	--pf-v5-c-masthead--item-border-color--base: var(--nav-current-background);
+}
+
+.pf-v5-c-page__sidebar {
+	--pf-v5-c-page__sidebar--BackgroundColor: var(--sgdf-nav-bg);
+	border-inline-end: 0;
+}
+
+.pf-v5-c-masthead .pf-v5-c-toolbar {
+	--pf-v5-c-toolbar--BackgroundColor: var(--sgdf-nav-bg);
+}
+
+:where(.pf-v5-c-masthead) .pf-v5-c-menu-toggle {
+	--pf-v5-global--BackgroundColor--400: transparent;
+	--pf-v5-c-menu-toggle--after--BorderBottomColor: var(--nav-current-background);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-label {
+	--pf-v5-c-label--m-blue--BackgroundColor: var(--nav-current-background);
+	--pf-v5-c-label--m-blue__content--Color: var(--sgdf-nav-text);
+	--pf-v5-c-label--m-blue__content--before--BorderColor: transparent;
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+	--pf-v5-c-nav__link--hover--BackgroundColor: var(--nav-hover-background);
+	--pf-v5-c-nav__link--focus--BackgroundColor: var(--nav-hover-background);
+	--pf-v5-c-nav__link--active--BackgroundColor: var(--nav-hover-background);
+	--pf-v5-c-nav__link--m-current--BackgroundColor: var(--nav-current-background);
+	--pf-v5-c-nav__section-title--Color: var(--sgdf-nav-text);
+	--pf-v5-c-nav__section-title--BorderBottomColor: transparent;
+	--pf-v5-c-nav__item--before--BorderColor: transparent;
+	--pf-v5-c-nav__link--before--BorderColor: transparent;
+	--pf-v5-c-nav__link--m-current--after--BorderColor: transparent;
+	--pf-v5-c-nav__section__link--m-current--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--hover--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--focus--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--active--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--m-current--after--BorderColor: transparent;
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__list {
+	padding-inline: var(--sgdf-spacing-small);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link {
+	border-radius: var(--sgdf-border-radius-small);
+}
+
+/* L'img du logo ignore currentColor : le logo est peint par-dessus, l'image garde son texte alternatif */
+.pf-v5-c-masthead__brand {
+	position: relative;
+}
+
+.pf-v5-c-masthead__brand img {
+	opacity: 0;
+}
+
+.pf-v5-c-masthead__brand::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--sgdf-nav-text);
+	mask: url("../sgdf-ui/icons/logo.svg") center / contain no-repeat;
+}

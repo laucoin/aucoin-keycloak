@@ -15,7 +15,7 @@ Thèmes prévus :
 Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Ils entrent dans l'image sous
 forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)). Reste à décider : la source visuelle du thème Aucoin.
 
-Thème disponible : [`sgdf`](themes/sgdf/README.md) (connexion).
+Thème disponible : [`sgdf`](themes/sgdf/README.md) (connexion, compte, administration).
 
 | Dossier     | Contenu                                        |
 | ----------- | ---------------------------------------------- |
