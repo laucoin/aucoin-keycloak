@@ -18,8 +18,9 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
   qu'un symbole de sprite : `icons/logo.svg` en est extrait, tracés inchangés, pour la propriété `logo` des consoles.
 - `common/resources/css/patternfly.css` reporte les variables `--sgdf-*` sur celles de PatternFly 5, en clair comme en
   sombre : les jetons de sgdf-ui suivent d'eux-mêmes le mode du système.
-- `login/resources/css/login.css` règle ce que la page de connexion de Keycloak expose en plus : fond, nom du realm et
-  bandeau de la carte.
+- `login/resources/css/login.css` règle ce que la page de connexion de Keycloak expose en plus. À toutes les largeurs,
+  le formulaire est posé à même la page comme dans Registry : ni carte, ni ombre, ni bandeau, une colonne centrée. Les
+  écarts entre blocs et entre boutons, que Keycloak n'applique qu'à partir de 768 px, valent aussi sur mobile.
 - `login/template.ftl` et `login/footer.ftl` ajoutent l'en-tête (logo SGDF, nom et description du client, nom du realm),
   l'accueil des pages `login` et `login-username` (eyebrow, titre, sous-titre) et le pied de page (mention légale, lien
   support). Les autres pages gardent leur titre Keycloak.
@@ -46,9 +47,33 @@ nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge,
 | `sgdfLoginLegalPolicy` | Mention légale avec la seule politique de confidentialité                             |
 | `sgdfLoginSupport`     | Texte du lien support                                                                 |
 | `sgdfSupportUrl`       | URL du support, en `https://`, à saisir dans chaque langue ; sinon le lien est masqué |
+| `sgdfLoginHeroCaption` | Accroche au-dessus de la citation, sur grand écran                                    |
+| `sgdfLoginHeroQuote`   | Citation sur la photo, sur grand écran ; vide par défaut, rien ne s'affiche alors     |
+
+La photo d'un client se déclare dans `login/theme.properties` : `sgdfPhoto.<clientId>=img/<fichier>`, le fichier dans
+`login/resources/img/`. Sans elle, `sgdfPhoto` donne celle de Registry (`img/login-hero.webp`). Toute nouvelle photo
+demande de mesurer le contraste de l'accroche et de la citation dessus (4,5:1 au moins) et de le donner dans la PR.
+
+Photo de Registry : « Registry, Copyright 2024-2026 Luc Aucoin », sous licence Apache 2.0,
+[gitlab.com/sgdf/projets-benevoles/registry](https://gitlab.com/sgdf/projets-benevoles/registry).
 
 Les URL de la mention légale sont les champs natifs du client : _Terms of service URL_ et _Policy URL_. Le nom et la
 description du client viennent de ses champs _Name_ et _Description_.
+
+## Valeurs reprises de Registry
+
+Absentes de sgdf-ui, reprises de la page de connexion de Registry (`frontend/src/app/pages/login/`) :
+
+| Valeur                                                                                                             | Usage                                           |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `64rem`                                                                                                            | Largeur à partir de laquelle la photo s'affiche |
+| `22.5rem`                                                                                                          | Largeur de la colonne du formulaire             |
+| `32.5rem`, interligne `1.25`                                                                                       | Largeur et interligne de la citation            |
+| `0.1em`                                                                                                            | Espacement des lettres de l'accroche            |
+| Dégradé `160deg`, bleu institutionnel mêlé à 40 % de noir                                                          | Fond sous la photo                              |
+| Voile : halo blanc 10 % à `20% 15%` sur `40%`, dégradé vers le haut 88 % / 45 % / transparent à `0%`, `28%`, `55%` | Lisibilité du texte sur la photo                |
+
+Contraste minimal mesuré sur la photo de Registry : 4,77:1 pour l'accroche, 5,78:1 pour la citation (texte blanc).
 
 ## Réglage du realm
 

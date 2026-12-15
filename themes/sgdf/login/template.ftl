@@ -309,6 +309,14 @@
         </div>
     </main>
   </div>
+  <#assign photo = (client?? && client.clientId?has_content)?then(properties["sgdfPhoto." + client.clientId]!properties.sgdfPhoto, properties.sgdfPhoto)>
+  <div class="sgdf-hero" style="--sgdf-hero-photo: url('${url.resourcesPath}/${photo}')">
+    <p class="sgdf-hero__caption">${sgdf.clientMsg("sgdfLoginHeroCaption")}</p>
+    <#assign quote = sgdf.clientMsg("sgdfLoginHeroQuote")>
+    <#if quote?has_content>
+      <blockquote class="sgdf-hero__quote">${quote}</blockquote>
+    </#if>
+  </div>
 </div>
 </body>
 </html>
