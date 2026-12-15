@@ -1,6 +1,7 @@
 <#import "field.ftl" as field>
 <#import "footer.ftl" as loginFooter>
 <#import "theme-resources.ftl" as themeResourceTags>
+<#import "sgdf.ftl" as sgdf>
 <#macro username>
   <#assign label>
     <#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if>
@@ -151,13 +152,38 @@
 <body id="keycloak-bg" class="${properties.kcBodyClass!}" data-page-id="login-${pageId}">
 <div class="${properties.kcLogin!}">
   <div class="${properties.kcLoginContainer!}">
-    <header id="kc-header" class="pf-v5-c-login__header">
-      <div id="kc-header-wrapper"
-              class="pf-v5-c-brand">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</div>
+    <header id="kc-header" class="pf-v5-c-login__header sgdf-header">
+      <div class="sgdf-header__app">
+        <svg class="sgdf-header__logo" viewBox="0 0 85.04 55.26" aria-hidden="true">
+          <use href="${url.resourcesPath}/sgdf-ui/icons/logo-symbole.svg#logo-symbole"/>
+        </svg>
+        <#if client?? && client.name?has_content>
+          <div class="sgdf-header__client">
+            <strong>${advancedMsg(client.name)}</strong>
+            <#if client.description?has_content>
+              <span>${advancedMsg(client.description)}</span>
+            </#if>
+          </div>
+        </#if>
+      </div>
+      <div class="sgdf-header__realm">
+        <svg class="sgdf-header__picto" aria-hidden="true">
+          <use href="${url.resourcesPath}/sgdf-ui/icons/mountain.svg#mountain"/>
+        </svg>
+        <span>${realm.displayName!realm.name}</span>
+      </div>
     </header>
     <main class="${properties.kcLoginMain!}">
       <div class="${properties.kcLoginMainHeader!}">
-        <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title"><#nested "header"></h1>
+        <#if pageId == "login" || pageId == "login-username">
+          <div class="sgdf-title">
+            <p class="sgdf-title__eyebrow">${sgdf.clientMsg("sgdfLoginEyebrow")}</p>
+            <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title">${sgdf.clientMsg("sgdfLoginTitle")}</h1>
+            <p class="sgdf-title__lede">${sgdf.clientMsg("sgdfLoginLead", realm.displayName!realm.name)}</p>
+          </div>
+        <#else>
+          <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title"><#nested "header"></h1>
+        </#if>
         <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
         <div class="${properties.kcLoginMainHeaderUtilities!}">
           <div class="${properties.kcInputClass!}">
