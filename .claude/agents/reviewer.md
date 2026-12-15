@@ -15,4 +15,4 @@ the ADRs it touches.
 - Never rewrite the code yourself; report.
 - No praise, no summary of what the diff does.
 
-Output: the format of `.claude/skills/review-code/SKILL.md` ("Scoring"), preceded by the override sentences.
+Output: the format of the `review-code` skill ("Scoring"), preceded by the override sentences.

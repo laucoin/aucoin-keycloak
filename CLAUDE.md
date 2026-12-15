@@ -73,8 +73,10 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then `deliver-issue`.
 
-- Epic = one theme (or one cross-theme change); story = one theme type or one coherent group of pages, 200 to 400 lines
-  excluding generated files; task = one commit, a checkbox in its story. A small fix is a single issue.
+- Epic = one theme (or one cross-theme change); story = one theme type or one coherent group of pages, usable in the
+  local Keycloak on its own, 200 to 400 lines excluding generated files; task = one commit, a checkbox in its story. A
+  small fix is a single issue, from `story.yml` without its epic.
+- Acceptance criteria are testable in the local Keycloak and cover light and dark, keyboard only.
 - The AI proposes the epic, then each story; the user validates each one before any code.
 - One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `claude`
   for the AI (`claude/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one
@@ -95,8 +97,9 @@ Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then
 | `keycloak`    | Challenges every override and its cost at the next Keycloak upgrade               |
 | `reviewer`    | Fresh-context review of a diff, from `review-code`                                |
 
-Skills: `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code`, `write-adr`,
-`upgrade-keycloak`.
+The skills `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code` and `write-adr`
+come from the user's global configuration (`dotfiles/ai/` of `laucoin/Ponos`), not from this repository. The checklist
+of `review-code` is `.claude/skills/review-code/checklist.md`. `upgrade-keycloak` is the only skill of this repository.
 
 ## Expected code
 
@@ -120,11 +123,11 @@ Dumb code: the simplest thing that works, readable by someone who did not write 
   Keycloak.
 - Line length: 120 everywhere, set once in `.editorconfig` and mirrored by Prettier (`proseWrap: always` for Markdown);
   only tables may exceed it. Tabs, except YAML whose specification forbids them.
-- Markdown, YAML and JSON formatted by Prettier: `pnpm format`; the `pre-commit` hook runs `prettier --check` on staged
-  files.
-- `git config core.hooksPath .githooks`: enables the hooks. `commit-msg` enforces Conventional Commits and fills
-  `<type>(#<issue>)` from the branch name; `pre-push` asks for confirmation before pushing to `main`, force pushing
-  (except on `claude/` branches) or deleting a remote branch or tag, and aborts without a terminal.
+- Markdown, YAML and JSON formatted by Prettier: `pnpm format`; the `pre-commit` hook checks the staged content of each
+  file.
+- `git config core.hooksPath .githooks`: enables the hooks. `commit-msg` enforces Conventional Commits, fills
+  `<type>(#<issue>)` from the branch name and keeps the body; `pre-push` asks for confirmation before pushing to `main`,
+  force pushing (except on `claude/` branches) or deleting a remote branch or tag, and aborts without a terminal.
 
 ## AI permissions
 
