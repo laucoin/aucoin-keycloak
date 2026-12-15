@@ -15,17 +15,18 @@ reviewer only confirms the check ran green.
 
 ## D. Visual source
 
-| Id  | Check                                                                                   | How to verify                                                | Rule      |
-| --- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------- |
-| D1  | No colour, size, font or duration written in the theme                                  | Grep `#[0-9a-f]{3,8}`, `px`, `rem`, `ms`, `rgb(` in the diff | CLAUDE.md |
-| D2  | The visual source is pinned on a tag, never a branch or `latest`                        | Read the dependency or resource URL                          | CLAUDE.md |
-| D3  | When the source has components, one is used before any custom styling of the same thing | Compare custom CSS selectors with the source's components    | CLAUDE.md |
-| D4  | Light and dark both handled                                                             | Read the dark mode mapping for every touched variable        | CLAUDE.md |
+| Id  | Check                                                                                                              | How to verify                                                | Rule      |
+| --- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------- |
+| D1  | No colour, size, font or duration written in the theme, except a value the source lacks, listed in its `README.md` | Grep `#[0-9a-f]{3,8}`, `px`, `rem`, `ms`, `rgb(` in the diff | CLAUDE.md |
+| D2  | The visual source is pinned on a tag, never a branch or `latest`                                                   | Read the dependency or resource URL                          | CLAUDE.md |
+| D3  | When the source has components, one is used before any custom styling of the same thing                            | Compare custom CSS selectors with the source's components    | CLAUDE.md |
+| D4  | Light and dark both handled                                                                                        | Read the dark mode mapping for every touched variable        | CLAUDE.md |
 
 ## X. Accessibility (WCAG 2.2 AA)
 
 A `fail` caused by Keycloak itself, that properties, CSS or messages cannot fix, is `n/a` when the theme's `README.md`
-lists it with its criterion and the upstream Keycloak issue; otherwise it is a `fail`.
+lists it with its criterion and the upstream Keycloak issue. A gap the visual source assumes by its own decision is
+`n/a` when the theme's `README.md` lists it with its criterion and that decision (ADR-004). Otherwise it is a `fail`.
 
 | Id  | Check                                                                                                                                        | How to verify                                                    | Rule      |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------- |

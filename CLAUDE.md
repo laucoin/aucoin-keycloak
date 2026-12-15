@@ -4,16 +4,13 @@ Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
 Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
-and an Aucoin theme. Themes are native Keycloak themes, not Keycloakify (ADR-002). No theme exists yet.
+and an Aucoin theme. No theme exists yet.
 
 ## Open decisions
 
 Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
 
 - Visual source of the Aucoin theme: `laucoin/aucoin-design-tokens` or a design system built on it.
-- How a theme reaches the image: JAR in `providers/` or theme folder. Constraint: the release rebuild (`image.yml`) only
-  checks out the tag and runs `docker build`, so the theme build runs inside `docker build` for a rebuilt `X.Y.Z` to
-  hold its themes.
 
 ## Languages
 
@@ -44,11 +41,13 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - Override the least: what Keycloak offers (theme properties, CSS, message keys) before rewriting a page. Every
   rewritten or copied upstream page is listed in the theme's `README.md` with the Keycloak version it comes from.
 - Emails: no JavaScript, no web component.
-- No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source.
+- No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source, taken
+  as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`.
 - Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
   focus visible, WCAG 2.2 AA in light and dark (no tool checks it: ratios are computed and given in the PR). Exception:
   a gap inherited from Keycloak that properties, CSS or messages cannot fix is listed in the theme's `README.md` with
-  its criterion and the upstream Keycloak issue; a gap the theme introduces is a blocker.
+  its criterion and the upstream Keycloak issue; a gap the visual source assumes by its own decision is listed there
+  with its criterion and that decision (ADR-004); a gap the theme introduces is a blocker.
 - Every label is a Keycloak message key; a new key exists in French and English.
 - Keycloak version pinned only in the `FROM` of `Dockerfile`: local and remote run the same image. A bump is a dedicated
   PR (`upgrade-keycloak` skill).

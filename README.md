@@ -12,8 +12,8 @@ Thèmes prévus :
 - un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui) ;
 - un thème Aucoin.
 
-Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Restent à décider : la source
-visuelle du thème Aucoin, et la forme sous laquelle un thème entre dans l'image (JAR ou dossier).
+Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Ils entrent dans l'image sous
+forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)). Reste à décider : la source visuelle du thème Aucoin.
 
 Aucun thème n'existe encore.
 
