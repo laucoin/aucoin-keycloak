@@ -1,26 +1,78 @@
 name: Image
 
 on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
   push:
     branches: [main]
-    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+  workflow_call:
 
-permissions:
-  contents: read
-  packages: write
+permissions: {}
 
 concurrency:
-  group: image-${{ github.ref }}
+  group: image-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}
+  PACKAGE: /users/${{ github.repository_owner }}/packages/container/${{ github.event.repository.name }}/versions
   KEYCLOAK_VERSION: 's|^FROM quay\.io/keycloak/keycloak:\([0-9][0-9.]*\)\( .*\)\{0,1\}$|\1|p'
+  VERSIONS_KEPT: 5
 
 jobs:
-  main:
-    if: github.ref_type == 'branch'
+  pr:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+    env:
+      TAG: pr-${{ github.event.pull_request.number }}
+      PUBLISH:
+        ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login
+        != 'dependabot[bot]' }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build-image.sh "$IMAGE:$TAG"
+      - if: env.PUBLISH == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          docker push "$IMAGE:$TAG"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Image de cette PR : \`$IMAGE:$TAG\`"
+
+  pr-closed:
+    if:
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login !=
+      'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: pr-${{ github.event.pull_request.number }}
+        run: |
+          gh api "$PACKAGE" --paginate --jq ".[] | select(.metadata.container.tags | index(\"$TAG\")) | .id" |
+            while read -r ID; do gh api -X DELETE "$PACKAGE/$ID"; done
+
+  main:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
       - id: keycloak
@@ -28,7 +80,9 @@ jobs:
           KEYCLOAK=$(sed -n "$KEYCLOAK_VERSION" Dockerfile)
           [ -n "$KEYCLOAK" ] || { echo "::error::Keycloak version not found in Dockerfile"; exit 1; }
           echo "version=$KEYCLOAK" >> "$GITHUB_OUTPUT"
-      - run: ./build-image.sh "$IMAGE:main" "$IMAGE:main-kc${{ steps.keycloak.outputs.version }}"
+      - run: ./build-image.sh "$IMAGE:main" "$IMAGE:main-kc$KEYCLOAK"
+        env:
+          KEYCLOAK: ${{ steps.keycloak.outputs.version }}
       - uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -37,7 +91,11 @@ jobs:
       - run: docker push --all-tags "$IMAGE"
 
   release:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,29 +111,31 @@ jobs:
         run: |
           KEYCLOAK=$(sed -n "$KEYCLOAK_VERSION" Dockerfile)
           [ -n "$KEYCLOAK" ] || { echo "::error::Keycloak version not found in Dockerfile"; exit 1; }
-          LATEST=$(git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            VERSION="$GITHUB_REF_NAME"
-          else
-            [ -z "$LATEST" ] && exit 0
-            docker manifest inspect "$IMAGE:$LATEST-kc$KEYCLOAK" > /dev/null 2>&1 && exit 0
-            VERSION="$LATEST"
-            git checkout --quiet "$VERSION"
-            [ -f Dockerfile ] || exit 0
-            sed -i "s|^\(FROM quay\.io/keycloak/keycloak:\)[0-9][0-9.]*|\1$KEYCLOAK|" Dockerfile
-          fi
+          VERSION=$(git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          [ -z "$VERSION" ] && exit 0
+          docker manifest inspect "$IMAGE:$VERSION-kc$KEYCLOAK" > /dev/null 2>&1 && exit 0
+          git checkout --quiet "$VERSION"
+          [ -f Dockerfile ] || exit 0
+          sed -i "s|^\(FROM quay\.io/keycloak/keycloak:\)[0-9][0-9.]*|\1$KEYCLOAK|" Dockerfile
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "keycloak=$KEYCLOAK" >> "$GITHUB_OUTPUT"
-          [ "$VERSION" = "$LATEST" ] && echo "latest=true" >> "$GITHUB_OUTPUT"
-          exit 0
       - if: steps.release.outputs.version
         env:
           VERSION: ${{ steps.release.outputs.version }}
           KEYCLOAK: ${{ steps.release.outputs.keycloak }}
-          LATEST: ${{ steps.release.outputs.latest }}
         run: |
-          set -- "$IMAGE:$VERSION" "$IMAGE:$VERSION-kc$KEYCLOAK"
-          [ "$LATEST" = true ] && set -- "$@" "$IMAGE:latest"
-          sh "$RUNNER_TEMP/build-image.sh" "$@"
+          sh "$RUNNER_TEMP/build-image.sh" "$IMAGE:$VERSION" "$IMAGE:$VERSION-kc$KEYCLOAK" "$IMAGE:latest"
+          docker push --all-tags "$IMAGE"
       - if: steps.release.outputs.version
-        run: docker push --all-tags "$IMAGE"
+        name: Garder les dernières versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LIST=$(gh api "$PACKAGE" --paginate --jq '.[] | {id, v: ([.metadata.container.tags[] |
+            capture("^(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)(-kc.+)?$").v][0])} | select(.v) | "\(.id) \(.v)"')
+          KEEP=$(printf '%s\n' "$LIST" | cut -d' ' -f2 | sort -uV | tail -n "$VERSIONS_KEPT")
+          printf '%s\n' "$LIST" | while read -r ID VERSION; do
+            printf '%s\n' "$KEEP" | grep -qxF "$VERSION" || gh api -X DELETE "$PACKAGE/$ID"
+          done
+          UNTAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags == []) | .id')
+          for ID in $UNTAGGED; do gh api -X DELETE "$PACKAGE/$ID"; done

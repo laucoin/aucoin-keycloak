@@ -55,13 +55,16 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Versions
 
-- Semver tags `X.Y.Z`, without a `v` prefix, set by the user only.
-- Major: a theme or message key removed, or a Keycloak version dropped. Minor: a theme, type or page added. Patch: a
-  visual fix.
-- Every PR says which bump it calls for.
+- Semver tags `X.Y.Z`, without a `v` prefix, computed by semantic-release from the commits of `main` when the user runs
+  the `Release` workflow (`.github/workflows/release.yml`), never by hand. Its notes go to the GitHub Release and
+  `CHANGELOG.md`.
+- Major: a theme or message key removed, or a Keycloak version dropped (`!` after the type). Minor: a theme, type or
+  page added (`feat`). Patch: a visual fix (`fix`).
+- Every PR says which bump it calls for, and its title carries the matching type.
 - Image `ghcr.io/laucoin/aucoin-keycloak`, published by `.github/workflows/image.yml`, never by hand:
+  - each PR of this repository (not Dependabot): `pr-<number>`, named in a PR comment, deleted when the PR closes;
   - each push on `main`: `main` and `main-kc<keycloak>`;
-  - each tag: `X.Y.Z`, `X.Y.Z-kc<keycloak>` and `latest` for the highest version;
+  - each release: `X.Y.Z`, `X.Y.Z-kc<keycloak>` and `latest`; only the 5 highest versions are kept in the registry;
   - each push on `main` while the highest `X.Y.Z` has no image on the current Keycloak: it is rebuilt on it, without a
     new tag (a Keycloak bump, or a retry after a failed run).
 - Keycloak, PostgreSQL, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never an
@@ -139,7 +142,7 @@ Forbidden, unless the user asks explicitly in the conversation:
   it.
 - Writing to any other repository.
 - Touching the user's account settings (GitHub, GitLab, IdP, any service).
-- Creating, editing, moving or deleting a release or a tag.
+- Creating, editing, moving or deleting a release or a tag, running the `Release` workflow included.
 
 `.claude/settings.json` enforces what a tool can block; this section is the rule for the rest.
 
