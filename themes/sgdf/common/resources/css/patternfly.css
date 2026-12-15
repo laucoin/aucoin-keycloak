@@ -1,0 +1,129 @@
+:root {
+	--pf-v5-global--FontFamily--text: var(--sgdf-font-sans);
+	--pf-v5-global--FontFamily--text--vf: var(--sgdf-font-sans);
+	--pf-v5-global--FontFamily--heading: var(--sgdf-font-serif);
+	--pf-v5-global--FontFamily--heading--vf: var(--sgdf-font-serif);
+	--pf-v5-global--primary-color--100: var(--sgdf-color-bg-primary);
+	--pf-v5-global--primary-color--200: var(--sgdf-color-bg-primary-hovered);
+	--pf-v5-global--primary-color--300: var(--sgdf-color-bg-primary);
+	--pf-v5-global--primary-color--400: var(--sgdf-color-on-default);
+	--pf-v5-global--active-color--100: var(--sgdf-color-bg-primary);
+	--pf-v5-global--link--Color: var(--sgdf-color-link);
+	--pf-v5-global--link--Color--hover: var(--sgdf-color-link-hover);
+	--pf-v5-global--link--TextDecoration: underline;
+	--pf-v5-global--Color--100: var(--sgdf-color-text-default);
+	--pf-v5-global--Color--200: var(--sgdf-color-text-light);
+	--pf-v5-global--Color--dark-100: var(--sgdf-color-text-default);
+	--pf-v5-global--Color--dark-200: var(--sgdf-color-text-light);
+	--pf-v5-global--BackgroundColor--100: var(--sgdf-color-bg-default);
+	--pf-v5-global--BackgroundColor--150: var(--sgdf-color-bg-default);
+	--pf-v5-global--BackgroundColor--200: var(--sgdf-color-bg-page);
+	--pf-v5-global--BackgroundColor--300: var(--sgdf-color-bg-default);
+	--pf-v5-global--BackgroundColor--400: var(--sgdf-color-bg-neutral);
+	--pf-v5-global--BorderColor--100: var(--sgdf-color-border);
+	--pf-v5-global--BorderColor--200: var(--sgdf-color-border);
+	--pf-v5-global--BorderColor--300: var(--sgdf-color-border);
+	--pf-v5-global--BorderColor--400: var(--sgdf-color-border);
+	--pf-v5-global--danger-color--100: var(--sgdf-color-danger);
+	--pf-v5-global--danger-color--200: var(--sgdf-color-danger);
+	--pf-v5-global--success-color--100: var(--sgdf-color-success);
+	--pf-v5-global--warning-color--100: var(--sgdf-color-warning);
+	--pf-v5-global--info-color--100: var(--sgdf-color-info);
+	--pf-v5-global--BorderRadius--sm: var(--sgdf-radius-sm);
+	--pf-v5-global--BorderRadius--lg: var(--sgdf-radius-lg);
+}
+
+body {
+	color: var(--sgdf-color-text-default);
+}
+
+:focus-visible {
+	outline: var(--sgdf-focus-ring);
+	outline-offset: var(--sgdf-focus-ring-offset);
+}
+
+.pf-v5-c-button {
+	--pf-v5-c-button--m-primary--BackgroundColor: var(--sgdf-color-bg-primary);
+	--pf-v5-c-button--m-primary--hover--BackgroundColor: var(--sgdf-color-bg-primary-hovered);
+	--pf-v5-c-button--m-primary--focus--BackgroundColor: var(--sgdf-color-bg-primary-hovered);
+	--pf-v5-c-button--m-primary--active--BackgroundColor: var(--sgdf-color-bg-primary-hovered);
+	--pf-v5-c-button--m-primary--Color: var(--sgdf-color-on-default);
+	--pf-v5-c-button--m-primary--hover--Color: var(--sgdf-color-on-default);
+	--pf-v5-c-button--m-primary--focus--Color: var(--sgdf-color-on-default);
+	--pf-v5-c-button--m-primary--active--Color: var(--sgdf-color-on-default);
+}
+
+.pf-v5-c-form-control {
+	--pf-v5-c-form-control--BackgroundColor: var(--sgdf-input-background-color);
+	--pf-v5-c-form-control--Color: var(--sgdf-input-color);
+	--pf-v5-c-form-control--before--BorderTopColor: var(--sgdf-input-border-color);
+	--pf-v5-c-form-control--before--BorderRightColor: var(--sgdf-input-border-color);
+	--pf-v5-c-form-control--before--BorderLeftColor: var(--sgdf-input-border-color);
+	--pf-v5-c-form-control--after--BorderBottomColor: var(--sgdf-input-border-color);
+	--pf-v5-c-form-control--hover--after--BorderBottomColor: var(--sgdf-input-border-color-hover);
+	--pf-v5-c-form-control--focus--after--BorderBottomColor: var(--sgdf-focus-ring-color);
+	--pf-v5-c-form-control--m-error--after--BorderBottomColor: var(--sgdf-input-border-color-invalid);
+}
+
+.pf-v5-c-form-control {
+	border-radius: var(--sgdf-input-border-radius-medium);
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control > :is(input, select, textarea),
+.pf-v5-c-button.pf-m-control::after,
+.pf-v5-c-menu-toggle::before,
+.pf-v5-c-menu-toggle::after {
+	border-radius: inherit;
+}
+
+.pf-v5-c-button {
+	--pf-v5-c-button--m-control--BorderRadius: var(--sgdf-input-border-radius-medium);
+	--pf-v5-c-button--m-control--after--BorderTopColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--after--BorderRightColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--after--BorderBottomColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--after--BorderLeftColor: var(--sgdf-input-border-color);
+}
+
+.pf-v5-c-menu-toggle {
+	--pf-v5-c-menu-toggle--BorderRadius: var(--sgdf-input-border-radius-medium);
+	--pf-v5-c-menu-toggle--before--BorderTopColor: var(--sgdf-input-border-color);
+	--pf-v5-c-menu-toggle--before--BorderRightColor: var(--sgdf-input-border-color);
+	--pf-v5-c-menu-toggle--before--BorderLeftColor: var(--sgdf-input-border-color);
+	--pf-v5-c-menu-toggle--after--BorderBottomColor: var(--sgdf-input-border-color);
+}
+
+.pf-v5-c-input-group__item:not(:last-child) > *,
+.pf-v5-c-clipboard-copy__group > :not(:last-child) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group__item:not(:first-child) > *,
+.pf-v5-c-clipboard-copy__group > :not(:first-child) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+a.pf-v5-c-button {
+	text-decoration: none;
+}
+
+.pf-v5-c-alert {
+	--pf-v5-c-alert--m-danger__title--Color: var(--sgdf-color-text-default);
+	--pf-v5-c-alert--m-success__title--Color: var(--sgdf-color-text-default);
+	--pf-v5-c-alert--m-warning__title--Color: var(--sgdf-color-text-default);
+	--pf-v5-c-alert--m-info__title--Color: var(--sgdf-color-text-default);
+	--pf-v5-c-alert__icon--MarginRight: var(--sgdf-spacing-small);
+}
+
+.pf-v5-c-alert:not(.pf-m-plain) {
+	background-color: var(--sgdf-color-bg-default);
+	border: var(--sgdf-input-border-width) solid var(--sgdf-color-bg-neutral-active);
+	border-radius: var(--sgdf-border-radius-medium);
+}
+
+.pf-v5-c-alert:not(:has(.pf-v5-c-alert__description)) {
+	--pf-v5-c-alert__title--FontWeight: var(--sgdf-font-weight-normal);
+}

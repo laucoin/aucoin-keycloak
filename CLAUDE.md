@@ -4,7 +4,7 @@ Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
 Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
-and an Aucoin theme. No theme exists yet.
+and an Aucoin theme. The `sgdf` theme exists (login).
 
 ## Open decisions
 
