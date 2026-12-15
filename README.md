@@ -74,8 +74,9 @@ docker compose up
 
 Keycloak sur PostgreSQL, données dans `data/` (jamais commité ; le supprimer repart d'une base vide). Console d'admin
 sur [localhost:8080](http://localhost:8080), identifiants de `.env`. Le dossier `themes/` est monté sans cache : une
-modification se voit en rechargeant la page. L'image locale est construite depuis le même [`Dockerfile`](Dockerfile) que
-l'image publiée.
+modification se voit en rechargeant la page, le dossier passant avant le JAR de l'image. `pnpm install` y copie la
+source visuelle (`@sgdf/ui`) : le relancer après une montée de version. L'image locale est construite depuis le même
+[`Dockerfile`](Dockerfile) que l'image publiée.
 
 Les identifiants d'admin de `.env` ne servent qu'à la création de la base : après un changement, supprimer `data/`.
 

@@ -1,0 +1,8 @@
+{
+	"themes": [
+		{
+			"name": "sgdf",
+			"types": ["common", "login"]
+		}
+	]
+}

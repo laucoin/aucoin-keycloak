@@ -60,7 +60,7 @@ lists it with its criterion and the upstream Keycloak issue. A gap the visual so
 | T1  | Shell scripts and workflow steps fail on error, quote every variable, never interpolate `${{ }}` inputs inside `run:` | Read each touched script and `run:` block | CLAUDE.md |
 | T2  | Workflows declare the fewest `permissions:` they need                                                                 | Read each touched workflow                | CLAUDE.md |
 | T3  | Every new command, script or variable is documented in `CLAUDE.md` or `README.md`                                     | Grep the new names in both files          | CLAUDE.md |
-| T4  | `./build-image.sh` ran green when `Dockerfile`, `providers/` or the theme build changed                               | The PR says it ran                        | CLAUDE.md |
+| T4  | `./build-image.sh` ran green when `Dockerfile`, `META-INF/` or the theme build changed                                | The PR says it ran                        | CLAUDE.md |
 
 ## S. Simplicity
 
