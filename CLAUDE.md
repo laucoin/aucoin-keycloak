@@ -147,7 +147,7 @@ Forbidden, unless the user asks explicitly in the conversation:
 
 ## Forbidden
 
-- Pushing to `main` outside a PR.
+- Pushing to `main` outside a PR, for Claude and the user alike. Only CI pushes to `main` directly, for a release.
 - Rewriting a Keycloak page that properties, CSS or messages could handle.
 - Settling an open decision without the user.
 - Adding a dependency, theme or abstraction for an assumed need.

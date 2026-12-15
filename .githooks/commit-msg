@@ -11,7 +11,7 @@ set_subject() {
 }
 
 case "$MSG" in
-	"Merge "*|'Revert "'*|"fixup! "*|"squash! "*|"[skip ci]"*) exit 0 ;;
+	"Merge "*|'Revert "'*|"fixup! "*|"squash! "*|"amend! "*|"[skip ci]"*) exit 0 ;;
 esac
 is_valid "$MSG" && exit 0
 
