@@ -31,6 +31,9 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
   aux bords du menu utilisateur. Ces deux barres gardent les mêmes couleurs en clair et en sombre, anneau de focus
   compris ; seul un menu ouvert depuis la barre du haut suit le mode de la page. Le logo est peint en `--sgdf-nav-text`
   par-dessus l'image de Keycloak, qui ignore `currentColor`.
+- Le choix d'une application d'authentification reprend les pastilles de `sgdf-radio-group` (`appearance="button"`) : il
+  n'y en a qu'une à retenir, et un nom long, saisi par l'utilisateur, passe à la ligne. La coche est le dessin inscrit
+  dans `sgdf-radio`, à recopier si une montée de sgdf-ui le change. Les pastilles ont la hauteur des champs de Keycloak.
 
 ## Textes par client
 
@@ -123,6 +126,10 @@ lecteurs d'écran (`aria-current`).
 
 ## Écarts hérités de Keycloak
 
-| Où                                                       | Critère WCAG 2.2 | Issue Keycloak |
-| -------------------------------------------------------- | ---------------- | -------------- |
-| Texte de chargement des consoles, en anglais et sans clé | 3.1.2            | À ouvrir       |
+| Où                                                                                                                                                    | Critère WCAG 2.2 | Issue Keycloak |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | -------------- |
+| Texte de chargement des consoles, en anglais et sans clé                                                                                              | 3.1.2            | À ouvrir       |
+| Choix d'une méthode de connexion : ni Entrée ni Espace ne valident la méthode atteinte au clavier                                                     | 2.1.1            | À ouvrir       |
+| Connexion avec plusieurs applications d'authentification : le choix ne se fait qu'à la souris, et l'application retenue par défaut n'est pas signalée | 2.1.1, 4.1.2     | À ouvrir       |
+| Réinitialisation du second facteur : la seconde application reçoit le focus avant le reste de la page                                                 | 2.4.3            | À ouvrir       |
+| Choix d'une organisation : titre de page vide                                                                                                         | 2.4.6            | À ouvrir       |
