@@ -5,12 +5,12 @@ composant sgdf-ui : ce sont des web components en JavaScript, et le titre `h1` d
 Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS les jetons du composant `sgdf-page-title`
 (couleur, taille, graisse), sans son espacement de lettres ni ses interlignes.
 
-| Élément         | Valeur                                                                                            |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                       |
-| Base Keycloak   | 26.8.2                                                                                            |
-| Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`) |
-| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2    |
+| Élément         | Valeur                                                                                                                                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                                                                                                                                           |
+| Base Keycloak   | 26.8.2                                                                                                                                                                                                                |
+| Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`)                                                                                                                     |
+| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `login/select-authenticator.ftl`, `login/login-otp.ftl`, `login/login-reset-otp.ftl`, `login/select-organization.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2 |
 
 ## Fonctionnement
 
@@ -21,6 +21,12 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
 - `login/resources/css/login.css` règle ce que la page de connexion de Keycloak expose en plus. À toutes les largeurs,
   le formulaire est posé à même la page comme dans Registry : ni carte, ni ombre, ni bandeau, une colonne centrée. Les
   écarts entre blocs et entre boutons, que Keycloak n'applique qu'à partir de 768 px, valent aussi sur mobile.
+- Quatre pages de connexion sont réécrites pour le clavier et les lecteurs d'écran, sans équivalent en propriété, CSS ou
+  message : choix d'une méthode (`select-authenticator.ftl`, bouton natif), choix de l'application d'authentification
+  (`login-otp.ftl` et `login-reset-otp.ftl`, boutons radio natifs) et choix d'une organisation
+  (`select-organization.ftl`, titre de page). Les trois premières sont déjà corrigées dans la branche principale de
+  Keycloak (pas en 26.8.3) : elles sont à retirer à la montée qui apporte cette correction ; la dernière attend une
+  issue.
 - `login/template.ftl` et `login/footer.ftl` ajoutent l'en-tête (logo SGDF, nom et description du client, nom du realm),
   l'accueil des pages `login` et `login-username` (eyebrow, titre, sous-titre) et le pied de page (mention légale, lien
   support). Les autres pages gardent leur titre Keycloak.
@@ -36,6 +42,10 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
   `sgdf-tag`. Deux valeurs n'y ont pas de jeton : le voile derrière une fenêtre (55 %) et l'interlettrage des étiquettes
   (`0.02em`). Les étiquettes violettes, cyan et dorées gardent les couleurs de PatternFly : sgdf-ui n'a pas d'état
   équivalent.
+- Le choix d'une méthode de connexion reprend la carte de `sgdf-tile`. La taille (`3.5rem`) et la teinte (12 %) du carré
+  de l'icône, ainsi que les interlignes (`1.5` et `1`), n'ont pas de jeton : ils sont recopiés du composant. Au retrait
+  de `select-authenticator.ftl`, cette carte est à reporter sur les classes `kcSelectAuthList*` de Keycloak. Jusqu'à 360
+  px de large, ses marges passent à `--sgdf-spacing-medium`, sans quoi « Application d'authentification » serait coupé.
 - Le choix d'une application d'authentification reprend les pastilles de `sgdf-radio-group` (`appearance="button"`) : il
   n'y en a qu'une à retenir, et un nom long, saisi par l'utilisateur, passe à la ligne. La coche est le dessin inscrit
   dans `sgdf-radio`, à recopier si une montée de sgdf-ui le change. Les pastilles ont la hauteur des champs de Keycloak.
@@ -163,21 +173,25 @@ sgdf-ui passe en sombre avec le système.
 Repris tels quels ([ADR-004](../../docs/adr/004-source-visuelle-non-denaturee.md)). Décision 1 de l'ADR 3 de sgdf-ui («
 Couleurs, tokens et thèmes ») : « Les couleurs de la charte ne sont pas modifiées […] Un écart de contraste est
 documenté, chiffré et testé, pas corrigé dans le composant ». Le lien (`--sgdf-color-link`) et les couleurs d'état sont
-des couleurs de la charte que sgdf-ui garde identiques dans les deux modes.
+des couleurs de la charte que sgdf-ui garde identiques dans les deux modes. Le gris des textes secondaires
+(`--sgdf-color-text-light`) est repris sur les fonds de survol et d'appui de `sgdf-tile`.
 
-| Où                                                | Mode     | Contraste                         | Critère WCAG 2.2 |
-| ------------------------------------------------- | -------- | --------------------------------- | ---------------- |
-| Message d'erreur sous un champ                    | sombre   | 3,86:1                            | 1.4.3            |
-| Lien (`--sgdf-color-link`)                        | sombre   | 3,76:1, 3,45:1 dans un tableau    | 1.4.3            |
-| Astérisque d'un champ obligatoire                 | sombre   | 3,86:1                            | 1.4.3            |
-| Étiquette bleue                                   | les deux | 4,27:1 en clair, 3,13:1 en sombre | 1.4.3            |
-| Étiquette verte                                   | sombre   | 2,66:1                            | 1.4.3            |
-| Étiquette orange                                  | clair    | 2,25:1                            | 1.4.3            |
-| Étiquette rouge                                   | les deux | 4,14:1 en clair, 3,24:1 en sombre | 1.4.3            |
-| Étiquette neutre                                  | les deux | 4,39:1 en clair, 4,45:1 en sombre | 1.4.3            |
-| Eyebrow de l'accueil (`--sgdf-color-success`)     | sombre   | 3,10:1                            | 1.4.3            |
-| Icône d'une alerte d'avertissement                | clair    | 2,47:1                            | 1.4.11           |
-| Page courante dans la barre latérale des consoles | les deux | 1,79:1                            | 1.4.11, 1.4.1    |
+| Où                                                | Mode     | Contraste                                                                  | Critère WCAG 2.2 |
+| ------------------------------------------------- | -------- | -------------------------------------------------------------------------- | ---------------- |
+| Message d'erreur sous un champ                    | sombre   | 3,86:1                                                                     | 1.4.3            |
+| Lien (`--sgdf-color-link`)                        | sombre   | 3,76:1, 3,45:1 dans un tableau                                             | 1.4.3            |
+| Titre d'une méthode de connexion (`sgdf-tile`)    | sombre   | 3,76:1, 3,37:1 au survol, 2,70:1 à l'appui                                 | 1.4.3            |
+| Titre d'une méthode de connexion                  | clair    | 4,45:1 au survol, 3,95:1 à l'appui                                         | 1.4.3            |
+| Description d'une méthode de connexion            | les deux | 4,39:1 au survol en clair ; à l'appui, 3,90:1 en clair et 3,92:1 en sombre | 1.4.3            |
+| Astérisque d'un champ obligatoire                 | sombre   | 3,86:1                                                                     | 1.4.3            |
+| Étiquette bleue                                   | les deux | 4,27:1 en clair, 3,13:1 en sombre                                          | 1.4.3            |
+| Étiquette verte                                   | sombre   | 2,66:1                                                                     | 1.4.3            |
+| Étiquette orange                                  | clair    | 2,25:1                                                                     | 1.4.3            |
+| Étiquette rouge                                   | les deux | 4,14:1 en clair, 3,24:1 en sombre                                          | 1.4.3            |
+| Étiquette neutre                                  | les deux | 4,39:1 en clair, 4,45:1 en sombre                                          | 1.4.3            |
+| Eyebrow de l'accueil (`--sgdf-color-success`)     | sombre   | 3,10:1                                                                     | 1.4.3            |
+| Icône d'une alerte d'avertissement                | clair    | 2,47:1                                                                     | 1.4.11           |
+| Page courante dans la barre latérale des consoles | les deux | 1,79:1                                                                     | 1.4.11, 1.4.1    |
 
 La page courante de la barre latérale ne se distingue que par son fond, comme dans `sgdf-sidebar` et `sgdf-nav-item`
 (texte de navigation mêlé à 20 % au fond, sans barre ni graisse). Son texte garde 6,64:1 et Keycloak l'annonce aux
@@ -185,10 +199,7 @@ lecteurs d'écran (`aria-current`).
 
 ## Écarts hérités de Keycloak
 
-| Où                                                                                                                                                    | Critère WCAG 2.2 | Issue Keycloak |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | -------------- |
-| Texte de chargement des consoles, en anglais et sans clé                                                                                              | 3.1.2            | À ouvrir       |
-| Choix d'une méthode de connexion : ni Entrée ni Espace ne valident la méthode atteinte au clavier                                                     | 2.1.1            | À ouvrir       |
-| Connexion avec plusieurs applications d'authentification : le choix ne se fait qu'à la souris, et l'application retenue par défaut n'est pas signalée | 2.1.1, 4.1.2     | À ouvrir       |
-| Réinitialisation du second facteur : la seconde application reçoit le focus avant le reste de la page                                                 | 2.4.3            | À ouvrir       |
-| Choix d'une organisation : titre de page vide                                                                                                         | 2.4.6            | À ouvrir       |
+| Où                                                            | Critère WCAG 2.2 | Issue Keycloak       |
+| ------------------------------------------------------------- | ---------------- | -------------------- |
+| Application d'authentification sans nom, affichée « unnamed » | 3.1.2            | Corrigé après 26.8.3 |
+| Texte de chargement des consoles, en anglais et sans clé      | 3.1.2            | À ouvrir             |
