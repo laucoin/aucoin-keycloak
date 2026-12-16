@@ -1,5 +1,6 @@
 <#function clientMsg key first="" second="">
-  <#if client?? && client.clientId?has_content>
+  <#-- MessageFormat interprète l'identifiant du client, qui fait partie de la clé. -->
+  <#if client?? && client.clientId?has_content && !client.clientId?contains("'") && !client.clientId?contains("{")>
     <#local clientKey = key + "." + client.clientId>
     <#local text = msg(clientKey, first, second)>
     <#if text != clientKey>

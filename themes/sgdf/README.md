@@ -47,6 +47,11 @@ nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge,
 
 - Saisir la surcharge dans chaque langue du realm : une langue oubliée garde le texte du thème.
 - Doubler chaque apostrophe (`d''ensemble`) : une apostrophe simple disparaît à l'affichage.
+- Pas d'accolade hors de `{0}` et `{1}` : Keycloak ne sait plus lire le texte et la page de connexion du client répond
+  par une erreur. Ouvrir la page après chaque surcharge.
+- Un client dont l'identifiant contient une apostrophe ou une accolade garde les textes du thème.
+- Le nom, la description et les liens d'un client s'affichent avant la connexion : ne confier la création de clients
+  qu'à des personnes de confiance, et laisser fermé l'enregistrement anonyme (_Clients_ > _Client registration_).
 
 | Clé                    | Rôle                                                                                                                                     |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -101,7 +106,8 @@ absente ou inconnue : bleu institutionnel.
 | Lien vers la politique de confidentialité        | _Policy URL_ du client           | Lien masqué            |
 | Nom de l'organisation, commun à tous les clients | _Display name_ du realm          | Nom technique du realm |
 
-Sans aucune des deux URL, toute la mention légale est masquée.
+Une URL qui n'est pas en `http://` ou `https://` compte comme vide. Sans aucune des deux URL, toute la mention légale
+est masquée.
 
 ### Exemple : Registry
 

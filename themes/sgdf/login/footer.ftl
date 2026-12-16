@@ -1,13 +1,23 @@
 <#import "sgdf.ftl" as sgdf>
+<#function webUrl url>
+  <#return url?matches("https?://.*", "i")?then(url, "")>
+</#function>
+<#-- kcSanitize décode les entités HTML : une adresse nettoyée avec le message pourrait sortir de son lien. -->
+<#macro legal key firstUrl secondUrl="">
+  <#local firstMark = "https://sgdf.invalid/first">
+  <#local secondMark = "https://sgdf.invalid/second">
+  <#local text = kcSanitize(sgdf.clientMsg(key, firstMark, secondMark))>
+  <p class="sgdf-footer">${text?replace(firstMark, firstUrl?esc?markup_string)?replace(secondMark, secondUrl?esc?markup_string)?no_esc}</p>
+</#macro>
 <#macro content>
-  <#assign termsUrl = (client.attributes.tosUri)!"">
-  <#assign policyUrl = (client.attributes.policyUri)!"">
+  <#assign termsUrl = webUrl((client.attributes.tosUri)!"")>
+  <#assign policyUrl = webUrl((client.attributes.policyUri)!"")>
   <#if termsUrl?has_content && policyUrl?has_content>
-    <p class="sgdf-footer">${kcSanitize(sgdf.clientMsg("sgdfLoginLegal", termsUrl, policyUrl))?no_esc}</p>
+    <@legal "sgdfLoginLegal" termsUrl policyUrl/>
   <#elseif termsUrl?has_content>
-    <p class="sgdf-footer">${kcSanitize(sgdf.clientMsg("sgdfLoginLegalTerms", termsUrl))?no_esc}</p>
+    <@legal "sgdfLoginLegalTerms" termsUrl/>
   <#elseif policyUrl?has_content>
-    <p class="sgdf-footer">${kcSanitize(sgdf.clientMsg("sgdfLoginLegalPolicy", policyUrl))?no_esc}</p>
+    <@legal "sgdfLoginLegalPolicy" policyUrl/>
   </#if>
   <#assign supportUrl = sgdf.clientMsg("sgdfSupportUrl")>
   <#if supportUrl?starts_with("https://")>
