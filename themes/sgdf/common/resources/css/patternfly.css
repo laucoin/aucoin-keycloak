@@ -31,6 +31,7 @@
 	--pf-v5-global--info-color--100: var(--sgdf-color-info);
 	--pf-v5-global--BorderRadius--sm: var(--sgdf-radius-sm);
 	--pf-v5-global--BorderRadius--lg: var(--sgdf-radius-lg);
+	accent-color: var(--sgdf-color-default);
 }
 
 body {
@@ -83,7 +84,14 @@ body {
 	--pf-v5-c-button--m-control--after--BorderTopColor: var(--sgdf-input-border-color);
 	--pf-v5-c-button--m-control--after--BorderRightColor: var(--sgdf-input-border-color);
 	--pf-v5-c-button--m-control--after--BorderBottomColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--BackgroundColor: var(--sgdf-input-background-color);
 	--pf-v5-c-button--m-control--after--BorderLeftColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--hover--after--BorderBottomColor: var(--sgdf-input-border-color-hover);
+	--pf-v5-c-button--m-control--hover--after--BorderBottomWidth: var(--sgdf-input-border-width);
+	--pf-v5-c-button--m-control--focus--after--BorderBottomColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--focus--after--BorderBottomWidth: var(--sgdf-input-border-width);
+	--pf-v5-c-button--m-control--active--after--BorderBottomColor: var(--sgdf-input-border-color);
+	--pf-v5-c-button--m-control--active--after--BorderBottomWidth: var(--sgdf-input-border-width);
 }
 
 .pf-v5-c-menu-toggle {
@@ -104,6 +112,10 @@ body {
 .pf-v5-c-clipboard-copy__group > :not(:first-child) {
 	border-start-start-radius: 0;
 	border-end-start-radius: 0;
+}
+
+:is(.pf-v5-c-input-group, .pf-v5-c-clipboard-copy__group) .pf-v5-c-button.pf-m-control:focus-visible {
+	outline-offset: calc(-1 * var(--sgdf-focus-ring-width));
 }
 
 a.pf-v5-c-button {
