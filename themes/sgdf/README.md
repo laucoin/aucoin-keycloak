@@ -5,12 +5,12 @@ composant sgdf-ui : ce sont des web components en JavaScript, et le titre `h1` d
 Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS les jetons du composant `sgdf-page-title`
 (couleur, taille, graisse), sans son espacement de lettres ni ses interlignes.
 
-| Élément         | Valeur                                                                       |
-| --------------- | ---------------------------------------------------------------------------- |
-| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices  |
-| Base Keycloak   | 26.8.2                                                                       |
-| Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`) |
-| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, copiés de Keycloak 26.8.2          |
+| Élément         | Valeur                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                       |
+| Base Keycloak   | 26.8.2                                                                                            |
+| Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`) |
+| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2    |
 
 ## Fonctionnement
 
@@ -104,6 +104,25 @@ Absentes de sgdf-ui, reprises de la page de connexion de Registry (`frontend/src
 | Voile : halo blanc 10 % à `20% 15%` sur `40%`, dégradé vers le haut 88 % / 45 % / transparent à `0%`, `28%`, `55%` | Lisibilité du texte sur la photo                |
 
 Contraste minimal mesuré sur la photo de Registry : 4,77:1 pour l'accroche, 5,78:1 pour la citation (texte blanc).
+
+## Emails
+
+Le gabarit commun `email/html/template.ftl` habille les 18 emails HTML de Keycloak : logo et nom du realm, message, lien
+d'action en bouton (aspect de `sgdf-button`), adresse du lien en toutes lettres, mention d'envoi automatique. La version
+texte reste celle de Keycloak.
+
+- À activer dans _Realm settings_ > _Themes_ > _Email theme_. Le nom affiché est le _Display name_ du realm.
+- Les valeurs de sgdf-ui sont recopiées dans `email/theme.properties`, au nom de leur jeton
+  ([ADR-005](../../docs/adr/005-couleurs-en-dur-dans-les-emails.md)) ; `sgdfButtonPadding` et `sgdfButtonLineHeight`
+  viennent du CSS de `sgdf-button` (bouton de 40 px de haut). À chaque montée de sgdf-ui, les comparer à `tokens.css` et
+  à ce composant, et refaire `email/resources/img/logo.png` si `icons/logo.svg` a changé : même tracé en blanc, fond
+  transparent, 148 × 96 px.
+- Absents de sgdf-ui : la largeur de 600 px, courante pour un email, et la taille du logo (62 × 40 px).
+- Le logo est servi par Keycloak : il ne s'affiche que si la messagerie peut joindre son adresse publique. Un email
+  envoyé hors de toute requête n'a pas de logo, Keycloak ne connaissant alors pas son adresse.
+- `emailUpdateConfirmationBodyHtml` est repris de Keycloak avec un libellé à la place de l'adresse brute. Les cinq clés
+  `accountNotification…` de `messages_fr.properties` manquent à Keycloak : les retirer quand il les fournit.
+- Tout lien d'un message personnalisé de workflow devient lui aussi un bouton.
 
 ## Réglage du realm
 

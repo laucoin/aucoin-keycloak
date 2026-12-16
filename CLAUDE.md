@@ -4,7 +4,7 @@ Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
 Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
-and an Aucoin theme. The `sgdf` theme exists (login, account, admin).
+and an Aucoin theme. The `sgdf` theme exists (login, account, admin, email).
 
 ## Open decisions
 
@@ -40,7 +40,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 - Override the least: what Keycloak offers (theme properties, CSS, message keys) before rewriting a page. Every
   rewritten or copied upstream page is listed in the theme's `README.md` with the Keycloak version it comes from.
-- Emails: no JavaScript, no web component.
+- Emails: no JavaScript, no web component. Only there, the values of the source are copied, in the `theme.properties` of
+  the `email` type (ADR-005).
 - No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source, taken
   as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`.
 - Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
