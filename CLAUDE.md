@@ -43,7 +43,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - Emails: no JavaScript, no web component. Only there, the values of the source are copied, in the `theme.properties` of
   the `email` type (ADR-005).
 - No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source, taken
-  as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`.
+  as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`. A client's brand colours the main
+  button and the photo veil of the sign-in page, nothing else (ADR-006).
 - Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
   focus visible, WCAG 2.2 AA in light and dark (no tool checks it: ratios are computed and given in the PR). Exception:
   a gap inherited from Keycloak that properties, CSS or messages cannot fix is listed in the theme's `README.md` with

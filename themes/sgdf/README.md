@@ -50,6 +50,7 @@ nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge,
 
 | Clé                    | Rôle                                                                                                                                     |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `sgdfLoginBrand`       | Marque du client, voir « Marque par client » ; même valeur dans chaque langue                                                            |
 | `sgdfLoginEyebrow`     | Eyebrow de l'accueil                                                                                                                     |
 | `sgdfLoginTitle`       | Titre de l'accueil                                                                                                                       |
 | `sgdfLoginLead`        | Sous-titre ; une surcharge peut citer le nom du realm avec `{0}`                                                                         |
@@ -67,6 +68,28 @@ demande de mesurer le contraste de l'accroche et de la citation dessus (4,5:1 au
 
 Photo de Registry : « Registry, Copyright 2024-2026 Luc Aucoin », sous licence Apache 2.0,
 [gitlab.com/sgdf/projets-benevoles/registry](https://gitlab.com/sgdf/projets-benevoles/registry).
+
+### Marque par client
+
+`sgdfLoginBrand.<clientId>` colore le bouton principal et le voile de la photo
+([ADR-006](../../docs/adr/006-marque-sur-la-page-de-connexion.md)). Liens, textes et bordures restent bleus. Valeur
+absente ou inconnue : bleu institutionnel.
+
+| Marque                    | Texte sur le bouton        | Au survol, clair / sombre | Bouton sur la page, clair / sombre | Accroche / citation sur la photo |
+| ------------------------- | -------------------------- | ------------------------- | ---------------------------------- | -------------------------------- |
+| `institutionnel` (défaut) | 11,91:1, 18,42:1 en sombre | 13,53:1 / 18,42:1         | 11,91:1 / 18,42:1                  | 4,77:1 / 5,78:1                  |
+| `farfadets`               | 5,22:1                     | 6,52:1 / 6,78:1           | 2,28:1 / 8,08:1                    | 4,64:1 / 5,31:1                  |
+| `louveteaux-jeannettes`   | 4,82:1                     | 5,95:1 / 6,22:1           | 2,47:1 / 7,46:1                    | 4,77:1 / 5,46:1                  |
+| `scouts-guides`           | 4,90:1                     | 7,57:1 / 8,29:1           | 4,90:1 / 3,76:1                    | 5,28:1 / 6,06:1                  |
+| `pionniers-caravelles`    | 4,77:1                     | 7,43:1 / 8,11:1           | 4,77:1 / 3,86:1                    | 5,33:1 / 6,11:1                  |
+| `compagnons`              | 5,94:1                     | 8,86:1 / 9,50:1           | 5,94:1 / 3,10:1                    | 5,35:1 / 6,14:1                  |
+| `audace`                  | 4,74:1                     | 7,40:1 / 8,06:1           | 4,43:1 / 4,16:1                    | 5,07:1 / 5,82:1                  |
+
+- Accroche et citation : minimum mesuré sur la photo de Registry, de 1024 × 600 à 2560 × 1440 px.
+- Bouton sur la page sous 3:1 (`farfadets`, `louveteaux-jeannettes`) : son texte suffit à le reconnaître, WCAG 1.4.11
+  n'impose alors rien au fond.
+- Absents de sgdf-ui : le survol mêlé de blanc de `farfadets`, `louveteaux-jeannettes` et `audace` (le mélange de noir
+  de `sgdf-button` y descend vers 3:1) et le voile des six marques, 20 % de marque dans du noir.
 
 ### Champs natifs de Keycloak
 
