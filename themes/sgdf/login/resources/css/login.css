@@ -89,22 +89,86 @@
 	margin-block-start: var(--sgdf-space-2);
 }
 
-.select-auth-box-parent > .pf-v5-c-data-list__item-content > .pf-m-icon {
-	margin-block-start: var(--sgdf-space-4);
+.sgdf-tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sgdf-space-4);
 }
 
-:is(#kc-otp-login-form, #kc-otp-reset-form) div:has(> .pf-v5-c-tile) {
+.sgdf-tile {
+	display: flex;
+	align-items: center;
+	gap: var(--sgdf-spacing-large);
+	inline-size: 100%;
+	padding: var(--sgdf-spacing-large);
+	color: var(--sgdf-color-text-light);
+	font: var(--sgdf-font-weight-normal) var(--sgdf-font-size-medium) / 1.5 var(--sgdf-input-font-family);
+	text-align: start;
+	background-color: var(--sgdf-color-bg-default);
+	border: var(--sgdf-input-border-width) solid var(--sgdf-color-border);
+	border-radius: var(--sgdf-border-radius-large);
+	cursor: pointer;
+	transition:
+		var(--sgdf-transition-fast) background-color,
+		var(--sgdf-transition-fast) border-color;
+}
+
+.sgdf-tile:hover {
+	background-color: var(--sgdf-color-bg-neutral-hovered);
+	border-color: var(--sgdf-color-info);
+}
+
+.sgdf-tile:active {
+	background-color: var(--sgdf-color-bg-neutral-active);
+	border-color: var(--sgdf-color-info);
+}
+
+.sgdf-tile__icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 3.5rem;
+	block-size: 3.5rem;
+	color: var(--sgdf-color-info);
+	font-size: var(--sgdf-font-size-x-large);
+	line-height: 1;
+	background-color: color-mix(in srgb, var(--sgdf-color-info) 12%, var(--sgdf-color-bg-default));
+	border-radius: var(--sgdf-border-radius-medium);
+}
+
+.sgdf-tile__content {
+	display: flex;
+	flex: auto;
+	flex-direction: column;
+	gap: var(--sgdf-spacing-2x-small);
+	min-inline-size: 0;
+}
+
+.sgdf-tile__title {
+	color: var(--sgdf-color-info);
+	font-size: var(--sgdf-font-size-large);
+	font-weight: var(--sgdf-font-weight-semibold);
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 22.5rem) {
+	.sgdf-tile {
+		gap: var(--sgdf-spacing-medium);
+		padding: var(--sgdf-spacing-medium);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sgdf-tile {
+		transition: none;
+	}
+}
+
+:is(#kc-otp-login-form, #kc-otp-reset-form) [role="radiogroup"] {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--sgdf-spacing-x-small);
-}
-
-#kc-otp-login-form .pf-v5-c-form__group:has(.pf-v5-c-tile) {
-	margin-block-start: var(--sgdf-space-2);
-}
-
-#kc-otp-reset-form :is(#kc-otp-reset-form-description, .pf-v5-c-form__group .pf-v5-c-form__group) {
-	inline-size: 100%;
 }
 
 .pf-v5-c-tile {
@@ -125,13 +189,13 @@
 	border-color: var(--sgdf-input-border-color-hover);
 }
 
-.pf-v5-c-tile:is(.pf-m-selected, input:checked + *) {
+input:checked + .pf-v5-c-tile {
 	color: var(--sgdf-color-on-default);
 	background-color: var(--sgdf-color-default);
 	border-color: var(--sgdf-color-default);
 }
 
-.pf-v5-c-tile:is(.pf-m-selected, input:checked + *):hover {
+input:checked + .pf-v5-c-tile:hover {
 	--selected-hover-color: color-mix(
 		in srgb,
 		var(--sgdf-color-default),
@@ -157,7 +221,7 @@
 	overflow-wrap: anywhere;
 }
 
-.pf-v5-c-tile:is(.pf-m-selected, input:checked + *) .pf-v5-c-tile__title::before {
+input:checked + .pf-v5-c-tile .pf-v5-c-tile__title::before {
 	content: "";
 	flex: none;
 	inline-size: 1em;
@@ -167,26 +231,30 @@
 		center / contain no-repeat;
 }
 
-#kc-otp-reset-form .pf-v5-c-form__group .pf-v5-c-form__group {
+#kc-otp-reset-form :is([role="radiogroup"], .pf-v5-c-form__group .pf-v5-c-form__group) {
 	margin-block-start: var(--sgdf-space-4);
 }
 
-#kc-otp-reset-form input[type="radio"] {
+:is(#kc-otp-login-form, #kc-otp-reset-form) input[type="radio"] {
 	position: absolute;
 	opacity: 0;
 }
 
-#kc-otp-reset-form input[type="radio"]:focus-visible + .pf-v5-c-tile {
+:is(#kc-otp-login-form, #kc-otp-reset-form) input[type="radio"]:focus-visible + .pf-v5-c-tile {
 	outline: var(--sgdf-focus-ring);
 	outline-offset: var(--sgdf-focus-ring-offset);
 }
 
 @media (forced-colors: active) {
-	.pf-v5-c-tile:is(.pf-m-selected, input:checked + *) {
+	input:checked + .pf-v5-c-tile {
 		color: HighlightText;
 		background-color: Highlight;
 		border-color: Highlight;
 		forced-color-adjust: none;
+	}
+
+	:is(#kc-otp-login-form, #kc-otp-reset-form) input[type="radio"]:focus-visible + .pf-v5-c-tile {
+		outline-color: CanvasText;
 	}
 }
 
