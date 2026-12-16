@@ -1,14 +1,16 @@
 # Thème sgdf
 
 Thème natif Keycloak aux couleurs et polices de [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui), sans
-composant ni page réécrite.
+composant sgdf-ui : ce sont des web components en JavaScript, et le titre `h1` de la page doit rester dans le DOM de
+Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS les jetons du composant `sgdf-page-title`
+(couleur, taille, graisse), sans son espacement de lettres ni ses interlignes.
 
 | Élément         | Valeur                                                                       |
 | --------------- | ---------------------------------------------------------------------------- |
 | Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices  |
 | Base Keycloak   | 26.8.2                                                                       |
 | Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`) |
-| Pages réécrites | Aucune                                                                       |
+| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, copiés de Keycloak 26.8.2          |
 
 ## Fonctionnement
 
@@ -18,6 +20,9 @@ composant ni page réécrite.
   sombre : les jetons de sgdf-ui suivent d'eux-mêmes le mode du système.
 - `login/resources/css/login.css` règle ce que la page de connexion de Keycloak expose en plus : fond, nom du realm et
   bandeau de la carte.
+- `login/template.ftl` et `login/footer.ftl` ajoutent l'en-tête (logo SGDF, nom et description du client, nom du realm),
+  l'accueil des pages `login` et `login-username` (eyebrow, titre, sous-titre) et le pied de page (mention légale, lien
+  support). Les autres pages gardent leur titre Keycloak.
 - `common/resources/css/console.css` règle ce que les consoles de compte et d'administration fixent elles-mêmes : écran
   de chargement (couleurs écrites dans leur `index.ftl`), fond de page, barre du haut et barre latérale au bleu de
   navigation de sgdf-ui. Survol et élément courant de la barre latérale reprennent `sgdf-sidebar` (texte mêlé à 14 % et
@@ -25,6 +30,25 @@ composant ni page réécrite.
   aux bords du menu utilisateur. Ces deux barres gardent les mêmes couleurs en clair et en sombre, anneau de focus
   compris ; seul un menu ouvert depuis la barre du haut suit le mode de la page. Le logo est peint en `--sgdf-nav-text`
   par-dessus l'image de Keycloak, qui ignore `currentColor`.
+
+## Textes par client
+
+Chaque clé ci-dessous se surcharge pour un client dans _Realm settings_ > _Localization_ > _Realm overrides_, sous le
+nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge, la clé du thème s'applique.
+
+| Clé                    | Rôle                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `sgdfLoginEyebrow`     | Eyebrow de l'accueil                                                                  |
+| `sgdfLoginTitle`       | Titre de l'accueil                                                                    |
+| `sgdfLoginLead`        | Sous-titre ; une surcharge peut citer le nom du realm avec `{0}`                      |
+| `sgdfLoginLegal`       | Mention légale, `{0}` conditions d'utilisation, `{1}` confidentialité                 |
+| `sgdfLoginLegalTerms`  | Mention légale avec les seules conditions d'utilisation                               |
+| `sgdfLoginLegalPolicy` | Mention légale avec la seule politique de confidentialité                             |
+| `sgdfLoginSupport`     | Texte du lien support                                                                 |
+| `sgdfSupportUrl`       | URL du support, en `https://`, à saisir dans chaque langue ; sinon le lien est masqué |
+
+Les URL de la mention légale sont les champs natifs du client : _Terms of service URL_ et _Policy URL_. Le nom et la
+description du client viennent de ses champs _Name_ et _Description_.
 
 ## Réglage du realm
 
@@ -42,6 +66,7 @@ des couleurs de la charte que sgdf-ui garde identiques dans les deux modes.
 | ------------------------------------------------- | -------- | --------- | ---------------- |
 | Message d'erreur sous un champ                    | sombre   | 3,86:1    | 1.4.3            |
 | Lien (`--sgdf-color-link`)                        | sombre   | 3,76:1    | 1.4.3            |
+| Eyebrow de l'accueil (`--sgdf-color-success`)     | sombre   | 3,10:1    | 1.4.3            |
 | Icône d'une alerte d'avertissement                | clair    | 2,47:1    | 1.4.11           |
 | Page courante dans la barre latérale des consoles | les deux | 1,79:1    | 1.4.11, 1.4.1    |
 
