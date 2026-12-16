@@ -89,3 +89,10 @@
 	background-color: var(--sgdf-nav-text);
 	mask: url("../sgdf-ui/icons/logo.svg") center / contain no-repeat;
 }
+
+@media (forced-colors: active) {
+	.pf-v5-c-masthead__brand::before {
+		background-color: CanvasText;
+		forced-color-adjust: none;
+	}
+}
