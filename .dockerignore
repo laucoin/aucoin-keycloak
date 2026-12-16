@@ -1,4 +1,7 @@
 *
-!Dockerfile
-!providers/
-providers/.gitkeep
+!.npmrc
+!META-INF/
+!package.json
+!pnpm-lock.yaml
+!themes/
+themes/sgdf/common/resources/sgdf-ui/

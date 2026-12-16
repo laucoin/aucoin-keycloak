@@ -4,7 +4,7 @@ Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
 Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
-and an Aucoin theme. No theme exists yet.
+and an Aucoin theme. The `sgdf` theme exists (login).
 
 ## Open decisions
 
@@ -29,8 +29,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 | -------------- | ---------------------------------------------------------------------------------------- |
 | `themes/`      | Native Keycloak themes, one folder per theme                                             |
 | `docs/adr/`    | One decision per file, `NNN-title.md`, in French                                         |
-| `Dockerfile`   | The published image: Keycloak version pinned in `FROM`, `providers/` copied in           |
-| `providers/`   | Theme JARs put into the image, built, never committed                                    |
+| `Dockerfile`   | The published image: Keycloak version pinned in `FROM`, theme JAR built in a Node stage  |
+| `META-INF/`    | Descriptor of the theme JAR: each theme and its types                                    |
 | `compose.yaml` | Local Keycloak built from `Dockerfile` on PostgreSQL, `themes/` mounted, theme cache off |
 | `data/`        | Local PostgreSQL data, never committed                                                   |
 | `.env.example` | Local variables of `compose.yaml`, copied to `.env` (never committed)                    |
@@ -112,7 +112,7 @@ Dumb code: the simplest thing that works, readable by someone who did not write 
 ## Review before PR
 
 1. Automated checks, blocking: `pnpm format:check`, and `./build-image.sh <tag>` (builds the image, checks Keycloak
-   starts) when `Dockerfile`, `providers/` or the theme build changes.
+   starts) when `Dockerfile`, `META-INF/` or the theme build changes.
 2. Every touched page tried in the local Keycloak (`docker compose up`), light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (sign-in, registration, credentials, account): `/security-review` on the diff.

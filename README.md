@@ -15,7 +15,7 @@ Thèmes prévus :
 Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Ils entrent dans l'image sous
 forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)). Reste à décider : la source visuelle du thème Aucoin.
 
-Aucun thème n'existe encore.
+Thème disponible : [`sgdf`](themes/sgdf/README.md) (connexion).
 
 | Dossier     | Contenu                                        |
 | ----------- | ---------------------------------------------- |
@@ -74,8 +74,9 @@ docker compose up
 
 Keycloak sur PostgreSQL, données dans `data/` (jamais commité ; le supprimer repart d'une base vide). Console d'admin
 sur [localhost:8080](http://localhost:8080), identifiants de `.env`. Le dossier `themes/` est monté sans cache : une
-modification se voit en rechargeant la page. L'image locale est construite depuis le même [`Dockerfile`](Dockerfile) que
-l'image publiée.
+modification se voit en rechargeant la page, le dossier passant avant le JAR de l'image. `pnpm install` y copie la
+source visuelle (`@sgdf/ui`) : le relancer après une montée de version. L'image locale est construite depuis le même
+[`Dockerfile`](Dockerfile) que l'image publiée.
 
 Les identifiants d'admin de `.env` ne servent qu'à la création de la base : après un changement, supprimer `data/`.
 
@@ -123,8 +124,6 @@ Dependabot propose chaque nouvelle version de Keycloak dans une PR ; une fois fu
 du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
 
 #### JAR des thèmes
-
-> [!NOTE] Le JAR sera publié avec chaque version dès le premier thème.
 
 1. Télécharger le JAR de la version voulue dans les assets de sa
    [release](https://github.com/laucoin/aucoin-keycloak/releases), en vérifiant que la version de Keycloak visée est

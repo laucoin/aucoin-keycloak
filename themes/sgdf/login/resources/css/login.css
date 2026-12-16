@@ -1,0 +1,31 @@
+:root {
+	--keycloak-bg-logo-url: none;
+	--keycloak-card-top-color: var(--sgdf-brand-primary);
+}
+
+.login-pf body {
+	background-color: var(--sgdf-color-bg-page);
+}
+
+#kc-header-wrapper {
+	color: var(--sgdf-color-text-heading) !important;
+}
+
+.pf-v5-c-login__main {
+	--pf-v5-c-login__main--BackgroundColor: var(--sgdf-color-bg-default);
+}
+
+.pf-v5-c-helper-text__item.pf-m-error {
+	gap: var(--sgdf-spacing-x-small);
+}
+
+.pf-v5-c-helper-text__item.pf-m-error::before {
+	color: var(--sgdf-color-danger);
+	content: "\f06a" / "";
+	font-family: "Font Awesome 5 Free";
+	font-weight: 900;
+}
+
+.pf-screen-reader {
+	display: none;
+}
