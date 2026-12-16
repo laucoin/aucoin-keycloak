@@ -37,18 +37,21 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
 Chaque clé ci-dessous se surcharge pour un client dans _Realm settings_ > _Localization_ > _Realm overrides_, sous le
 nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge, la clé du thème s'applique.
 
-| Clé                    | Rôle                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| `sgdfLoginEyebrow`     | Eyebrow de l'accueil                                                                  |
-| `sgdfLoginTitle`       | Titre de l'accueil                                                                    |
-| `sgdfLoginLead`        | Sous-titre ; une surcharge peut citer le nom du realm avec `{0}`                      |
-| `sgdfLoginLegal`       | Mention légale, `{0}` conditions d'utilisation, `{1}` confidentialité                 |
-| `sgdfLoginLegalTerms`  | Mention légale avec les seules conditions d'utilisation                               |
-| `sgdfLoginLegalPolicy` | Mention légale avec la seule politique de confidentialité                             |
-| `sgdfLoginSupport`     | Texte du lien support                                                                 |
-| `sgdfSupportUrl`       | URL du support, en `https://`, à saisir dans chaque langue ; sinon le lien est masqué |
-| `sgdfLoginHeroCaption` | Accroche au-dessus de la citation, sur grand écran                                    |
-| `sgdfLoginHeroQuote`   | Citation sur la photo, sur grand écran ; vide par défaut, rien ne s'affiche alors     |
+- Saisir la surcharge dans chaque langue du realm : une langue oubliée garde le texte du thème.
+- Doubler chaque apostrophe (`d''ensemble`) : une apostrophe simple disparaît à l'affichage.
+
+| Clé                    | Rôle                                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `sgdfLoginEyebrow`     | Eyebrow de l'accueil                                                                                                                     |
+| `sgdfLoginTitle`       | Titre de l'accueil                                                                                                                       |
+| `sgdfLoginLead`        | Sous-titre ; une surcharge peut citer le nom du realm avec `{0}`                                                                         |
+| `sgdfLoginLegal`       | Mention légale, `{0}` conditions d'utilisation, `{1}` confidentialité                                                                    |
+| `sgdfLoginLegalTerms`  | Mention légale avec les seules conditions d'utilisation                                                                                  |
+| `sgdfLoginLegalPolicy` | Mention légale avec la seule politique de confidentialité                                                                                |
+| `sgdfLoginSupport`     | Texte du lien support                                                                                                                    |
+| `sgdfSupportUrl`       | URL du support, par défaut une issue de ce dépôt ; une surcharge se saisit dans chaque langue, une valeur hors `https://` masque le lien |
+| `sgdfLoginHeroCaption` | Accroche au-dessus de la citation, sur grand écran                                                                                       |
+| `sgdfLoginHeroQuote`   | Citation sur la photo, sur grand écran ; vide par défaut, rien ne s'affiche alors                                                        |
 
 La photo d'un client se déclare dans `login/theme.properties` : `sgdfPhoto.<clientId>=img/<fichier>`, le fichier dans
 `login/resources/img/`. Sans elle, `sgdfPhoto` donne celle de Registry (`img/login-hero.webp`). Toute nouvelle photo
@@ -57,8 +60,27 @@ demande de mesurer le contraste de l'accroche et de la citation dessus (4,5:1 au
 Photo de Registry : « Registry, Copyright 2024-2026 Luc Aucoin », sous licence Apache 2.0,
 [gitlab.com/sgdf/projets-benevoles/registry](https://gitlab.com/sgdf/projets-benevoles/registry).
 
-Les URL de la mention légale sont les champs natifs du client : _Terms of service URL_ et _Policy URL_. Le nom et la
-description du client viennent de ses champs _Name_ et _Description_.
+### Champs natifs de Keycloak
+
+| Affiché                                          | Champ                            | Si le champ est vide   |
+| ------------------------------------------------ | -------------------------------- | ---------------------- |
+| Nom de l'application                             | _Name_ du client                 | Ni nom ni description  |
+| Description                                      | _Description_ du client          | Le nom seul            |
+| Lien vers les conditions d'utilisation           | _Terms of service URL_ du client | Lien masqué            |
+| Lien vers la politique de confidentialité        | _Policy URL_ du client           | Lien masqué            |
+| Nom de l'organisation, commun à tous les clients | _Display name_ du realm          | Nom technique du realm |
+
+Sans aucune des deux URL, toute la mention légale est masquée.
+
+### Exemple : Registry
+
+1. Client `registry`, onglet _Settings_ : _Name_ `Registry`, _Description_ `Gestion des présences par projet`.
+2. Même client, _Terms of service URL_ et _Policy URL_ : les adresses des deux pages de Registry.
+3. _Realm settings_ > _Localization_ > _Realm overrides_, en français puis en anglais :
+
+| Clé                           | Français                                       | Anglais                               |
+| ----------------------------- | ---------------------------------------------- | ------------------------------------- |
+| `sgdfLoginHeroQuote.registry` | `« Avoir une vue d''ensemble des présences. »` | `“Having an overview of attendance.”` |
 
 ## Valeurs reprises de Registry
 
