@@ -31,6 +31,11 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
   aux bords du menu utilisateur. Ces deux barres gardent les mêmes couleurs en clair et en sombre, anneau de focus
   compris ; seul un menu ouvert depuis la barre du haut suit le mode de la page. Le logo est peint en `--sgdf-nav-text`
   par-dessus l'image de Keycloak, qui ignore `currentColor`.
+- `common/resources/css/patternfly.css` donne aux fenêtres, menus, bulles d'aide, infobulles, onglets horizontaux et
+  étiquettes des consoles l'aspect de `sgdf-dialog`, `sgdf-menu`, `sgdf-popover`, `sgdf-tooltip`, `sgdf-tab-group` et
+  `sgdf-tag`. Deux valeurs n'y ont pas de jeton : le voile derrière une fenêtre (55 %) et l'interlettrage des étiquettes
+  (`0.02em`). Les étiquettes violettes, cyan et dorées gardent les couleurs de PatternFly : sgdf-ui n'a pas d'état
+  équivalent.
 - Le choix d'une application d'authentification reprend les pastilles de `sgdf-radio-group` (`appearance="button"`) : il
   n'y en a qu'une à retenir, et un nom long, saisi par l'utilisateur, passe à la ligne. La coche est le dessin inscrit
   dans `sgdf-radio`, à recopier si une montée de sgdf-ui le change. Les pastilles ont la hauteur des champs de Keycloak.
@@ -112,13 +117,19 @@ Couleurs, tokens et thèmes ») : « Les couleurs de la charte ne sont pas modif
 documenté, chiffré et testé, pas corrigé dans le composant ». Le lien (`--sgdf-color-link`) et les couleurs d'état sont
 des couleurs de la charte que sgdf-ui garde identiques dans les deux modes.
 
-| Où                                                | Mode     | Contraste | Critère WCAG 2.2 |
-| ------------------------------------------------- | -------- | --------- | ---------------- |
-| Message d'erreur sous un champ                    | sombre   | 3,86:1    | 1.4.3            |
-| Lien (`--sgdf-color-link`)                        | sombre   | 3,76:1    | 1.4.3            |
-| Eyebrow de l'accueil (`--sgdf-color-success`)     | sombre   | 3,10:1    | 1.4.3            |
-| Icône d'une alerte d'avertissement                | clair    | 2,47:1    | 1.4.11           |
-| Page courante dans la barre latérale des consoles | les deux | 1,79:1    | 1.4.11, 1.4.1    |
+| Où                                                | Mode     | Contraste                         | Critère WCAG 2.2 |
+| ------------------------------------------------- | -------- | --------------------------------- | ---------------- |
+| Message d'erreur sous un champ                    | sombre   | 3,86:1                            | 1.4.3            |
+| Lien (`--sgdf-color-link`)                        | sombre   | 3,76:1, 3,45:1 dans un tableau    | 1.4.3            |
+| Astérisque d'un champ obligatoire                 | sombre   | 3,86:1                            | 1.4.3            |
+| Étiquette bleue                                   | les deux | 4,27:1 en clair, 3,13:1 en sombre | 1.4.3            |
+| Étiquette verte                                   | sombre   | 2,66:1                            | 1.4.3            |
+| Étiquette orange                                  | clair    | 2,25:1                            | 1.4.3            |
+| Étiquette rouge                                   | les deux | 4,14:1 en clair, 3,24:1 en sombre | 1.4.3            |
+| Étiquette neutre                                  | les deux | 4,39:1 en clair, 4,45:1 en sombre | 1.4.3            |
+| Eyebrow de l'accueil (`--sgdf-color-success`)     | sombre   | 3,10:1                            | 1.4.3            |
+| Icône d'une alerte d'avertissement                | clair    | 2,47:1                            | 1.4.11           |
+| Page courante dans la barre latérale des consoles | les deux | 1,79:1                            | 1.4.11, 1.4.1    |
 
 La page courante de la barre latérale ne se distingue que par son fond, comme dans `sgdf-sidebar` et `sgdf-nav-item`
 (texte de navigation mêlé à 20 % au fond, sans barre ni graisse). Son texte garde 6,64:1 et Keycloak l'annonce aux
