@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@laucoin/aucoin-design-system':
-        specifier: 1.0.0
-        version: 1.0.0(@awesome.me/webawesome@3.16.0(@floating-ui/utils@0.2.12)(@types/react@19.3.3))
+        specifier: 1.2.0
+        version: 1.2.0(@awesome.me/webawesome@3.16.0(@floating-ui/utils@0.2.12)(@types/react@19.3.3))
       '@semantic-release/changelog':
         specifier: 8.0.0
         version: 8.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))
@@ -261,13 +261,13 @@ packages:
   '@konnorr/qr-creator@1.1.0':
     resolution: {integrity: sha512-6Ae3AfG45MOqF9Qde+1YxIxKf/GUsRmcriV7iCb/HaR+Mk1YDFYP3RINDRMI8z8YMWW3BnSthOujX9RoOex/Kw==}
 
-  '@laucoin/aucoin-design-system@1.0.0':
-    resolution: {integrity: sha512-OiNFlfH9xAYZhMuy1okwPOfjy+zLHOYoOdeczkJmra28LOhDNz5S1olj3w/J1vuFE4ekue7bE5hg3AhDJuVE0A==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-system/1.0.0/1ad5908b5f456a2aaa93cab1ff0ced9609a77746}
+  '@laucoin/aucoin-design-system@1.2.0':
+    resolution: {integrity: sha512-gfn8Z/pa9ugSmwvYqxsQwKyNTdKDeK8o/MwhlZucAlx5RDEHCABfQD6K3RCIqXYw1HMBfOyHhfhEv3/9NpXQ/w==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-system/1.2.0/85933d635b76a1a5be0770106a574c4ce250e2ca}
     peerDependencies:
       '@awesome.me/webawesome': 3.16.0
 
-  '@laucoin/aucoin-design-tokens@1.2.0':
-    resolution: {integrity: sha512-UbzU4YN8JSo5FBQPesjheOZOAjgR+dBTAnz4Znjkqf0B13L/aBqRK+4OeeAsSOilXc9w4rd+RDbq8H8Ii10BDg==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-tokens/1.2.0/b7e719c14ef8be966491ddd385d729b33f06f0c4}
+  '@laucoin/aucoin-design-tokens@1.4.0':
+    resolution: {integrity: sha512-T2TVQwbzIeA3G87K7QLiEQkkgirtQ+srW+kaC+pJkmOxcs5NUKnzYu+3Pwvq+6QwYv4Xo14j6Qj8rEYFZ8sQcA==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-tokens/1.4.0/381c0eebce9a246a875d77698605394b431184ac}
 
   '@lit-labs/ssr-client@1.1.8':
     resolution: {integrity: sha512-PjGh81oKsoI64m3IDjTqqjhC7dr2uC/o0jrllUb5gRAyp/RlAHxapgJrjq9kWz97faCHLQ8jUlTi6tGm+8fgyA==}
@@ -1585,14 +1585,14 @@ snapshots:
 
   '@konnorr/qr-creator@1.1.0': {}
 
-  '@laucoin/aucoin-design-system@1.0.0(@awesome.me/webawesome@3.16.0(@floating-ui/utils@0.2.12)(@types/react@19.3.3))':
+  '@laucoin/aucoin-design-system@1.2.0(@awesome.me/webawesome@3.16.0(@floating-ui/utils@0.2.12)(@types/react@19.3.3))':
     dependencies:
       '@awesome.me/webawesome': 3.16.0(@floating-ui/utils@0.2.12)(@types/react@19.3.3)
       '@fortawesome/fontawesome-free': 7.3.1
-      '@laucoin/aucoin-design-tokens': 1.2.0
+      '@laucoin/aucoin-design-tokens': 1.4.0
       lit: 3.3.3
 
-  '@laucoin/aucoin-design-tokens@1.2.0': {}
+  '@laucoin/aucoin-design-tokens@1.4.0': {}
 
   '@lit-labs/ssr-client@1.1.8':
     dependencies:

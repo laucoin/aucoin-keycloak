@@ -6,7 +6,7 @@ sans ses composants : ce sont des web components en JavaScript
 
 | Élément         | Valeur                                                                                              |
 | --------------- | --------------------------------------------------------------------------------------------------- |
-| Source          | `@laucoin/aucoin-design-system` 1.0.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
+| Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
 | Base Keycloak   | 26.8.3                                                                                              |
 | Types           | `login` (hérite de [`shared`](../shared/README.md), lui-même de `keycloak.v2`)                      |
 | Pages réécrites | Aucune en propre ; quatre pages de connexion viennent de [`shared`](../shared/README.md)            |
@@ -31,7 +31,7 @@ reste en clair. Le nom affiché est le _Display name_ du realm.
 
 ## Contrastes
 
-Calculés sur les valeurs du design system 1.0.0.
+Calculés sur les valeurs du design system 1.2.0.
 
 | Où                                      | Clair   | Sombre  | Minimum |
 | --------------------------------------- | ------- | ------- | ------- |

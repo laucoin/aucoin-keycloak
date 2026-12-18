@@ -8,7 +8,7 @@
 		"postinstall": "./copy-sources.sh"
 	},
 	"devDependencies": {
-		"@laucoin/aucoin-design-system": "1.0.0",
+		"@laucoin/aucoin-design-system": "1.2.0",
 		"@semantic-release/changelog": "8.0.0",
 		"@semantic-release/git": "12.0.0",
 		"@sgdf/ui": "2.5.0",
