@@ -14,7 +14,10 @@ services:
       retries: 10
 
   keycloak:
-    build: .
+    build:
+      context: .
+      secrets:
+        - node_auth_token
     pull_policy: build
     command: start-dev --spi-theme--cache-themes=false --spi-theme--cache-templates=false --spi-theme--static-max-age=-1
     environment:
@@ -31,3 +34,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+secrets:
+  node_auth_token:
+    environment: NODE_AUTH_TOKEN

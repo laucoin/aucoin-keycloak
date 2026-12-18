@@ -5,9 +5,10 @@
 	"scripts": {
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"postinstall": "rm -rf themes/sgdf/common/resources/sgdf-ui && mkdir -p themes/sgdf/common/resources/sgdf-ui/styles themes/sgdf/common/resources/sgdf-ui/icons && cp node_modules/@sgdf/ui/dist/styles/fonts.css node_modules/@sgdf/ui/dist/styles/tokens.css themes/sgdf/common/resources/sgdf-ui/styles/ && cp node_modules/@sgdf/ui/dist/icons/sgdf-picto/logo-symbole.svg node_modules/@sgdf/ui/dist/icons/solid/mountain.svg themes/sgdf/common/resources/sgdf-ui/icons/ && cp -R node_modules/@sgdf/ui/dist/assets themes/sgdf/common/resources/sgdf-ui/ && sed -e 's|<svg [^>]*><symbol id=[^ ]* |<svg |' -e 's|</symbol>||' node_modules/@sgdf/ui/dist/icons/sgdf-picto/logo-symbole.svg > themes/sgdf/common/resources/sgdf-ui/icons/logo.svg"
+		"postinstall": "./copy-sources.sh"
 	},
 	"devDependencies": {
+		"@laucoin/aucoin-design-system": "1.0.0",
 		"@semantic-release/changelog": "8.0.0",
 		"@semantic-release/git": "12.0.0",
 		"@sgdf/ui": "2.5.0",
