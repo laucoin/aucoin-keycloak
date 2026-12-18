@@ -348,30 +348,30 @@ input:checked + .pf-v5-c-tile .pf-v5-c-tile__title::before {
 	color: var(--sgdf-color-default);
 }
 
-.sgdf-title {
+.login-title {
 	display: flex;
 	flex-direction: column;
 	gap: var(--sgdf-space-2);
 }
 
-.sgdf-title__eyebrow {
+.login-title__eyebrow {
 	color: var(--sgdf-color-success);
 	font-size: var(--sgdf-text-xs);
 	font-weight: var(--sgdf-font-weight-bold);
 	text-transform: uppercase;
 }
 
-.sgdf-title #kc-page-title {
+.login-title #kc-page-title {
 	color: var(--sgdf-color-text-heading);
 	font-size: var(--sgdf-text-4xl);
 	font-weight: var(--sgdf-font-weight-bold);
 }
 
-.sgdf-title__lede {
+.login-title__lede {
 	color: var(--sgdf-color-text-light);
 }
 
-.sgdf-footer {
+.login-footer {
 	padding-inline: var(--sgdf-space-4);
 	font-size: var(--sgdf-text-xs);
 	text-align: center;
