@@ -377,6 +377,10 @@ input:checked + .pf-v5-c-tile .pf-v5-c-tile__title::before {
 	text-align: center;
 }
 
+.login-footer + .login-footer {
+	margin-block-start: var(--sgdf-space-4);
+}
+
 .sgdf-hero {
 	display: none;
 }
