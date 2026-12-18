@@ -3,14 +3,15 @@
 Keycloak themes of Luc Aucoin: complete themes (login, email, account, admin). A theme takes its visual values from an
 external source pinned on a tag; it never defines colours, typography or components of its own. No brand here.
 
-Planned themes: one based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`, Lit + Web Awesome web components),
-and an Aucoin theme. The `sgdf` theme exists (login, account, admin, email).
+Themes: `sgdf` (login, account, admin, email), based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`), and
+`aucoin` (login; account, admin and email planned), based on `@laucoin/aucoin-design-system` (ADR-008). Both sources are
+Lit + Web Awesome web components.
 
 ## Open decisions
 
 Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
 
-- Visual source of the Aucoin theme: `laucoin/aucoin-design-tokens` or a design system built on it.
+None.
 
 ## Languages
 
@@ -25,16 +26,17 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Structure
 
-| Path           | Content                                                                                  |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| `themes/`      | Native Keycloak themes, one folder per theme                                             |
-| `docs/adr/`    | One decision per file, `NNN-title.md`, in French                                         |
-| `Dockerfile`   | The published image: Keycloak version pinned in `FROM`, theme JAR built in a Node stage  |
-| `META-INF/`    | Descriptor of the theme JAR: each theme and its types                                    |
-| `compose.yaml` | Local Keycloak built from `Dockerfile` on PostgreSQL, `themes/` mounted, theme cache off |
-| `data/`        | Local PostgreSQL data, never committed                                                   |
-| `.env.example` | Local variables of `compose.yaml`, copied to `.env` (never committed)                    |
-| `.claude/`     | Agents, skills and permissions of this repository                                        |
+| Path              | Content                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `themes/`         | Native Keycloak themes, one folder per theme                                             |
+| `docs/adr/`       | One decision per file, `NNN-title.md`, in French                                         |
+| `Dockerfile`      | The published image: Keycloak version pinned in `FROM`, theme JAR built in a Node stage  |
+| `META-INF/`       | Descriptor of the theme JAR: each theme and its types                                    |
+| `copy-sources.sh` | Copies the visual sources from `node_modules` into the themes, run by `pnpm install`     |
+| `compose.yaml`    | Local Keycloak built from `Dockerfile` on PostgreSQL, `themes/` mounted, theme cache off |
+| `data/`           | Local PostgreSQL data, never committed                                                   |
+| `.env.example`    | Local variables of `compose.yaml`, copied to `.env` (never committed)                    |
+| `.claude/`        | Agents, skills and permissions of this repository                                        |
 
 ## Keycloak rules
 
@@ -43,8 +45,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - Emails: no JavaScript, no web component. Only there, the values of the source are copied, in the `theme.properties` of
   the `email` type (ADR-005).
 - No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source, taken
-  as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`. A client's brand colours the main
-  button and the photo veil of the sign-in page, nothing else (ADR-006).
+  as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`. In `sgdf`, a client's brand colours
+  the main button and the photo veil of the sign-in page, nothing else (ADR-006).
 - Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
   focus visible, WCAG 2.2 AA in light and dark (no tool checks it: ratios are computed and given in the PR). Exception:
   a gap inherited from Keycloak that properties, CSS or messages cannot fix is listed in the theme's `README.md` with
@@ -80,10 +82,10 @@ Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then
   small fix is a single issue, from `story.yml` without its epic.
 - Acceptance criteria are testable in the local Keycloak and cover light and dark, keyboard only.
 - The AI proposes the epic, then each story; the user validates each one before any code.
-- One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `claude`
-  for the AI (`claude/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one
-  PR into `main` titled like a commit, `<type>(#<issue>): <summary in French>`
-  (`feat(#4): habille la page de connexion`), whose summary starts with `Closes #<issue>`. No stacked PRs.
+- One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `ai` for
+  the AI (`ai/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one PR into
+  `main` titled like a commit, `<type>(#<issue>): <summary in French>` (`feat(#4): habille la page de connexion`), whose
+  summary starts with `Closes #<issue>`. No stacked PRs.
 - Conventional Commits with the issue number: `feat(#15): …`, plus the task number: `feat(#15-2): …`. At most 5 commits
   per PR, each one builds. Review feedback fixes the faulty commit (`git commit --fixup`, then
   `git rebase --autosquash main`).
@@ -123,6 +125,8 @@ Dumb code: the simplest thing that works, readable by someone who did not write 
 
 - Node through NVM (`.nvmrc`), pnpm installed globally (it then follows `packageManager`), Docker for the local
   Keycloak.
+- `NODE_AUTH_TOKEN`, a GitHub token with `read:packages`, is needed by `pnpm install`, `./build-image.sh` and
+  `docker compose` (ADR-007). It is read from the environment, never written in a file of this repository.
 - Line length: 120 everywhere, set once in `.editorconfig` and mirrored by Prettier (`proseWrap: always` for Markdown);
   only tables may exceed it. Tabs, except YAML whose specification forbids them.
 - Markdown, YAML and JSON formatted by Prettier: `pnpm format`; the `pre-commit` hook checks the staged content of each
@@ -133,10 +137,10 @@ Dumb code: the simplest thing that works, readable by someone who did not write 
 
 ## AI permissions
 
-Allowed without asking: create, edit, move and close issues and sub-issues; create `claude/` branches, write code,
-commit and push on them, force push with `--force-with-lease` on them only (never `main`, a user's branch or a tag);
-open and update pull requests; answer and resolve review threads; read `laucoin/aucoin-design-tokens`,
-`laucoin/aucoin-habitat` and `sgdf-ui` for reference.
+Allowed without asking: create, edit, move and close issues and sub-issues; create `ai/` branches, write code, commit
+and push on them, force push with `--force-with-lease` on them only (never `main`, a user's branch or a tag); open and
+update pull requests; answer and resolve review threads; read `laucoin/aucoin-design-tokens`, `laucoin/aucoin-habitat`
+and `sgdf-ui` for reference.
 
 Forbidden, unless the user asks explicitly in the conversation:
 
