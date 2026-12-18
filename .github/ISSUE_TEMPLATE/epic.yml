@@ -87,7 +87,7 @@ body:
       label: "🏁 Définition de terminé"
       options:
         - label: "Chaque story : critères d'acceptation verts, PR relue"
-        - label: "Contrôles automatiques et relecture IA sans blocage ni nit"
+        - label: "Contrôles automatiques et relecture IA sans blocage, chaque axe à 90/100 minimum"
         - label: "Toutes les pages testées en clair et en sombre, au clavier seul"
         - label: "L'utilisateur a essayé le thème"
         - label: "Doc et ADR à jour"

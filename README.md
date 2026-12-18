@@ -152,12 +152,12 @@ dans la release GitHub et dans `CHANGELOG.md`.
 > [!WARNING] Tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une pull
 > request.
 
-| Élément | Nommage                                                                          | Exemple                                  |
-| ------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
-| Branche | `<pseudo>/<type>/<n° issue>`, `ai/…` pour l'IA                                   | `laucoin/feat/4`                         |
-| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue        | `feat(#4): habille la page de connexion` |
-| PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu           | `feat(#4): habille la page de connexion` |
-| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par le workflow `Release` | `1.0.0`                                  |
+| Élément | Nommage                                                                                                       | Exemple                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Branche | `<pseudo>/<type>/<n° issue>`, `ai/…` pour l'IA                                                                | `laucoin/feat/4`                         |
+| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue                                     | `feat(#4): habille la page de connexion` |
+| PR      | Vers `main`, ou la branche de la story précédente ; titrée comme un commit, avec le niveau de version attendu | `feat(#4): habille la page de connexion` |
+| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par le workflow `Release`                              | `1.0.0`                                  |
 
 | Changement                                                  | Version           |
 | ----------------------------------------------------------- | ----------------- |
