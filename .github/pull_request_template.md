@@ -27,7 +27,7 @@ Closes #
 - [ ] Gestionnaires de mots de passe et passkeys non cassés
 - [ ] Aucune valeur en dur : tout vient de la source visuelle
 - [ ] Pages réécrites listées avec leur version Keycloak
-- [ ] Relecture IA sans blocage ni nit
+- [ ] Relecture IA sans blocage, chaque axe à 90/100 minimum
 - [ ] 5 commits au plus, chacun construit
 
 ## 💬️ Notes pour les relecteurs
