@@ -30,7 +30,8 @@ configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds w
   the `email` type (ADR-005).
 - No colour, size, font or duration written in a theme: every visual value comes from the theme's pinned source, taken
   as it is (ADR-004). A value the source lacks is listed in the theme's `README.md`. In `sgdf`, a client's brand colours
-  the main button and the photo veil of the sign-in page, nothing else (ADR-006).
+  the main button and the photo veil of the sign-in page, nothing else (ADR-006). In `aucoin`, a client's colour applies
+  to the whole sign-in page (ADR-009).
 - Sign-in never breaks: `autocomplete` attributes, password managers, passkeys (`webauthn` autofill), keyboard use,
   focus visible, WCAG 2.2 AA in light and dark (no tool checks it: ratios are computed and given in the PR). Exception:
   a gap inherited from Keycloak that properties, CSS or messages cannot fix is listed in the theme's `README.md` with
