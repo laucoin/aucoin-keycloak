@@ -1,6 +1,10 @@
 {
 	"themes": [
 		{
+			"name": "aucoin",
+			"types": ["common", "login"]
+		},
+		{
 			"name": "sgdf",
 			"types": ["common", "login", "account", "admin", "email"]
 		}
