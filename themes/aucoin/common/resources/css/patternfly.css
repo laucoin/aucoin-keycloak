@@ -44,7 +44,7 @@
 	--pf-v5-global--info-color--100: var(--wa-color-brand-fill-loud);
 	--pf-v5-global--disabled-color--100: var(--ads-disabled-content);
 	--pf-v5-global--disabled-color--200: var(--ads-disabled-fill);
-	--pf-v5-global--disabled-color--300: var(--ads-disabled-content);
+	--pf-v5-global--disabled-color--300: var(--ads-disabled-fill);
 	--pf-v5-global--BorderRadius--sm: var(--wa-border-radius-m);
 	--pf-v5-global--BorderRadius--lg: var(--wa-border-radius-l);
 	--pf-v5-global--BoxShadow--md: var(--wa-shadow-s);
@@ -174,4 +174,8 @@ a.pf-v5-c-button {
 	--alert-background: var(--wa-color-warning-fill-quiet);
 	--alert-border: var(--wa-color-warning-border-quiet);
 	--alert-color: var(--wa-color-warning-on-quiet);
+}
+
+.pf-v5-theme-dark {
+	--pf-v5-global--disabled-color--300: var(--ads-disabled-content);
 }
