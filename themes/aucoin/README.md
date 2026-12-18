@@ -8,7 +8,7 @@ sans ses composants : ce sont des web components en JavaScript
 | --------------- | --------------------------------------------------------------------------------------------------- |
 | Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
 | Base Keycloak   | 26.8.3                                                                                              |
-| Types           | `login` et `email` (héritent de [`shared`](../shared/README.md))                                    |
+| Types           | `login` et `email` (héritent de [`shared`](../shared/README.md)), `account` (de `keycloak.v3`)      |
 | Pages réécrites | Aucune en propre ; connexion et emails viennent de [`shared`](../shared/README.md)                  |
 
 ## Fonctionnement
@@ -17,6 +17,7 @@ sans ses composants : ce sont des web components en JavaScript
   sélecteur du mode sombre y est remplacé par celui de Keycloak.
 - `common/resources/css/patternfly.css` reporte les variables du design system sur celles de PatternFly 5. Les messages
   reprennent `ads-callout` (fond teinté, bordure, texte assorti), les champs et boutons `ads-input` et `ads-button`.
+  Menus, fenêtres et étiquettes de la console de compte reprennent `ads-menu`, `ads-dialog` et `ads-tag`.
 - `login/resources/css/login.css` règle la page de connexion : un bandeau à la couleur de l'application, puis une
   colonne centrée à même la page, sans carte ni ombre. Champs et boutons ont la hauteur minimale de cible du design
   system (`--size-touch-minimum`, 48 px).
@@ -29,11 +30,14 @@ sans ses composants : ce sont des web components en JavaScript
 - L'icône de l'onglet est le logo Aucoin, à la version du mode du système (`favicons.*` de `login/theme.properties`). Un
   navigateur l'affiche à 16 px, sous les 20 px que demande le design system : il n'en existe pas de petite version.
 - L'accueil et le pied de page reprennent les styles de texte d'`ads-page-title` et d'`ads-footer`.
+- `common/resources/css/console.css` règle ce que la console de compte fixe elle-même : écran de chargement, fond de
+  page, barre du haut sarcelle et menu latéral sur le fond des panneaux. La page courante s'y distingue par sa couleur,
+  sa graisse et un trait, comme dans `ads-nav-item`. Le logo de la barre passe à sa version encre en mode sombre.
 
 ## Réglage du realm
 
-_Realm settings_ > _Themes_ : _Login theme_ et _Email theme_ `aucoin`. Le mode sombre suit le système ; _Dark mode_
-désactivé, la page reste en clair. Le nom affiché est le _Display name_ du realm.
+_Realm settings_ > _Themes_ : _Login theme_, _Account theme_ et _Email theme_ `aucoin`. Le mode sombre suit le système ;
+_Dark mode_ désactivé, la page reste en clair. Le nom affiché est le _Display name_ du realm.
 
 ## Textes et couleur par client
 
@@ -64,6 +68,10 @@ version 146 ne connaît pas `@scope`, dont le design system se sert : toutes les
 | Titre d'une méthode à l'appui, message d'information | 5,97:1 / 6,21:1 | 7,13:1 / 6,24:1 | 7,44:1 / 5,78:1  | 5,80:1 / 6,06:1 |
 
 Le bandeau n'a aucun élément au clavier : l'anneau de focus ne s'y lirait pas (moins de 1,6:1).
+
+## Console de compte
+
+Elle est toujours en sarcelle : la couleur par client ne vaut que pour la connexion. Aucune page n'est réécrite.
 
 ## Emails
 
@@ -109,6 +117,25 @@ couleurs sont dans le tableau par client.
 | Application d'authentification choisie  | 6,92:1  | 8,81:1  | 4,5:1   |
 | Bordure d'une application non choisie   | 3,66:1  | 7,43:1  | 3:1     |
 
+Console de compte :
+
+| Où                                           | Clair   | Sombre  | Minimum |
+| -------------------------------------------- | ------- | ------- | ------- |
+| Barre du haut : texte, logo, anneau de focus | 6,92:1  | 8,81:1  | 4,5:1   |
+| Menu utilisateur, au survol et à l'appui     | 4,92:1  | 6,43:1  | 4,5:1   |
+| Menu latéral                                 | 15,10:1 | 14,13:1 | 4,5:1   |
+| Menu latéral, au survol et à l'appui         | 14,25:1 | 10,99:1 | 4,5:1   |
+| Page courante : texte et trait               | 5,97:1  | 6,21:1  | 4,5:1   |
+| Anneau de focus dans le menu latéral         | 5,17:1  | 8,47:1  | 3:1     |
+| Anneau de focus sur la page courante         | 4,88:1  | 6,59:1  | 3:1     |
+| Bouton de suppression                        | 8,15:1  | 7,63:1  | 4,5:1   |
+| Bouton de suppression au survol              | 9,77:1  | 8,04:1  | 4,5:1   |
+| Bouton de suppression à l'appui              | 7,23:1  | 5,07:1  | 4,5:1   |
+| Texte d'une fenêtre                          | 16,52:1 | 15,59:1 | 4,5:1   |
+| Étiquette bleue                              | 5,97:1  | 6,21:1  | 4,5:1   |
+| Étiquette verte                              | 7,92:1  | 8,15:1  | 4,5:1   |
+| Bordure d'un menu à choix                    | 3,66:1  | 7,43:1  | 3:1     |
+
 Emails :
 
 | Où                            | Clair   | Sombre  | Minimum |
@@ -122,12 +149,13 @@ L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-off
 
 ## Valeurs absentes de la source
 
-| Valeur                          | Usage                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------- |
-| `22.5rem`                       | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`               |
-| `32px`                          | Taille du logo des emails, entre les 20 px et les 80 px que permet le design system |
-| `'Segoe UI', Arial, sans-serif` | Polices des emails quand Atkinson Hyperlegible est absente                          |
-| `900`                           | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur         |
+| Valeur                          | Usage                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `22.5rem`                       | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`                            |
+| `32px`                          | Taille du logo des emails, entre les 20 px et les 80 px que permet le design system              |
+| `'Segoe UI', Arial, sans-serif` | Polices des emails quand Atkinson Hyperlegible est absente                                       |
+| `900`                           | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur                      |
+| `15%`                           | Part du texte mêlée au fond du menu utilisateur, au survol et à l'appui, recopiée d'`ads-navbar` |
 
 ## Écarts hérités de Keycloak
 
@@ -136,3 +164,5 @@ L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-off
 | Erreur sous un champ : annoncée et placée sous lui, mais sans lien dans le code (`aria-describedby`) | 1.3.1            | À ouvrir             |
 | Application d'authentification sans nom, affichée « unnamed »                                        | 3.1.2            | Corrigé après 26.8.3 |
 | Codes de secours : « Warning alert », lu en anglais par un lecteur d'écran                           | 3.1.2            | À ouvrir             |
+| Texte de chargement de la console, en anglais et sans clé                                            | 3.1.2            | À ouvrir             |
+| Logo de la barre du haut, lu « Logo » : le texte est écrit dans la console                           | 1.1.1            | À ouvrir             |
