@@ -7,6 +7,10 @@
 		{
 			"name": "sgdf",
 			"types": ["common", "login", "account", "admin", "email"]
+		},
+		{
+			"name": "shared",
+			"types": ["login"]
 		}
 	]
 }

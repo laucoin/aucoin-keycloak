@@ -8,8 +8,8 @@ sans ses composants : ce sont des web components en JavaScript
 | --------------- | --------------------------------------------------------------------------------------------------- |
 | Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
 | Base Keycloak   | 26.8.3                                                                                              |
-| Types           | `login` (hérite de `keycloak.v2`)                                                                   |
-| Pages réécrites | Aucune                                                                                              |
+| Types           | `login` (hérite de [`shared`](../shared/README.md), lui-même de `keycloak.v2`)                      |
+| Pages réécrites | Aucune en propre ; quatre pages de connexion viennent de [`shared`](../shared/README.md)            |
 
 ## Fonctionnement
 
@@ -20,6 +20,9 @@ sans ses composants : ce sont des web components en JavaScript
 - `login/resources/css/login.css` règle la page de connexion : une colonne centrée à même la page, sans carte ni ombre,
   le nom du realm au-dessus du titre. Champs et boutons ont la hauteur minimale de cible du design system
   (`--size-touch-minimum`, 48 px).
+- Le choix d'une méthode de connexion reprend `ads-tile`, celui d'une application d'authentification `ads-radio`
+  (`appearance="button"`). Au retrait de `select-authenticator.ftl`, la tuile est à reporter sur les classes
+  `kcSelectAuthList*` de Keycloak.
 
 ## Réglage du realm
 
@@ -47,6 +50,12 @@ Calculés sur les valeurs du design system 1.2.0.
 | Bordure d'un champ sur la page          | 3,66:1  | 7,43:1  | 3:1     |
 | Anneau de focus sur la page             | 5,66:1  | 9,34:1  | 3:1     |
 | Anneau de focus sur une carte survolée  | 4,88:1  | 6,59:1  | 3:1     |
+| Titre d'une méthode de connexion        | 6,92:1  | 8,81:1  | 4,5:1   |
+| Titre d'une méthode, à l'appui          | 5,97:1  | 6,21:1  | 4,5:1   |
+| Description d'une méthode               | 7,29:1  | 8,82:1  | 4,5:1   |
+| Description d'une méthode, à l'appui    | 6,29:1  | 6,22:1  | 4,5:1   |
+| Application d'authentification choisie  | 6,92:1  | 8,81:1  | 4,5:1   |
+| Bordure d'une application non choisie   | 3,66:1  | 7,43:1  | 3:1     |
 
 L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-offset`) : il se lit sur la page.
 
@@ -59,12 +68,8 @@ L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-off
 
 ## Écarts hérités de Keycloak
 
-| Où                                                                                                        | Critère WCAG 2.2 | Issue Keycloak       |
-| --------------------------------------------------------------------------------------------------------- | ---------------- | -------------------- |
-| Erreur sous un champ : annoncée et placée sous lui, mais sans lien dans le code (`aria-describedby`)      | 1.3.1            | À ouvrir             |
-| Choix d'une méthode de connexion : la touche Entrée n'active pas la carte                                 | 2.1.1            | Corrigé après 26.8.3 |
-| Choix d'une application d'authentification : impossible au clavier                                        | 2.1.1, 4.1.2     | Corrigé après 26.8.3 |
-| Choix d'une organisation : pas de titre de page                                                           | 2.4.2, 2.4.6     | À ouvrir             |
-| Choix d'une application d'authentification à réinitialiser : l'ordre du focus saute d'abord à la deuxième | 2.4.3            | Corrigé après 26.8.3 |
-| Application d'authentification sans nom, affichée « unnamed »                                             | 3.1.2            | Corrigé après 26.8.3 |
-| Codes de secours : « Warning alert », lu en anglais par un lecteur d'écran                                | 3.1.2            | À ouvrir             |
+| Où                                                                                                   | Critère WCAG 2.2 | Issue Keycloak       |
+| ---------------------------------------------------------------------------------------------------- | ---------------- | -------------------- |
+| Erreur sous un champ : annoncée et placée sous lui, mais sans lien dans le code (`aria-describedby`) | 1.3.1            | À ouvrir             |
+| Application d'authentification sans nom, affichée « unnamed »                                        | 3.1.2            | Corrigé après 26.8.3 |
+| Codes de secours : « Warning alert », lu en anglais par un lecteur d'écran                           | 3.1.2            | À ouvrir             |

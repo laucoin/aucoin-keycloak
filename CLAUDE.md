@@ -5,7 +5,7 @@ external source pinned on a tag; it never defines colours, typography or compone
 
 Themes: `sgdf` (login, account, admin, email), based on `sgdf-ui` (`gitlab.com/sgdf/projets-benevoles/sgdf-ui`), and
 `aucoin` (login; account, admin and email planned), based on `@laucoin/aucoin-design-system` (ADR-008). Both sources are
-Lit + Web Awesome web components.
+Lit + Web Awesome web components. `shared` is not selectable: it holds the login pages both themes inherit.
 
 ## Open decisions
 

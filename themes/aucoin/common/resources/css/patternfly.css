@@ -76,6 +76,10 @@ body {
 	--pf-v5-c-button--m-tertiary--hover--Color: var(--wa-color-text-normal);
 	--pf-v5-c-button--m-tertiary--focus--Color: var(--wa-color-text-normal);
 	--pf-v5-c-button--m-tertiary--active--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-tertiary--after--BorderColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-tertiary--hover--after--BorderColor: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-tertiary--focus--after--BorderColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-tertiary--active--after--BorderColor: var(--wa-color-text-normal);
 	--pf-v5-c-button--m-control--Color: var(--wa-color-text-quiet);
 	--pf-v5-c-button--m-control--hover--Color: var(--wa-color-text-normal);
 	--pf-v5-c-button--m-control--BorderRadius: var(--wa-border-radius-s);
