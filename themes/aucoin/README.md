@@ -9,7 +9,7 @@ sans ses composants : ce sont des web components en JavaScript
 | Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
 | Base Keycloak   | 26.8.3                                                                                              |
 | Types           | `login` (hérite de [`shared`](../shared/README.md), lui-même de `keycloak.v2`)                      |
-| Pages réécrites | Aucune en propre ; quatre pages de connexion viennent de [`shared`](../shared/README.md)            |
+| Pages réécrites | Aucune en propre ; celles de connexion viennent de [`shared`](../shared/README.md)                  |
 
 ## Fonctionnement
 
@@ -17,21 +17,59 @@ sans ses composants : ce sont des web components en JavaScript
   sélecteur du mode sombre y est remplacé par celui de Keycloak.
 - `common/resources/css/patternfly.css` reporte les variables du design system sur celles de PatternFly 5. Les messages
   reprennent `ads-callout` (fond teinté, bordure, texte assorti), les champs et boutons `ads-input` et `ads-button`.
-- `login/resources/css/login.css` règle la page de connexion : une colonne centrée à même la page, sans carte ni ombre,
-  le nom du realm au-dessus du titre. Champs et boutons ont la hauteur minimale de cible du design system
-  (`--size-touch-minimum`, 48 px).
+- `login/resources/css/login.css` règle la page de connexion : un bandeau à la couleur de l'application, puis une
+  colonne centrée à même la page, sans carte ni ombre. Champs et boutons ont la hauteur minimale de cible du design
+  system (`--size-touch-minimum`, 48 px).
 - Le choix d'une méthode de connexion reprend `ads-tile`, celui d'une application d'authentification `ads-radio`
   (`appearance="button"`). Au retrait de `select-authenticator.ftl`, la tuile est à reporter sur les classes
   `kcSelectAuthList*` de Keycloak.
+
+- `login/brand.ftl` compose le bandeau, à l'aspect d'`ads-navbar` (`appearance="solid"`) : logo, nom et description du
+  client, nom du realm. Sans nom de client, le nom du realm suit le logo. Le logo est d'une seule couleur, blanc en
+  clair, encre en sombre ; un lecteur d'écran le lit « Aucoin », sauf si ce nom est déjà écrit dans le bandeau.
+- L'icône de l'onglet est le logo Aucoin, à la version du mode du système (`favicons.*` de `login/theme.properties`). Un
+  navigateur l'affiche à 16 px, sous les 20 px que demande le design system : il n'en existe pas de petite version.
+- L'accueil et le pied de page reprennent les styles de texte d'`ads-page-title` et d'`ads-footer`.
 
 ## Réglage du realm
 
 _Realm settings_ > _Themes_ : _Login theme_ `aucoin`. Le mode sombre suit le système ; _Dark mode_ désactivé, la page
 reste en clair. Le nom affiché est le _Display name_ du realm.
 
+## Textes et couleur par client
+
+Chaque clé se surcharge pour un client sous le nom `<clé>.<clientId>` (par exemple `aucoinLoginBrand.registry`) : voir
+les règles de saisie et les champs du client dans [`shared`](../shared/README.md).
+
+| Clé                      | Rôle                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `aucoinLoginBrand`       | Couleur de l'application : `teal` (défaut), `blue`, `indigo` ou `terracotta` ; même valeur dans chaque langue |
+| `aucoinLoginEyebrow`     | Eyebrow de l'accueil                                                                                          |
+| `aucoinLoginTitle`       | Titre de l'accueil                                                                                            |
+| `aucoinLoginLead`        | Sous-titre ; une surcharge peut citer le nom du realm avec `{0}`                                              |
+| `aucoinLoginLegal`       | Mention légale, `{0}` conditions d'utilisation, `{1}` confidentialité                                         |
+| `aucoinLoginLegalTerms`  | Mention légale avec les seules conditions d'utilisation                                                       |
+| `aucoinLoginLegalPolicy` | Mention légale avec la seule politique de confidentialité                                                     |
+| `aucoinLoginSupport`     | Texte du lien support                                                                                         |
+| `aucoinSupportUrl`       | URL du support, par défaut une issue de ce dépôt ; une valeur hors `https://` masque le lien                  |
+
+La couleur s'applique au bandeau, au bouton principal, aux liens et aux éléments actifs
+([ADR-009](../../docs/adr/009-couleur-par-application.md)). Une valeur inconnue donne la sarcelle. Firefox avant la
+version 146 ne connaît pas `@scope`, dont le design system se sert : toutes les applications y sont en sarcelle.
+
+| Contraste, clair / sombre                            | `teal`          | `blue`          | `indigo`         | `terracotta`    |
+| ---------------------------------------------------- | --------------- | --------------- | ---------------- | --------------- |
+| Bandeau, bouton principal, lien sur la page          | 6,92:1 / 8,81:1 | 8,39:1 / 8,85:1 | 8,73:1 / 7,96:1  | 6,73:1 / 8,36:1 |
+| Bouton principal au survol                           | 8,45:1 / 9,03:1 | 9,98:1 / 9,06:1 | 10,40:1 / 8,31:1 | 8,26:1 / 8,67:1 |
+| Bouton principal à l'appui                           | 6,19:1 / 5,78:1 | 7,36:1 / 5,79:1 | 7,72:1 / 5,28:1  | 5,99:1 / 5,49:1 |
+| Titre d'une méthode à l'appui, message d'information | 5,97:1 / 6,21:1 | 7,13:1 / 6,24:1 | 7,44:1 / 5,78:1  | 5,80:1 / 6,06:1 |
+
+Le bandeau n'a aucun élément au clavier : l'anneau de focus ne s'y lirait pas (moins de 1,6:1).
+
 ## Contrastes
 
-Calculés sur les valeurs du design system 1.2.0.
+Calculés sur les valeurs du design system 1.2.0. Lien, bouton et éléments actifs y sont en sarcelle ; les autres
+couleurs sont dans le tableau par client.
 
 | Où                                      | Clair   | Sombre  | Minimum |
 | --------------------------------------- | ------- | ------- | ------- |
