@@ -45,8 +45,8 @@ configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds w
 
 ## Versions
 
-- Breaking: a theme or message key removed, or a Keycloak version dropped. `feat`: a theme, type or page added. `fix`: a
-  visual fix.
+- The PR title becomes the commit on `main`; its type sets the version. Breaking: a theme or message key removed, or a
+  Keycloak version dropped. `feat`: a theme, type or page added. `fix`: a visual fix.
 - `pnpm install`, `./build-image.sh` and `docker compose` need `NODE_AUTH_TOKEN`, a GitHub token with `read:packages`,
   in the environment (ADR-007). `@laucoin/*` is the only scope exempt from the minimum release age
   (`pnpm-workspace.yaml`).
