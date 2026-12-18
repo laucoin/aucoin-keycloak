@@ -1,9 +1,10 @@
 FROM node:26-alpine AS themes
 RUN apk add --no-cache zip && npm install --global pnpm
 WORKDIR /build
-COPY .npmrc package.json pnpm-lock.yaml ./
+COPY .npmrc copy-sources.sh package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY themes/ themes/
-RUN pnpm install --frozen-lockfile
+RUN echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > ~/.npmrc
+RUN --mount=type=secret,id=node_auth_token,env=NODE_AUTH_TOKEN,required=true pnpm install --frozen-lockfile
 COPY META-INF/ jar/META-INF/
 RUN cp -R themes jar/theme && cd jar && zip -qr ../aucoin-keycloak-themes.jar .
 

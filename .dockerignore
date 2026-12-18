@@ -1,7 +1,10 @@
 *
 !.npmrc
 !META-INF/
+!copy-sources.sh
 !package.json
 !pnpm-lock.yaml
+!pnpm-workspace.yaml
 !themes/
 themes/sgdf/common/resources/sgdf-ui/
+themes/aucoin/common/resources/aucoin-design-system/

@@ -32,5 +32,6 @@ target/
 # Données locales
 data/
 
-# Source visuelle copiée par pnpm install
+# Sources visuelles copiées par pnpm install
 themes/sgdf/common/resources/sgdf-ui/
+themes/aucoin/common/resources/aucoin-design-system/

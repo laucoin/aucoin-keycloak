@@ -1,0 +1,173 @@
+:root {
+	--pf-v5-global--FontFamily--text: var(--wa-font-family-body);
+	--pf-v5-global--FontFamily--text--vf: var(--wa-font-family-body);
+	--pf-v5-global--FontFamily--heading: var(--wa-font-family-heading);
+	--pf-v5-global--FontFamily--heading--vf: var(--wa-font-family-heading);
+	--pf-v5-global--FontSize--xs: var(--wa-font-size-xs);
+	--pf-v5-global--FontSize--sm: var(--wa-font-size-s);
+	--pf-v5-global--FontSize--md: var(--wa-font-size-m);
+	--pf-v5-global--FontSize--lg: var(--wa-font-size-l);
+	--pf-v5-global--FontWeight--normal: var(--wa-font-weight-normal);
+	--pf-v5-global--FontWeight--bold: var(--wa-font-weight-bold);
+	--pf-v5-global--LineHeight--md: var(--wa-line-height-normal);
+	--pf-v5-global--primary-color--100: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--primary-color--200: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--primary-color--300: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--primary-color--400: var(--wa-color-brand-on-loud);
+	--pf-v5-global--primary-color--dark-100: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--active-color--100: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--active-color--400: var(--wa-color-brand-border-loud);
+	--pf-v5-global--link--Color: var(--wa-color-text-link);
+	--pf-v5-global--link--Color--hover: var(--wa-color-text-link);
+	--pf-v5-global--link--Color--dark: var(--wa-color-text-link);
+	--pf-v5-global--link--Color--dark--hover: var(--wa-color-text-link);
+	--pf-v5-global--link--TextDecoration: underline;
+	--pf-v5-global--Color--100: var(--wa-color-text-normal);
+	--pf-v5-global--Color--200: var(--wa-color-text-quiet);
+	--pf-v5-global--Color--dark-100: var(--wa-color-text-normal);
+	--pf-v5-global--Color--dark-200: var(--wa-color-text-quiet);
+	--pf-v5-global--BackgroundColor--100: var(--wa-color-surface-default);
+	--pf-v5-global--BackgroundColor--150: var(--wa-color-surface-default);
+	--pf-v5-global--BackgroundColor--200: var(--wa-color-surface-lowered);
+	--pf-v5-global--BackgroundColor--300: var(--wa-color-surface-default);
+	--pf-v5-global--BackgroundColor--400: var(--wa-color-surface-lowered);
+	--pf-v5-global--BackgroundColor--light-100: var(--wa-color-surface-default);
+	--pf-v5-global--BorderColor--100: var(--wa-color-surface-border);
+	--pf-v5-global--BorderColor--200: var(--wa-color-surface-border);
+	--pf-v5-global--BorderColor--300: var(--wa-color-surface-border);
+	--pf-v5-global--BorderColor--400: var(--wa-color-surface-border);
+	--pf-v5-global--BorderColor--dark-100: var(--wa-color-surface-border);
+	--pf-v5-global--danger-color--100: var(--wa-color-danger-fill-loud);
+	--pf-v5-global--danger-color--200: var(--wa-color-danger-fill-loud);
+	--pf-v5-global--success-color--100: var(--wa-color-success-fill-loud);
+	--pf-v5-global--warning-color--100: var(--wa-color-warning-fill-loud);
+	--pf-v5-global--info-color--100: var(--wa-color-brand-fill-loud);
+	--pf-v5-global--disabled-color--100: var(--ads-disabled-content);
+	--pf-v5-global--disabled-color--200: var(--ads-disabled-fill);
+	--pf-v5-global--disabled-color--300: var(--ads-disabled-content);
+	--pf-v5-global--BorderRadius--sm: var(--wa-border-radius-m);
+	--pf-v5-global--BorderRadius--lg: var(--wa-border-radius-l);
+	--pf-v5-global--BoxShadow--md: var(--wa-shadow-s);
+	--focus-outline: solid var(--wa-focus-ring-width) var(--wa-color-focus);
+	accent-color: var(--wa-form-control-activated-color);
+}
+
+body {
+	color: var(--wa-color-text-normal);
+}
+
+:focus-visible {
+	outline: var(--focus-outline);
+	outline-offset: var(--wa-focus-ring-offset);
+}
+
+.pf-v5-c-button {
+	--button-hover-color: color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-mix-hover));
+	--button-active-color: color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-mix-active));
+	--pf-v5-c-button--m-primary--BackgroundColor: var(--wa-color-brand-fill-loud);
+	--pf-v5-c-button--m-primary--hover--BackgroundColor: var(--button-hover-color);
+	--pf-v5-c-button--m-primary--focus--BackgroundColor: var(--wa-color-brand-fill-loud);
+	--pf-v5-c-button--m-primary--active--BackgroundColor: var(--button-active-color);
+	--pf-v5-c-button--m-primary--Color: var(--wa-color-brand-on-loud);
+	--pf-v5-c-button--m-primary--hover--Color: var(--wa-color-brand-on-loud);
+	--pf-v5-c-button--m-primary--focus--Color: var(--wa-color-brand-on-loud);
+	--pf-v5-c-button--m-primary--active--Color: var(--wa-color-brand-on-loud);
+	--pf-v5-c-button--m-tertiary--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-tertiary--hover--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-tertiary--focus--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-tertiary--active--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-control--Color: var(--wa-color-text-quiet);
+	--pf-v5-c-button--m-control--hover--Color: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-control--BorderRadius: var(--wa-border-radius-s);
+	--pf-v5-c-button--m-control--BackgroundColor: var(--wa-form-control-background-color);
+	--pf-v5-c-button--m-control--after--BorderTopColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--after--BorderRightColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--after--BorderLeftColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--hover--after--BorderBottomColor: var(--wa-color-text-normal);
+	--pf-v5-c-button--m-control--hover--after--BorderBottomWidth: var(--wa-border-width-s);
+	--pf-v5-c-button--m-control--focus--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--focus--after--BorderBottomWidth: var(--wa-border-width-s);
+	--pf-v5-c-button--m-control--active--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-button--m-control--active--after--BorderBottomWidth: var(--wa-border-width-s);
+	font-family: var(--wa-font-family-heading);
+	font-weight: var(--wa-font-weight-semibold);
+}
+
+a.pf-v5-c-button {
+	text-decoration: none;
+}
+
+.pf-v5-c-form-control {
+	--pf-v5-c-form-control--BackgroundColor: var(--wa-form-control-background-color);
+	--pf-v5-c-form-control--Color: var(--wa-form-control-value-color);
+	--pf-v5-c-form-control--before--BorderTopColor: var(--wa-form-control-border-color);
+	--pf-v5-c-form-control--before--BorderRightColor: var(--wa-form-control-border-color);
+	--pf-v5-c-form-control--before--BorderLeftColor: var(--wa-form-control-border-color);
+	--pf-v5-c-form-control--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-form-control--hover--after--BorderBottomColor: var(--wa-color-text-normal);
+	--pf-v5-c-form-control--focus--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-form-control--m-error--after--BorderBottomColor: var(--wa-color-danger-fill-loud);
+	--pf-v5-c-form-control--m-readonly--BackgroundColor: var(--wa-color-surface-lowered);
+	border-radius: var(--wa-border-radius-s);
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control > :is(input, select, textarea),
+.pf-v5-c-button.pf-m-control::after {
+	border-radius: inherit;
+}
+
+.pf-v5-c-input-group__item:not(:last-child) > *,
+.pf-v5-c-clipboard-copy__group > :not(:last-child) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group__item:not(:first-child) > *,
+.pf-v5-c-clipboard-copy__group > :not(:first-child) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+:is(.pf-v5-c-input-group, .pf-v5-c-clipboard-copy__group) .pf-v5-c-button.pf-m-control:focus-visible {
+	outline-offset: calc(-1 * var(--wa-focus-ring-width));
+}
+
+.pf-v5-c-alert {
+	--alert-background: var(--wa-color-brand-fill-quiet);
+	--alert-border: var(--wa-color-brand-border-quiet);
+	--alert-color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-alert--m-danger__title--Color: var(--alert-color);
+	--pf-v5-c-alert--m-success__title--Color: var(--alert-color);
+	--pf-v5-c-alert--m-warning__title--Color: var(--alert-color);
+	--pf-v5-c-alert--m-info__title--Color: var(--alert-color);
+	--pf-v5-c-alert--m-danger__icon--Color: var(--alert-color);
+	--pf-v5-c-alert--m-success__icon--Color: var(--alert-color);
+	--pf-v5-c-alert--m-warning__icon--Color: var(--alert-color);
+	--pf-v5-c-alert--m-info__icon--Color: var(--alert-color);
+	--pf-v5-c-alert__icon--MarginRight: var(--wa-space-s);
+	color: var(--alert-color);
+	background-color: var(--alert-background);
+	border: var(--wa-border-width-s) solid var(--alert-border);
+	border-radius: var(--wa-border-radius-m);
+}
+
+.pf-v5-c-alert.pf-m-danger {
+	--alert-background: var(--wa-color-danger-fill-quiet);
+	--alert-border: var(--wa-color-danger-border-quiet);
+	--alert-color: var(--wa-color-danger-on-quiet);
+}
+
+.pf-v5-c-alert.pf-m-success {
+	--alert-background: var(--wa-color-success-fill-quiet);
+	--alert-border: var(--wa-color-success-border-quiet);
+	--alert-color: var(--wa-color-success-on-quiet);
+}
+
+.pf-v5-c-alert.pf-m-warning {
+	--alert-background: var(--wa-color-warning-fill-quiet);
+	--alert-border: var(--wa-color-warning-border-quiet);
+	--alert-color: var(--wa-color-warning-on-quiet);
+}

@@ -1,0 +1,183 @@
+:root {
+	--keycloak-bg-logo-url: none;
+	--keycloak-card-top-color: transparent;
+	--pf-v5-global--spacer--form-element: calc(
+		(var(--size-touch-minimum) - var(--wa-line-height-normal) * var(--wa-font-size-m)) / 2
+	);
+}
+
+.login-pf body {
+	background-color: var(--wa-color-surface-default);
+}
+
+.pf-v5-c-login {
+	align-items: stretch;
+	padding: 0;
+}
+
+.pf-v5-c-login__container {
+	display: grid;
+	flex: 1;
+	align-content: center;
+	justify-content: center;
+	grid-template-columns: min(100%, 22.5rem);
+	max-inline-size: none;
+	padding-block: var(--wa-space-3xl);
+	padding-inline: var(--space-screen);
+}
+
+.pf-v5-c-login__header {
+	--pf-v5-global--Color--light-100: var(--wa-color-text-normal);
+}
+
+#kc-header-wrapper {
+	margin: 0;
+	font-family: var(--wa-font-family-heading);
+	font-size: var(--wa-font-size-l);
+	font-weight: var(--wa-font-weight-bold);
+	letter-spacing: normal;
+	text-align: start;
+	text-transform: none;
+	overflow-wrap: anywhere;
+}
+
+.pf-v5-c-login__main {
+	--pf-v5-c-login__main--BackgroundColor: transparent;
+	box-shadow: none;
+}
+
+.pf-v5-c-login__header,
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body {
+	padding-inline: 0;
+}
+
+.pf-v5-c-login__main-header {
+	column-gap: 0;
+	padding-block-start: var(--wa-space-l);
+}
+
+#kc-page-title {
+	font-size: var(--wa-font-size-xl);
+	font-weight: var(--wa-font-weight-bold);
+	line-height: var(--wa-line-height-condensed);
+	overflow-wrap: anywhere;
+}
+
+.pf-v5-c-login__main-body .pf-v5-u-mt-md-on-md {
+	margin-block-start: var(--wa-space-m);
+}
+
+.pf-v5-c-login__main-body .pf-v5-u-mb-md-on-md {
+	margin-block-end: var(--wa-space-m);
+}
+
+.pf-v5-c-login__main .pf-v5-c-button {
+	white-space: normal;
+}
+
+#kc-social-providers .pf-v5-c-button {
+	column-gap: var(--wa-space-xs);
+}
+
+#kc-user-organizations ul {
+	display: grid;
+	gap: var(--wa-space-xs);
+	margin-block-start: var(--wa-space-xs);
+}
+
+.pf-v5-c-form__label-text {
+	font-weight: var(--wa-font-weight-semibold);
+}
+
+.pf-v5-c-tile,
+.pf-v5-c-data-list,
+.pf-v5-c-data-list__item {
+	border-radius: var(--wa-border-radius-m);
+}
+
+.pf-v5-c-tile {
+	--pf-v5-c-tile--before--BorderColor: var(--wa-form-control-border-color);
+}
+
+.pf-v5-c-tile::before {
+	border-radius: inherit;
+}
+
+.pf-v5-c-data-list {
+	--pf-v5-c-data-list--BorderTopWidth: 0;
+	--pf-v5-c-data-list--sm--BorderTopWidth: 0;
+	display: grid;
+	gap: var(--wa-space-m);
+}
+
+.pf-v5-c-data-list__item {
+	border: var(--wa-border-width-s) solid var(--wa-form-control-border-color);
+}
+
+.pf-v5-c-data-list__item:hover {
+	background-color: var(--wa-color-brand-fill-quiet);
+}
+
+.pf-v5-c-data-list__cell.pf-m-icon {
+	align-self: center;
+	padding-block-end: 0;
+}
+
+.kc-login-tooltip .kc-tooltip-text {
+	inset-block-start: 100%;
+	inset-inline: auto 0;
+	z-index: var(--pf-v5-global--ZIndex--xs);
+	padding: 0 var(--wa-space-xs);
+	color: var(--wa-tooltip-content-color);
+	background-color: var(--wa-tooltip-background-color);
+	border-radius: var(--wa-border-radius-s);
+	box-shadow: var(--wa-shadow-s);
+	font-size: var(--wa-font-size-xs);
+	white-space: nowrap;
+}
+
+.kc-login-tooltip:is(:hover, :focus-visible) .kc-tooltip-text {
+	visibility: visible;
+	opacity: 1;
+}
+
+.kc-login-tooltip .kc-tooltip-text::after {
+	display: none;
+}
+
+#kc-recovery-codes-list {
+	columns: auto;
+}
+
+#kc-update-email-form #kc-form-options + .pf-v5-c-form__group,
+#kc-recovery-codes-settings-form,
+#kc-recovery-codes-settings-form #kc-form-options ~ [type="submit"],
+#kc-logout-confirm #kc-info-message {
+	margin-block-start: var(--wa-space-m);
+}
+
+#kc-logout-confirm .instruction {
+	margin-block-end: var(--wa-space-m);
+}
+
+.pf-v5-c-helper-text__item.pf-m-error {
+	gap: var(--wa-space-xs);
+}
+
+.pf-v5-c-helper-text__item.pf-m-error::before {
+	color: var(--wa-color-danger-fill-loud);
+	content: "\f06a" / "";
+	font-family: "Font Awesome 5 Free";
+	font-weight: 900;
+}
+
+.pf-screen-reader {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kc-login-tooltip .kc-tooltip-text {
+		transition: none;
+	}
+}

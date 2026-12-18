@@ -1,9 +1,10 @@
 #!/bin/sh
 set -eu
 [ "$#" -gt 0 ] || { echo "Usage: build-image.sh <tag> [<tag>...]" >&2; exit 1; }
+: "${NODE_AUTH_TOKEN:?GitHub token with read:packages required, see README.md}"
 
 for TAG in "$@"; do set -- "$@" -t "$TAG"; shift; done
-docker build "$@" .
+docker build --secret id=node_auth_token,env=NODE_AUTH_TOKEN "$@" .
 IMAGE="$2"
 
 CONTAINER=$(docker run -d -p 127.0.0.1::8080 "$IMAGE" start-dev)

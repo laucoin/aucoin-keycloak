@@ -36,6 +36,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: ./build-image.sh "$IMAGE:$TAG"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - if: env.PUBLISH == 'true'
         uses: docker/login-action@v4
         with:
@@ -84,6 +86,7 @@ jobs:
       - run: ./build-image.sh "$IMAGE:main" "$IMAGE:main-kc$KEYCLOAK"
         env:
           KEYCLOAK: ${{ steps.keycloak.outputs.version }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -124,6 +127,7 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
           KEYCLOAK: ${{ steps.release.outputs.keycloak }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sh "$RUNNER_TEMP/build-image.sh" "$IMAGE:$VERSION" "$IMAGE:$VERSION-kc$KEYCLOAK" "$IMAGE:latest"
           docker push --all-tags "$IMAGE"

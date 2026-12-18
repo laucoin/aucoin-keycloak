@@ -7,15 +7,13 @@
 Thèmes Keycloak complets (login, email, account, admin). Un thème prend ses valeurs visuelles d'une source externe
 épinglée sur un tag ; il ne définit ni couleur, ni typographie, ni composant.
 
-Thèmes prévus :
-
-- un thème basé sur [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui) ;
-- un thème Aucoin.
-
 Les thèmes sont des thèmes natifs Keycloak ([ADR-002](docs/adr/002-themes-natifs.md)). Ils entrent dans l'image sous
-forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)). Reste à décider : la source visuelle du thème Aucoin.
+forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)).
 
-Thème disponible : [`sgdf`](themes/sgdf/README.md) (connexion, compte, administration, emails).
+| Thème                               | Source visuelle                                                         | Types                                     |
+| ----------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------- |
+| [`aucoin`](themes/aucoin/README.md) | [aucoin-design-system](https://github.com/laucoin/aucoin-design-system) | Connexion                                 |
+| [`sgdf`](themes/sgdf/README.md)     | [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui)            | Connexion, compte, administration, emails |
 
 | Dossier     | Contenu                                        |
 | ----------- | ---------------------------------------------- |
@@ -52,15 +50,23 @@ livraison, relecture. Ce dépôt ne garde que ce qui lui est propre.
    ```shell
    cd aucoin-keycloak/
    ```
-3. Installer Node et les dépendances
+3. Donner à pnpm l'accès à GitHub Packages, une fois par poste : `read:packages` ajouté au jeton de `gh`, et la ligne
+   d'authentification dans `~/.npmrc`, sans secret ([ADR-007](docs/adr/007-acces-par-github-packages.md))
    ```shell
-   nvm install && npm install --global pnpm && pnpm install
+   gh auth refresh -h github.com -s read:packages
+   grep -qs '^//npm.pkg.github.com/:_authToken=' ~/.npmrc ||
+     printf '\n%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
    ```
-4. Créer le fichier de variables locales, puis y choisir les mots de passe
+4. Installer Node et les dépendances, avec le jeton de `gh` passé le temps de la commande
+   ```shell
+   nvm install && npm install --global pnpm && NODE_AUTH_TOKEN=$(gh auth token) pnpm install
+   ```
+   Une erreur 401 sur `npm.pkg.github.com` : l'étape 3 n'a pas été faite, ou le jeton de `gh` n'a pas `read:packages`.
+5. Créer le fichier de variables locales, puis y choisir les mots de passe
    ```shell
    cp .env.example .env
    ```
-5. Activer les hooks git : message de commit en Conventional Commits, confirmation avant un push sur `main`, un push
+6. Activer les hooks git : message de commit en Conventional Commits, confirmation avant un push sur `main`, un push
    forcé ou une suppression de branche
    ```shell
    git config core.hooksPath .githooks
@@ -69,21 +75,21 @@ livraison, relecture. Ce dépôt ne garde que ce qui lui est propre.
 ### Lancer Keycloak en local
 
 ```shell
-docker compose up
+NODE_AUTH_TOKEN=$(gh auth token) docker compose up
 ```
 
 Keycloak sur PostgreSQL, données dans `data/` (jamais commité ; le supprimer repart d'une base vide). Console d'admin
 sur [localhost:8080](http://localhost:8080), identifiants de `.env`. Le dossier `themes/` est monté sans cache : une
-modification se voit en rechargeant la page, le dossier passant avant le JAR de l'image. `pnpm install` y copie la
-source visuelle (`@sgdf/ui`) : le relancer après une montée de version. L'image locale est construite depuis le même
-[`Dockerfile`](Dockerfile) que l'image publiée.
+modification se voit en rechargeant la page, le dossier passant avant le JAR de l'image. `pnpm install` y copie les
+sources visuelles (`copy-sources.sh`) : le relancer après une montée de version. L'image locale est construite depuis le
+même [`Dockerfile`](Dockerfile) que l'image publiée.
 
 Les identifiants d'admin de `.env` ne servent qu'à la création de la base : après un changement, supprimer `data/`.
 
 Vérifier que l'image construite démarre, comme le fait la CI :
 
 ```shell
-./build-image.sh aucoin-keycloak
+NODE_AUTH_TOKEN=$(gh auth token) ./build-image.sh aucoin-keycloak
 ```
 
 ### Utiliser en remote
@@ -120,6 +126,9 @@ En production : `start`, avec nom d'hôte, HTTPS et base de données, voir la
 
 Seules les 5 dernières versions restent dans le registre, avec tous leurs tags.
 
+Dependabot lit GitHub Packages avec le secret Dependabot `DEPENDABOT_PACKAGES_TOKEN` (_Settings_ > _Secrets and
+variables_ > _Dependabot_), un jeton ayant `read:packages`. Expiré, il bloque les montées du design system.
+
 Dependabot propose chaque nouvelle version de Keycloak dans une PR ; une fois fusionnée à la main, la dernière version
 du dépôt est reconstruite sur ce Keycloak, sans nouveau tag.
 
@@ -143,7 +152,7 @@ dans la release GitHub et dans `CHANGELOG.md`.
 
 | Élément | Nommage                                                                          | Exemple                                  |
 | ------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
-| Branche | `<pseudo>/<type>/<n° issue>`, `claude/…` pour l'IA                               | `laucoin/feat/4`                         |
+| Branche | `<pseudo>/<type>/<n° issue>`, `ai/…` pour l'IA                                   | `laucoin/feat/4`                         |
 | Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue        | `feat(#4): habille la page de connexion` |
 | PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu           | `feat(#4): habille la page de connexion` |
 | Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par le workflow `Release` | `1.0.0`                                  |
