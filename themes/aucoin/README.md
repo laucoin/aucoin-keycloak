@@ -8,8 +8,8 @@ sans ses composants : ce sont des web components en JavaScript
 | --------------- | --------------------------------------------------------------------------------------------------- |
 | Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens` |
 | Base Keycloak   | 26.8.3                                                                                              |
-| Types           | `login` (hérite de [`shared`](../shared/README.md), lui-même de `keycloak.v2`)                      |
-| Pages réécrites | Aucune en propre ; celles de connexion viennent de [`shared`](../shared/README.md)                  |
+| Types           | `login` et `email` (héritent de [`shared`](../shared/README.md))                                    |
+| Pages réécrites | Aucune en propre ; connexion et emails viennent de [`shared`](../shared/README.md)                  |
 
 ## Fonctionnement
 
@@ -23,7 +23,6 @@ sans ses composants : ce sont des web components en JavaScript
 - Le choix d'une méthode de connexion reprend `ads-tile`, celui d'une application d'authentification `ads-radio`
   (`appearance="button"`). Au retrait de `select-authenticator.ftl`, la tuile est à reporter sur les classes
   `kcSelectAuthList*` de Keycloak.
-
 - `login/brand.ftl` compose le bandeau, à l'aspect d'`ads-navbar` (`appearance="solid"`) : logo, nom et description du
   client, nom du realm. Sans nom de client, le nom du realm suit le logo. Le logo est d'une seule couleur, blanc en
   clair, encre en sombre ; un lecteur d'écran le lit « Aucoin », sauf si ce nom est déjà écrit dans le bandeau.
@@ -33,8 +32,8 @@ sans ses composants : ce sont des web components en JavaScript
 
 ## Réglage du realm
 
-_Realm settings_ > _Themes_ : _Login theme_ `aucoin`. Le mode sombre suit le système ; _Dark mode_ désactivé, la page
-reste en clair. Le nom affiché est le _Display name_ du realm.
+_Realm settings_ > _Themes_ : _Login theme_ et _Email theme_ `aucoin`. Le mode sombre suit le système ; _Dark mode_
+désactivé, la page reste en clair. Le nom affiché est le _Display name_ du realm.
 
 ## Textes et couleur par client
 
@@ -66,6 +65,21 @@ version 146 ne connaît pas `@scope`, dont le design system se sert : toutes les
 
 Le bandeau n'a aucun élément au clavier : l'anneau de focus ne s'y lirait pas (moins de 1,6:1).
 
+## Emails
+
+Le gabarit et son fonctionnement sont dans [`shared`](../shared/README.md). Les emails sont toujours en sarcelle.
+
+- Les valeurs du design system sont recopiées dans `email/theme.properties`, au nom de leur jeton
+  ([ADR-005](../../docs/adr/005-couleurs-en-dur-dans-les-emails.md)) : à chaque montée, les comparer à `tokens.css` et
+  `dark.css`. `aucoinButtonPadding` est calculé : en hauteur, pour un bouton de 48 px (`--size-touch-minimum`) ; sur les
+  côtés, une fois la taille du texte, comme `ads-button`.
+- Le bouton est en Atkinson Hyperlegible, pas en Figtree comme `ads-button` : un email n'embarque aucune police, les
+  deux laisseraient place à la même police courante.
+- `email/resources/img/logo.png` est copié d'`@laucoin/aucoin-design-tokens` par `pnpm install` (jamais commité).
+- L'en-tête garde en sombre sa sarcelle du mode clair et son logo blanc : une messagerie ne change pas d'image de façon
+  fiable, et le logo blanc ne se lirait pas sur la sarcelle du mode sombre (2,07:1).
+- Le logo n'a pas de texte de remplacement quand le nom du realm contient déjà « Aucoin ».
+
 ## Contrastes
 
 Calculés sur les valeurs du design system 1.2.0. Lien, bouton et éléments actifs y sont en sarcelle ; les autres
@@ -95,14 +109,25 @@ couleurs sont dans le tableau par client.
 | Application d'authentification choisie  | 6,92:1  | 8,81:1  | 4,5:1   |
 | Bordure d'une application non choisie   | 3,66:1  | 7,43:1  | 3:1     |
 
+Emails :
+
+| Où                            | Clair   | Sombre  | Minimum |
+| ----------------------------- | ------- | ------- | ------- |
+| Message                       | 16,52:1 | 15,59:1 | 4,5:1   |
+| Mention d'envoi automatique   | 7,29:1  | 8,82:1  | 4,5:1   |
+| Bouton, adresse du lien       | 6,92:1  | 8,81:1  | 4,5:1   |
+| Nom du realm et logo, en-tête | 6,92:1  | 6,92:1  | 4,5:1   |
+
 L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-offset`) : il se lit sur la page.
 
 ## Valeurs absentes de la source
 
-| Valeur    | Usage                                                                       |
-| --------- | --------------------------------------------------------------------------- |
-| `22.5rem` | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`       |
-| `900`     | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur |
+| Valeur                          | Usage                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `22.5rem`                       | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`               |
+| `32px`                          | Taille du logo des emails, entre les 20 px et les 80 px que permet le design system |
+| `'Segoe UI', Arial, sans-serif` | Polices des emails quand Atkinson Hyperlegible est absente                          |
+| `900`                           | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur         |
 
 ## Écarts hérités de Keycloak
 
