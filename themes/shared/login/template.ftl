@@ -1,7 +1,8 @@
 <#import "field.ftl" as field>
 <#import "footer.ftl" as loginFooter>
 <#import "theme-resources.ftl" as themeResourceTags>
-<#import "sgdf.ftl" as sgdf>
+<#import "client-message.ftl" as clientMessage>
+<#import "brand.ftl" as brand>
 <#macro username>
   <#assign label>
     <#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if>
@@ -26,7 +27,7 @@
 
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false>
 <!DOCTYPE html>
-<html class="${properties.kcHtmlClass!}" data-sgdf-theme="${sgdf.clientMsg("sgdfLoginBrand")}" lang="${lang}"<#if realm.internationalizationEnabled> dir="${(locale.rtl)?then('rtl','ltr')}"</#if>>
+<html class="${properties.kcHtmlClass!}" ${properties.loginBrandAttribute}="${clientMessage.text("LoginBrand")}" lang="${lang}"<#if realm.internationalizationEnabled> dir="${(locale.rtl)?then('rtl','ltr')}"</#if>>
 
 <head>
     <meta charset="utf-8">
@@ -152,34 +153,14 @@
 <body id="keycloak-bg" class="${properties.kcBodyClass!}" data-page-id="login-${pageId}">
 <div class="${properties.kcLogin!}">
   <div class="${properties.kcLoginContainer!}">
-    <header id="kc-header" class="pf-v5-c-login__header sgdf-header">
-      <div class="sgdf-header__app">
-        <svg class="sgdf-header__logo" viewBox="0 0 85.04 55.26" aria-hidden="true">
-          <use href="${url.resourcesPath}/sgdf-ui/icons/logo-symbole.svg#logo-symbole"/>
-        </svg>
-        <#if client?? && client.name?has_content>
-          <div class="sgdf-header__client">
-            <strong>${advancedMsg(client.name)}</strong>
-            <#if client.description?has_content>
-              <span>${advancedMsg(client.description)}</span>
-            </#if>
-          </div>
-        </#if>
-      </div>
-      <div class="sgdf-header__realm">
-        <svg class="sgdf-header__picto" aria-hidden="true">
-          <use href="${url.resourcesPath}/sgdf-ui/icons/mountain.svg#mountain"/>
-        </svg>
-        <span>${realm.displayName!realm.name}</span>
-      </div>
-    </header>
+    <@brand.header/>
     <main class="${properties.kcLoginMain!}">
       <div class="${properties.kcLoginMainHeader!}">
         <#if pageId == "login" || pageId == "login-username">
-          <div class="sgdf-title">
-            <p class="sgdf-title__eyebrow">${sgdf.clientMsg("sgdfLoginEyebrow")}</p>
-            <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title">${sgdf.clientMsg("sgdfLoginTitle")}</h1>
-            <p class="sgdf-title__lede">${sgdf.clientMsg("sgdfLoginLead", realm.displayName!realm.name)}</p>
+          <div class="login-title">
+            <p class="login-title__eyebrow">${clientMessage.text("LoginEyebrow")}</p>
+            <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title">${clientMessage.text("LoginTitle")}</h1>
+            <p class="login-title__lede">${clientMessage.text("LoginLead", realm.displayName!realm.name)}</p>
           </div>
         <#else>
           <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title"><#nested "header"></h1>
@@ -309,14 +290,7 @@
         </div>
     </main>
   </div>
-  <#assign photo = (client?? && client.clientId?has_content)?then(properties["sgdfPhoto." + client.clientId]!properties.sgdfPhoto, properties.sgdfPhoto)>
-  <div class="sgdf-hero" style="--sgdf-hero-photo: url('${url.resourcesPath}/${photo}')">
-    <p class="sgdf-hero__caption">${sgdf.clientMsg("sgdfLoginHeroCaption")}</p>
-    <#assign quote = sgdf.clientMsg("sgdfLoginHeroQuote")>
-    <#if quote?has_content>
-      <blockquote class="sgdf-hero__quote">${quote}</blockquote>
-    </#if>
-  </div>
+  <@brand.hero/>
 </div>
 </body>
 </html>

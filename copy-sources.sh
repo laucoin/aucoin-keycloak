@@ -22,9 +22,13 @@ cp -R "$SGDF_SOURCE/assets" "$SGDF_TARGET/"
 sed -e 's|<svg [^>]*><symbol id=[^ ]* |<svg |' -e 's|</symbol>||' \
 	"$SGDF_SOURCE/icons/sgdf-picto/logo-symbole.svg" > "$SGDF_TARGET/icons/logo.svg"
 
-mkdir -p "$AUCOIN_TARGET/css" "$AUCOIN_TARGET/theme"
+mkdir -p "$AUCOIN_TARGET/css" "$AUCOIN_TARGET/theme" "$AUCOIN_TARGET/svg/light" "$AUCOIN_TARGET/svg/dark"
 cp "$AUCOIN_SOURCE/../aucoin-design-tokens/css/tokens.css" "$AUCOIN_TARGET/css/"
 copy_dark_css "$AUCOIN_SOURCE/../aucoin-design-tokens/css/dark.css" "$AUCOIN_TARGET/css/dark.css"
 cp -R "$AUCOIN_SOURCE/../aucoin-design-tokens/fonts" "$AUCOIN_TARGET/"
+for mode in light dark; do
+	cp "$AUCOIN_SOURCE/../aucoin-design-tokens/svg/$mode/aucoin.svg" \
+		"$AUCOIN_SOURCE/../aucoin-design-tokens/svg/$mode/aucoin-on-fill.svg" "$AUCOIN_TARGET/svg/$mode/"
+done
 cp "$AUCOIN_SOURCE/dist/theme/theme.css" "$AUCOIN_SOURCE/dist/theme/light.css" "$AUCOIN_TARGET/theme/"
 copy_dark_css "$AUCOIN_SOURCE/dist/theme/dark.css" "$AUCOIN_TARGET/theme/dark.css"

@@ -1,5 +1,7 @@
 # ADR-006 : La marque d'un client colore le bouton principal et le voile de la photo
 
+Ne vaut que pour le thème `sgdf` : voir l'[ADR-009](009-couleur-par-application.md) pour `aucoin`.
+
 ## Contexte
 
 sgdf-ui réserve la marque (farfadets, compagnons…) à la navigation et aux en-têtes (son ADR 11). La page de connexion

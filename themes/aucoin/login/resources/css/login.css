@@ -18,35 +18,105 @@
 .pf-v5-c-login__container {
 	display: grid;
 	flex: 1;
-	align-content: center;
-	justify-content: center;
-	grid-template-columns: min(100%, 22.5rem);
+	grid-template-rows: auto 1fr;
+	grid-template-columns: 100%;
 	max-inline-size: none;
-	padding-block: var(--wa-space-3xl);
-	padding-inline: var(--space-screen);
+	padding: 0;
 }
 
-.pf-v5-c-login__header {
-	--pf-v5-global--Color--light-100: var(--wa-color-text-normal);
+.aucoin-header {
+	--pf-v5-global--Color--light-100: var(--wa-color-brand-on-loud);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wa-space-xs) var(--wa-space-m);
+	padding-block: var(--wa-space-xs);
+	padding-inline: var(--wa-space-m);
+	color: var(--wa-color-brand-on-loud);
+	font-size: var(--wa-font-size-s);
+	background-color: var(--wa-color-brand-fill-loud);
 }
 
-#kc-header-wrapper {
-	margin: 0;
-	font-family: var(--wa-font-family-heading);
-	font-size: var(--wa-font-size-l);
-	font-weight: var(--wa-font-weight-bold);
-	letter-spacing: normal;
-	text-align: start;
-	text-transform: none;
+.aucoin-header__logo {
+	--logo: url("../aucoin-design-system/svg/light/aucoin-on-fill.svg");
+	flex: none;
+	box-sizing: content-box;
+	inline-size: var(--wa-space-xl);
+	block-size: var(--wa-space-xl);
+	padding: calc(var(--wa-space-xl) / 4);
+	background: var(--logo) center / contain no-repeat content-box;
+}
+
+.pf-v5-theme-dark .aucoin-header__logo {
+	--logo: url("../aucoin-design-system/svg/dark/aucoin-on-fill.svg");
+}
+
+.aucoin-header__client {
+	display: flex;
+	flex: 1 1 calc(var(--wa-space-3xl) * 4);
+	flex-direction: column;
+	min-inline-size: 0;
 	overflow-wrap: anywhere;
+}
+
+strong.aucoin-header__client,
+.aucoin-header__client strong {
+	font-size: var(--wa-font-size-m);
+	font-weight: var(--wa-font-weight-bold);
+}
+
+.aucoin-header__realm {
+	overflow-wrap: anywhere;
+}
+
+.login-title {
+	display: grid;
+	gap: var(--wa-space-xs);
+}
+
+.login-title :is(.login-title__eyebrow, .login-title__lede) {
+	color: var(--wa-color-text-quiet);
+	overflow-wrap: anywhere;
+}
+
+.login-title__eyebrow {
+	font-size: var(--wa-font-size-s);
+}
+
+.login-footer {
+	color: var(--wa-color-text-quiet);
+	font-size: var(--wa-font-size-s);
+	text-align: center;
+}
+
+.login-footer + .login-footer {
+	margin-block-start: var(--wa-space-m);
+}
+
+@media (forced-colors: active) {
+	.aucoin-header {
+		border-block-end: var(--wa-border-width-s) solid CanvasText;
+	}
+
+	.aucoin-header__logo {
+		background-color: var(--wa-color-brand-fill-loud);
+		background-clip: border-box;
+		forced-color-adjust: none;
+	}
 }
 
 .pf-v5-c-login__main {
 	--pf-v5-c-login__main--BackgroundColor: transparent;
+	align-self: center;
+	justify-self: center;
+	box-sizing: content-box;
+	inline-size: min(100% - 2 * var(--space-screen), 22.5rem);
+	max-inline-size: none;
+	margin: 0;
+	padding-block: var(--wa-space-3xl);
 	box-shadow: none;
 }
 
-.pf-v5-c-login__header,
 .pf-v5-c-login__main-header,
 .pf-v5-c-login__main-body {
 	padding-inline: 0;

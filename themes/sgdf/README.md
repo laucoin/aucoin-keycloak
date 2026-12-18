@@ -10,7 +10,7 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
 | Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                                                        |
 | Base Keycloak   | 26.8.2                                                                                                                             |
 | Types           | `login` (hérite de [`shared`](../shared/README.md)), `admin` (de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`) |
-| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2                                     |
+| Pages réécrites | `email/html/template.ftl`, copié de Keycloak 26.8.2 ; celles de connexion sont dans [`shared`](../shared/README.md)                |
 
 ## Fonctionnement
 
@@ -22,9 +22,8 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
   le formulaire est posé à même la page comme dans Registry : ni carte, ni ombre, ni bandeau, une colonne centrée. Les
   écarts entre blocs et entre boutons, que Keycloak n'applique qu'à partir de 768 px, valent aussi sur mobile.
 - Quatre pages de connexion réécrites pour le clavier viennent du thème commun [`shared`](../shared/README.md).
-- `login/template.ftl` et `login/footer.ftl` ajoutent l'en-tête (logo SGDF, nom et description du client, nom du realm),
-  l'accueil des pages `login` et `login-username` (eyebrow, titre, sous-titre) et le pied de page (mention légale, lien
-  support). Les autres pages gardent leur titre Keycloak.
+- `login/brand.ftl` donne au gabarit commun l'en-tête (logo SGDF, nom et description du client, nom du realm) et la
+  photo. L'accueil et le pied de page viennent de `shared`.
 - `common/resources/css/console.css` règle ce que les consoles de compte et d'administration fixent elles-mêmes : écran
   de chargement (couleurs écrites dans leur `index.ftl`), fond de page, barre du haut et barre latérale au bleu de
   navigation de sgdf-ui. Survol et élément courant de la barre latérale reprennent `sgdf-sidebar` (texte mêlé à 14 % et
@@ -50,13 +49,7 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
 Chaque clé ci-dessous se surcharge pour un client dans _Realm settings_ > _Localization_ > _Realm overrides_, sous le
 nom `<clé>.<clientId>` (par exemple `sgdfLoginLead.registry`) ; sans surcharge, la clé du thème s'applique.
 
-- Saisir la surcharge dans chaque langue du realm : une langue oubliée garde le texte du thème.
-- Doubler chaque apostrophe (`d''ensemble`) : une apostrophe simple disparaît à l'affichage.
-- Pas d'accolade hors de `{0}` et `{1}` : Keycloak ne sait plus lire le texte et la page de connexion du client répond
-  par une erreur. Ouvrir la page après chaque surcharge.
-- Un client dont l'identifiant contient une apostrophe ou une accolade garde les textes du thème.
-- Le nom, la description et les liens d'un client s'affichent avant la connexion : ne confier la création de clients
-  qu'à des personnes de confiance, et laisser fermé l'enregistrement anonyme (_Clients_ > _Client registration_).
+Les règles de saisie sont celles de [`shared`](../shared/README.md).
 
 | Clé                    | Rôle                                                                                                                                     |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -103,16 +96,7 @@ absente ou inconnue : bleu institutionnel.
 
 ### Champs natifs de Keycloak
 
-| Affiché                                          | Champ                            | Si le champ est vide   |
-| ------------------------------------------------ | -------------------------------- | ---------------------- |
-| Nom de l'application                             | _Name_ du client                 | Ni nom ni description  |
-| Description                                      | _Description_ du client          | Le nom seul            |
-| Lien vers les conditions d'utilisation           | _Terms of service URL_ du client | Lien masqué            |
-| Lien vers la politique de confidentialité        | _Policy URL_ du client           | Lien masqué            |
-| Nom de l'organisation, commun à tous les clients | _Display name_ du realm          | Nom technique du realm |
-
-Une URL qui n'est pas en `http://` ou `https://` compte comme vide. Sans aucune des deux URL, toute la mention légale
-est masquée.
+Nom, description et liens du client, nom du realm : voir [`shared`](../shared/README.md).
 
 ### Exemple : Registry
 
