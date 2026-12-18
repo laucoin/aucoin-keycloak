@@ -5,12 +5,12 @@ composant sgdf-ui : ce sont des web components en JavaScript, et le titre `h1` d
 Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS les jetons du composant `sgdf-page-title`
 (couleur, taille, graisse), sans son espacement de lettres ni ses interlignes.
 
-| Élément         | Valeur                                                                                                                                                                                                                |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                                                                                                                                           |
-| Base Keycloak   | 26.8.2                                                                                                                                                                                                                |
-| Types           | `login` et `admin` (héritent de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`)                                                                                                                     |
-| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `login/select-authenticator.ftl`, `login/login-otp.ftl`, `login/login-reset-otp.ftl`, `login/select-organization.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2 |
+| Élément         | Valeur                                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Source          | `@sgdf/ui` 2.5.0 (registre npm GitLab) : `fonts.css`, `tokens.css`, polices                                                        |
+| Base Keycloak   | 26.8.2                                                                                                                             |
+| Types           | `login` (hérite de [`shared`](../shared/README.md)), `admin` (de `keycloak.v2`), `account` (de `keycloak.v3`), `email` (de `base`) |
+| Pages réécrites | `login/template.ftl`, `login/footer.ftl`, `email/html/template.ftl`, copiés de Keycloak 26.8.2                                     |
 
 ## Fonctionnement
 
@@ -21,12 +21,7 @@ Keycloak. L'eyebrow, le titre et le sous-titre de l'accueil reprennent en CSS le
 - `login/resources/css/login.css` règle ce que la page de connexion de Keycloak expose en plus. À toutes les largeurs,
   le formulaire est posé à même la page comme dans Registry : ni carte, ni ombre, ni bandeau, une colonne centrée. Les
   écarts entre blocs et entre boutons, que Keycloak n'applique qu'à partir de 768 px, valent aussi sur mobile.
-- Quatre pages de connexion sont réécrites pour le clavier et les lecteurs d'écran, sans équivalent en propriété, CSS ou
-  message : choix d'une méthode (`select-authenticator.ftl`, bouton natif), choix de l'application d'authentification
-  (`login-otp.ftl` et `login-reset-otp.ftl`, boutons radio natifs) et choix d'une organisation
-  (`select-organization.ftl`, titre de page). Les trois premières sont déjà corrigées dans la branche principale de
-  Keycloak (pas en 26.8.3) : elles sont à retirer à la montée qui apporte cette correction ; la dernière attend une
-  issue.
+- Quatre pages de connexion réécrites pour le clavier viennent du thème commun [`shared`](../shared/README.md).
 - `login/template.ftl` et `login/footer.ftl` ajoutent l'en-tête (logo SGDF, nom et description du client, nom du realm),
   l'accueil des pages `login` et `login-username` (eyebrow, titre, sous-titre) et le pied de page (mention légale, lien
   support). Les autres pages gardent leur titre Keycloak.

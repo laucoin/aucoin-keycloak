@@ -15,6 +15,8 @@ forme de JAR ([ADR-003](docs/adr/003-jar-dans-providers.md)).
 | [`aucoin`](themes/aucoin/README.md) | [aucoin-design-system](https://github.com/laucoin/aucoin-design-system) | Connexion                                 |
 | [`sgdf`](themes/sgdf/README.md)     | [sgdf-ui](https://gitlab.com/sgdf/projets-benevoles/sgdf-ui)            | Connexion, compte, administration, emails |
 
+[`shared`](themes/shared/README.md) n'est pas un thème à choisir : il porte les pages de connexion communes aux deux.
+
 | Dossier     | Contenu                                        |
 | ----------- | ---------------------------------------------- |
 | `themes/`   | Thèmes natifs Keycloak, un dossier par thème   |
