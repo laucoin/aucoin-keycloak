@@ -5,6 +5,10 @@
 	--pf-v5-c-page__main-section--m-light--BackgroundColor: var(--wa-color-surface-default);
 }
 
+body {
+	background-color: var(--wa-color-surface-default);
+}
+
 .keycloak__loading-container {
 	color: var(--wa-color-text-normal);
 	background-color: var(--wa-color-surface-default);
@@ -61,6 +65,8 @@
 	--pf-v5-c-nav__link--active--BackgroundColor: var(--wa-color-brand-fill-quiet);
 	--pf-v5-c-nav__link--m-current--BackgroundColor: var(--wa-color-brand-fill-quiet);
 	--pf-v5-c-nav__link--m-current--Color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-nav__section-title--Color: var(--wa-color-text-quiet);
+	--pf-v5-c-nav__section-title--BorderBottomColor: transparent;
 	--pf-v5-c-nav__item--before--BorderColor: transparent;
 	--pf-v5-c-nav__link--before--BorderColor: transparent;
 	--pf-v5-c-nav__subnav__link--hover--after--BorderColor: transparent;
@@ -70,6 +76,10 @@
 
 .pf-v5-c-page__sidebar .pf-v5-c-nav__list {
 	padding-inline: var(--wa-space-xs);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__section-title {
+	font-weight: var(--wa-font-weight-bold);
 }
 
 .pf-v5-c-page__sidebar .pf-v5-c-nav__link {

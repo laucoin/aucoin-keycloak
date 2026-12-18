@@ -1,0 +1,103 @@
+.keycloak__dashboard_icon {
+	content: url("../aucoin-design-system/svg/light/aucoin.svg");
+}
+
+.pf-v5-theme-dark .keycloak__dashboard_icon {
+	content: url("../aucoin-design-system/svg/dark/aucoin.svg");
+}
+
+:root:root .w-tc-editor {
+	--color-canvas-subtle: var(--wa-color-surface-lowered);
+	--color-fg-default: var(--wa-color-text-normal);
+	--color-prettylights-syntax-comment: var(--wa-color-text-quiet);
+	--color-prettylights-syntax-sublimelinter-gutter-mark: var(--wa-color-text-normal);
+	--color-prettylights-syntax-markup-bold: var(--wa-color-text-normal);
+	--color-prettylights-syntax-entity-tag: var(--wa-color-success-on-quiet);
+	--color-prettylights-syntax-string: var(--wa-color-success-on-quiet);
+	--color-prettylights-syntax-string-regexp: var(--wa-color-warning-on-quiet);
+	--color-prettylights-syntax-entity: var(--wa-color-brand-on-quiet);
+	--color-prettylights-syntax-constant: var(--wa-color-brand-on-quiet);
+	--color-prettylights-syntax-keyword: var(--wa-color-danger-on-quiet);
+}
+
+.w-tc-editor:has(:focus-visible) {
+	outline: var(--focus-outline);
+	outline-offset: calc(-1 * var(--wa-focus-ring-width));
+}
+
+button.kc-dropdown-panel {
+	min-inline-size: min-content;
+	block-size: auto;
+	background-color: var(--wa-form-control-background-color);
+	border: var(--wa-border-width-s) solid var(--wa-form-control-border-color);
+	border-radius: var(--wa-border-radius-s);
+}
+
+:root div.kc-dropdown-panel-content {
+	background-color: var(--wa-color-surface-raised);
+	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+	border-radius: var(--wa-border-radius-m);
+	box-shadow: var(--wa-shadow-s);
+}
+
+@media (forced-colors: none) {
+	:root .keycloak_help-header-switch .pf-v5-c-switch__toggle::before {
+		background-color: var(--pf-v5-c-switch__toggle--before--BackgroundColor);
+	}
+}
+
+:root .react-flow__node.react-flow__node-default,
+:root .keycloak__authentication__conditional_node {
+	color: var(--wa-color-text-normal);
+	background-color: var(--wa-color-surface-raised);
+	border-color: var(--wa-form-control-border-color);
+}
+
+:root
+	:is(
+		.keycloak__authentication__input_node,
+		.keycloak__authentication__output_node,
+		.keycloak__authentication__subflow_node
+	) {
+	color: var(--wa-color-text-normal);
+	background-color: var(--wa-color-surface-lowered);
+	border: var(--wa-border-width-s) solid var(--wa-form-control-border-color);
+}
+
+:root .react-flow__edge-path,
+:root .react-flow__edge.selected .react-flow__edge-path {
+	stroke: var(--wa-form-control-border-color);
+}
+
+:root .react-flow .react-flow__node:focus-visible {
+	outline: var(--focus-outline);
+	outline-offset: var(--wa-focus-ring-offset);
+}
+
+:root .react-flow__edge:focus-visible .react-flow__edge-path {
+	stroke: var(--wa-color-focus);
+	stroke-width: var(--wa-focus-ring-width);
+}
+
+:root .react-flow__controls-button {
+	color: var(--wa-color-text-normal);
+	background-color: var(--wa-color-surface-raised);
+	border-color: var(--wa-color-surface-border);
+	fill: currentColor;
+}
+
+:root .react-flow__controls-button:hover {
+	background-color: var(--wa-color-neutral-fill-normal);
+}
+
+:root .react-flow__minimap {
+	background-color: var(--wa-color-surface-lowered);
+}
+
+:root .react-flow__attribution {
+	background-color: var(--wa-color-surface-default);
+}
+
+:root .react-flow__attribution a {
+	color: var(--wa-color-text-quiet);
+}
