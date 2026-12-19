@@ -32,3 +32,6 @@ for mode in light dark; do
 done
 cp "$AUCOIN_SOURCE/dist/theme/theme.css" "$AUCOIN_SOURCE/dist/theme/light.css" "$AUCOIN_TARGET/theme/"
 copy_dark_css "$AUCOIN_SOURCE/dist/theme/dark.css" "$AUCOIN_TARGET/theme/dark.css"
+
+mkdir -p themes/aucoin/email/resources/img
+cp "$AUCOIN_SOURCE/../aucoin-design-tokens/png/light/aucoin-on-fill.png" themes/aucoin/email/resources/img/logo.png

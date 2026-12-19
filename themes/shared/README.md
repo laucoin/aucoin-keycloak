@@ -1,11 +1,12 @@
 # Thème shared
 
-Pages de connexion communes aux thèmes [`aucoin`](../aucoin/README.md) et [`sgdf`](../sgdf/README.md), qui en héritent.
-Il ne porte ni couleur ni texte. Keycloak ne le propose pas dans la console d'administration (`abstract=true`).
+Pages de connexion et gabarit d'email communs aux thèmes [`aucoin`](../aucoin/README.md) et [`sgdf`](../sgdf/README.md),
+qui en héritent. Il ne porte ni couleur ni texte propre à un thème. Keycloak ne le propose pas dans la console
+d'administration (`abstract=true`).
 
-Six pages sont réécrites, sans équivalent en propriété, CSS ou message : le gabarit et le pied de page, pour les textes
-et les liens par client ; quatre pages de choix, pour le clavier et les lecteurs d'écran. Elles sont copiées de Keycloak
-26.8.2, identiques en 26.8.3.
+Six pages de connexion sont réécrites, sans équivalent en propriété, CSS ou message : le gabarit et le pied de page,
+pour les textes et les liens par client ; quatre pages de choix, pour le clavier et les lecteurs d'écran. Elles sont
+copiées de Keycloak 26.8.2, identiques en 26.8.3.
 
 | Page                             | Thème d'origine | Ce qui change                                                                                            | À retirer                                         |
 | -------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -56,3 +57,20 @@ Une clé du thème se surcharge pour un client dans _Realm settings_ > _Localiza
 
 Une URL qui n'est pas en `http://` ou `https://` compte comme vide. Sans aucune des deux URL, toute la mention légale
 est masquée.
+
+## Emails
+
+Le gabarit `email/html/template.ftl` habille les 18 emails HTML de Keycloak : logo et nom du realm, message, lien
+d'action en bouton, adresse du lien en toutes lettres, mention d'envoi automatique. La version texte reste celle de
+Keycloak. Il est copié du gabarit du thème `base` de Keycloak 26.8.2, identique en 26.8.3, et ne sera jamais retiré.
+
+- Chaque thème fournit, dans son type `email` : `messagePrefix` et les valeurs de sa source (`theme.properties`),
+  `html/brand.ftl` qui donne à chacune son rôle dans le gabarit, `resources/img/logo.png`, et les clés
+  `<préfixe>EmailLinkHelp` et `<préfixe>EmailFooter`.
+- Le logo est servi par Keycloak : il ne s'affiche que si la messagerie peut joindre son adresse publique. Un email
+  envoyé hors de toute requête n'a pas de logo, Keycloak ne connaissant alors pas son adresse.
+- `emailUpdateConfirmationBodyHtml` est repris de Keycloak avec un libellé à la place de l'adresse brute. Les cinq clés
+  `accountNotification…` de `messages_fr.properties` manquent à Keycloak : les retirer quand il les fournit.
+- Tout lien d'un message personnalisé devient lui aussi un bouton.
+- Une messagerie qui ignore les styles affiche un lien simple à la place du bouton.
+- La largeur de 600 px, courante pour un email, n'existe dans aucune des deux sources.
