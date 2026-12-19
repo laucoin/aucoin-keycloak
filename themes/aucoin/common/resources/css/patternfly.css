@@ -164,6 +164,9 @@ a.pf-v5-c-button {
 	--pf-v5-c-alert--m-info__icon--Color: var(--alert-color);
 	--pf-v5-c-alert__icon--MarginRight: var(--wa-space-s);
 	color: var(--alert-color);
+}
+
+.pf-v5-c-alert:not(.pf-m-plain) {
 	background-color: var(--alert-background);
 	border: var(--wa-border-width-s) solid var(--alert-border);
 	border-radius: var(--wa-border-radius-m);
@@ -225,6 +228,8 @@ span.pf-v5-c-label {
 	--pf-v5-c-label--BorderRadius: var(--wa-border-radius-s);
 	--pf-v5-c-label--FontSize: var(--wa-font-size-xs);
 	--pf-v5-c-label__content--before--BorderWidth: var(--wa-border-width-s);
+	--pf-v5-c-label--BackgroundColor: var(--wa-color-neutral-fill-quiet);
+	--pf-v5-c-label__content--before--BorderColor: var(--wa-color-neutral-border-normal);
 	--pf-v5-c-label--m-blue--BackgroundColor: var(--wa-color-brand-fill-quiet);
 	--pf-v5-c-label--m-blue__content--Color: var(--wa-color-brand-on-quiet);
 	--pf-v5-c-label--m-blue__icon--Color: var(--wa-color-brand-on-quiet);
@@ -233,6 +238,14 @@ span.pf-v5-c-label {
 	--pf-v5-c-label--m-green__content--Color: var(--wa-color-success-on-quiet);
 	--pf-v5-c-label--m-green__icon--Color: var(--wa-color-success-on-quiet);
 	--pf-v5-c-label--m-green__content--before--BorderColor: var(--wa-color-success-border-normal);
+	--pf-v5-c-label--m-orange--BackgroundColor: var(--wa-color-warning-fill-quiet);
+	--pf-v5-c-label--m-orange__content--Color: var(--wa-color-warning-on-quiet);
+	--pf-v5-c-label--m-orange__icon--Color: var(--wa-color-warning-on-quiet);
+	--pf-v5-c-label--m-orange__content--before--BorderColor: var(--wa-color-warning-border-normal);
+	--pf-v5-c-label--m-red--BackgroundColor: var(--wa-color-danger-fill-quiet);
+	--pf-v5-c-label--m-red__content--Color: var(--wa-color-danger-on-quiet);
+	--pf-v5-c-label--m-red__icon--Color: var(--wa-color-danger-on-quiet);
+	--pf-v5-c-label--m-red__content--before--BorderColor: var(--wa-color-danger-border-normal);
 }
 
 :root .pf-v5-c-backdrop {
@@ -255,4 +268,167 @@ span.pf-v5-c-label {
 
 :root .pf-v5-c-modal-box__footer {
 	justify-content: flex-end;
+}
+
+.pf-v5-c-text-input-group {
+	--pf-v5-c-text-input-group--BackgroundColor: var(--wa-form-control-background-color);
+	--pf-v5-c-text-input-group__text--before--BorderWidth: var(--wa-border-width-s);
+	--pf-v5-c-text-input-group__text--before--BorderColor: var(--wa-form-control-border-color);
+	--pf-v5-c-text-input-group__text--after--BorderBottomColor: var(--wa-form-control-border-color);
+}
+
+:root .pf-v5-c-table {
+	--pf-v5-c-table__sort-indicator--Color: var(--wa-color-text-quiet);
+}
+
+:root .pf-v5-c-switch {
+	--pf-v5-c-switch__toggle--BackgroundColor: var(--wa-form-control-background-color);
+	--pf-v5-c-switch__toggle--before--BackgroundColor: var(--wa-form-control-border-color);
+	--pf-v5-c-switch__input--not-checked__label--Color: var(--wa-color-text-normal);
+	--pf-v5-c-switch__input--focus__toggle--OutlineWidth: var(--wa-focus-ring-width);
+	--pf-v5-c-switch__input--focus__toggle--OutlineOffset: var(--wa-focus-ring-offset);
+	--pf-v5-c-switch__input--focus__toggle--OutlineColor: var(--wa-color-focus);
+	--pf-v5-c-switch__input--disabled__toggle--before--BackgroundColor: var(--ads-disabled-content);
+	--pf-v5-c-switch__toggle--before--BoxShadow: none;
+	--pf-v5-c-switch__toggle-icon--Color: var(--wa-color-brand-on-loud);
+}
+
+.pf-v5-c-switch__toggle {
+	box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--wa-form-control-border-color);
+}
+
+.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle {
+	--pf-v5-c-switch__toggle--before--BackgroundColor: var(--wa-color-brand-on-loud);
+	box-shadow: none;
+}
+
+.pf-v5-c-switch__input:disabled ~ .pf-v5-c-switch__toggle {
+	box-shadow: none;
+}
+
+.pf-v5-c-banner.pf-m-gold {
+	--pf-v5-c-banner--Color: var(--wa-color-warning-on-loud);
+}
+
+:root .pf-v5-c-popover {
+	--pf-v5-c-popover--BoxShadow: var(--wa-shadow-s);
+	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+	border-radius: var(--wa-border-radius-l);
+}
+
+:root .pf-v5-c-popover__content {
+	border-radius: inherit;
+}
+
+:root .pf-v5-c-tooltip {
+	--pf-v5-c-tooltip__content--BackgroundColor: var(--wa-tooltip-background-color);
+	--pf-v5-c-tooltip__content--Color: var(--wa-tooltip-content-color);
+	--pf-v5-c-tooltip__arrow--BackgroundColor: var(--wa-tooltip-background-color);
+}
+
+:root .pf-v5-c-tooltip__content {
+	border-radius: var(--wa-border-radius-s);
+}
+
+:root .pf-v5-c-badge {
+	--pf-v5-c-badge--m-read--BackgroundColor: var(--wa-color-neutral-fill-normal);
+}
+
+.pf-v5-c-page .pf-v5-c-tabs:not(.pf-m-vertical) {
+	--pf-v5-c-tabs--before--border-width--base: var(--wa-border-width-m);
+	--pf-v5-c-tabs__link--Color: var(--wa-color-text-normal);
+	--pf-v5-c-tabs__item--m-current__link--Color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-tabs__link--BackgroundColor: transparent;
+	--pf-v5-c-tabs__item--m-current__link--BackgroundColor: transparent;
+}
+
+.pf-v5-c-tabs:not(.pf-m-vertical) .pf-v5-c-tabs__item > .pf-v5-c-tabs__link {
+	font-weight: var(--wa-font-weight-bold);
+}
+
+@media (hover: hover) {
+	.pf-v5-c-tabs:not(.pf-m-vertical) .pf-v5-c-tabs__item > .pf-v5-c-tabs__link:hover {
+		background-color: var(--wa-color-neutral-fill-quiet);
+	}
+}
+
+.pf-v5-c-tabs:not(.pf-m-vertical) .pf-v5-c-tabs__item > .pf-v5-c-tabs__link::before {
+	border-style: none;
+}
+
+.pf-v5-c-page .pf-v5-c-tabs:not(.pf-m-vertical) .pf-v5-c-tabs__item > .pf-v5-c-tabs__link::after {
+	inset-block: auto 0;
+	border-block-width: 0;
+}
+
+.pf-v5-c-page .pf-v5-c-tabs:not(.pf-m-vertical) .pf-v5-c-tabs__item.pf-m-current > .pf-v5-c-tabs__link::after {
+	border-block-end-width: var(--wa-border-width-m);
+}
+
+.pf-v5-c-tabs .pf-v5-c-tabs__link:focus-visible {
+	border-radius: var(--wa-border-radius-s);
+	outline-offset: calc(-1 * var(--wa-focus-ring-width));
+}
+
+:root .pf-v5-c-wizard {
+	--pf-v5-c-wizard__nav-link--before--BackgroundColor: var(--wa-color-surface-lowered);
+	--pf-v5-c-wizard__nav-link--m-current--FontWeight: var(--wa-font-weight-bold);
+}
+
+:root .pf-v5-c-toggle-group {
+	--pf-v5-c-toggle-group__button--hover--BackgroundColor: var(--wa-color-neutral-fill-normal);
+	--pf-v5-c-toggle-group__button--focus--BackgroundColor: var(--wa-color-neutral-fill-normal);
+	--pf-v5-c-toggle-group__button--m-selected--BackgroundColor: var(--wa-form-control-activated-color);
+	--pf-v5-c-toggle-group__button--m-selected--Color: var(--wa-color-brand-on-loud);
+}
+
+@media (forced-colors: active) {
+	.pf-v5-c-tabs__item.pf-m-current > .pf-v5-c-tabs__link:not(:focus-visible) {
+		outline: var(--wa-border-width-s) solid transparent;
+		outline-offset: calc(-3 * var(--wa-border-width-s));
+	}
+
+	.pf-v5-c-tooltip__content {
+		border: var(--wa-border-width-s) solid CanvasText;
+	}
+
+	.pf-v5-c-switch__toggle {
+		outline: var(--wa-border-width-s) solid ButtonText;
+	}
+
+	.pf-v5-c-switch__toggle::before {
+		background-color: ButtonText;
+		forced-color-adjust: none;
+	}
+
+	.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle {
+		background-color: Highlight;
+		forced-color-adjust: none;
+	}
+
+	.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle::before {
+		background-color: HighlightText;
+	}
+
+	.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle .pf-v5-c-switch__toggle-icon {
+		color: HighlightText;
+	}
+
+	.pf-v5-c-switch__input:disabled ~ .pf-v5-c-switch__toggle {
+		outline-color: GrayText;
+	}
+
+	.pf-v5-c-switch__input:disabled:not(:checked) ~ .pf-v5-c-switch__toggle::before {
+		background-color: GrayText;
+	}
+
+	.pf-v5-c-switch__input:disabled:checked ~ .pf-v5-c-switch__toggle {
+		background-color: GrayText;
+	}
+
+	.pf-v5-c-toggle-group__button.pf-m-selected {
+		color: HighlightText;
+		background-color: Highlight;
+		forced-color-adjust: none;
+	}
 }
