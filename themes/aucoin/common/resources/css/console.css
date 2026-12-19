@@ -1,0 +1,122 @@
+:root {
+	--pf-v5-global--Color--light-100: var(--wa-color-brand-on-loud);
+	--pf-v5-c-page--BackgroundColor: var(--wa-color-surface-lowered);
+	--pf-v5-c-page__main-section--BackgroundColor: var(--wa-color-surface-lowered);
+	--pf-v5-c-page__main-section--m-light--BackgroundColor: var(--wa-color-surface-default);
+}
+
+.keycloak__loading-container {
+	color: var(--wa-color-text-normal);
+	background-color: var(--wa-color-surface-default);
+}
+
+.pf-v5-c-masthead {
+	--bar-hover-background: color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-brand-on-loud) 15%);
+	--pf-v5-global--Color--light-200: var(--wa-color-brand-on-loud);
+	--pf-v5-global--primary-color--light-100: var(--wa-color-brand-on-loud);
+	--pf-v5-global--link--Color--light: var(--wa-color-brand-on-loud);
+	--pf-v5-c-masthead--BackgroundColor: var(--wa-color-brand-fill-loud);
+	--pf-v5-c-masthead--item-border-color--base: transparent;
+}
+
+.pf-v5-c-masthead .pf-v5-c-toolbar {
+	--pf-v5-c-toolbar--BackgroundColor: var(--wa-color-brand-fill-loud);
+}
+
+.pf-v5-c-masthead .pf-v5-c-menu-toggle {
+	--pf-v5-global--BackgroundColor--400: transparent;
+	--pf-v5-c-menu-toggle--hover--BackgroundColor: var(--bar-hover-background);
+	--pf-v5-c-menu-toggle--active--BackgroundColor: var(--bar-hover-background);
+	--pf-v5-c-menu-toggle--m-expanded--BackgroundColor: var(--bar-hover-background);
+	--pf-v5-c-menu-toggle--before--BorderTopColor: transparent;
+	--pf-v5-c-menu-toggle--before--BorderRightColor: transparent;
+	--pf-v5-c-menu-toggle--before--BorderLeftColor: transparent;
+	--pf-v5-c-menu-toggle--after--BorderBottomColor: transparent;
+	--pf-v5-c-menu-toggle--hover--after--BorderBottomColor: transparent;
+	--pf-v5-c-menu-toggle--focus--after--BorderBottomColor: transparent;
+	--pf-v5-c-menu-toggle--active--after--BorderBottomColor: transparent;
+	--pf-v5-c-menu-toggle--m-expanded--after--BorderBottomColor: transparent;
+}
+
+.pf-v5-c-masthead :focus-visible:not(.pf-v5-c-menu *) {
+	outline-color: var(--wa-color-brand-on-loud);
+}
+
+.pf-v5-theme-dark .pf-v5-c-masthead__brand img {
+	content: url("../aucoin-design-system/svg/dark/aucoin-on-fill.svg");
+}
+
+.pf-v5-c-page__sidebar {
+	--pf-v5-global--Color--light-100: var(--wa-color-text-normal);
+	--pf-v5-global--Color--light-200: var(--wa-color-text-quiet);
+	--pf-v5-global--primary-color--light-100: var(--wa-color-text-link);
+	--pf-v5-global--link--Color--light: var(--wa-color-text-link);
+	--pf-v5-c-page__sidebar--BackgroundColor: var(--wa-color-surface-lowered);
+	border-inline-end: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+	--pf-v5-c-nav__link--hover--BackgroundColor: var(--wa-color-brand-fill-quiet);
+	--pf-v5-c-nav__link--focus--BackgroundColor: transparent;
+	--pf-v5-c-nav__link--active--BackgroundColor: var(--wa-color-brand-fill-quiet);
+	--pf-v5-c-nav__link--m-current--BackgroundColor: var(--wa-color-brand-fill-quiet);
+	--pf-v5-c-nav__link--m-current--Color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-nav__item--before--BorderColor: transparent;
+	--pf-v5-c-nav__link--before--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--hover--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--focus--after--BorderColor: transparent;
+	--pf-v5-c-nav__subnav__link--active--after--BorderColor: transparent;
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__list {
+	padding-inline: var(--wa-space-xs);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link {
+	border-radius: var(--wa-border-radius-s);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link:focus-visible {
+	outline-offset: calc(-1 * var(--wa-focus-ring-width));
+}
+
+@media (hover: hover) {
+	.pf-v5-c-page__sidebar .pf-v5-c-nav__link:hover {
+		--pf-v5-c-nav__link--focus--BackgroundColor: var(--wa-color-brand-fill-quiet);
+		text-decoration: underline var(--wa-border-width-s);
+		text-underline-offset: var(--wa-space-2xs);
+	}
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link:active {
+	text-decoration: underline var(--wa-border-width-m);
+	text-underline-offset: var(--wa-space-2xs);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link.pf-m-current,
+.pf-v5-c-page__sidebar .pf-v5-c-nav__item.pf-m-current:not(.pf-m-expanded) > .pf-v5-c-nav__link {
+	font-weight: var(--wa-font-weight-bold);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link.pf-m-current::after,
+.pf-v5-c-page__sidebar .pf-v5-c-nav__item.pf-m-current:not(.pf-m-expanded) > .pf-v5-c-nav__link::after {
+	inset-block: var(--wa-space-2xs);
+	inset-inline-start: var(--wa-space-2xs);
+	border-color: currentColor;
+	border-inline-start-width: var(--wa-border-width-m);
+}
+
+@media (forced-colors: active) {
+	.pf-v5-c-masthead {
+		border-block-end: var(--wa-border-width-s) solid CanvasText;
+	}
+
+	.pf-v5-c-masthead :focus-visible:not(.pf-v5-c-menu *) {
+		outline-color: CanvasText;
+	}
+
+	.pf-v5-c-masthead__brand img {
+		background-color: var(--wa-color-brand-fill-loud);
+		forced-color-adjust: none;
+	}
+}

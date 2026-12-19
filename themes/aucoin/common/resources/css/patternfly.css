@@ -44,7 +44,7 @@
 	--pf-v5-global--info-color--100: var(--wa-color-brand-fill-loud);
 	--pf-v5-global--disabled-color--100: var(--ads-disabled-content);
 	--pf-v5-global--disabled-color--200: var(--ads-disabled-fill);
-	--pf-v5-global--disabled-color--300: var(--ads-disabled-content);
+	--pf-v5-global--disabled-color--300: var(--ads-disabled-fill);
 	--pf-v5-global--BorderRadius--sm: var(--wa-border-radius-m);
 	--pf-v5-global--BorderRadius--lg: var(--wa-border-radius-l);
 	--pf-v5-global--BoxShadow--md: var(--wa-shadow-s);
@@ -94,6 +94,15 @@ body {
 	--pf-v5-c-button--m-control--focus--after--BorderBottomWidth: var(--wa-border-width-s);
 	--pf-v5-c-button--m-control--active--after--BorderBottomColor: var(--wa-form-control-border-color);
 	--pf-v5-c-button--m-control--active--after--BorderBottomWidth: var(--wa-border-width-s);
+	--button-danger-hover-color: color-mix(in oklab, var(--wa-color-danger-fill-loud), var(--wa-color-mix-hover));
+	--button-danger-active-color: color-mix(in oklab, var(--wa-color-danger-fill-loud), var(--wa-color-mix-active));
+	--pf-v5-c-button--m-danger--hover--BackgroundColor: var(--button-danger-hover-color);
+	--pf-v5-c-button--m-danger--active--BackgroundColor: var(--button-danger-active-color);
+	--pf-v5-c-button--m-danger--Color: var(--wa-color-danger-on-loud);
+	--pf-v5-c-button--m-danger--hover--Color: var(--wa-color-danger-on-loud);
+	--pf-v5-c-button--m-danger--focus--Color: var(--wa-color-danger-on-loud);
+	--pf-v5-c-button--m-danger--active--Color: var(--wa-color-danger-on-loud);
+	--pf-v5-c-button--m-plain--disabled--Color: var(--ads-disabled-content);
 	font-family: var(--wa-font-family-heading);
 	font-weight: var(--wa-font-weight-semibold);
 }
@@ -119,7 +128,9 @@ a.pf-v5-c-button {
 .pf-v5-c-form-control::before,
 .pf-v5-c-form-control::after,
 .pf-v5-c-form-control > :is(input, select, textarea),
-.pf-v5-c-button.pf-m-control::after {
+.pf-v5-c-button.pf-m-control::after,
+.pf-v5-c-menu-toggle::before,
+.pf-v5-c-menu-toggle::after {
 	border-radius: inherit;
 }
 
@@ -174,4 +185,74 @@ a.pf-v5-c-button {
 	--alert-background: var(--wa-color-warning-fill-quiet);
 	--alert-border: var(--wa-color-warning-border-quiet);
 	--alert-color: var(--wa-color-warning-on-quiet);
+}
+
+.pf-v5-theme-dark {
+	--pf-v5-global--disabled-color--300: var(--ads-disabled-content);
+}
+
+.pf-v5-c-menu-toggle {
+	--pf-v5-global--BackgroundColor--400: var(--wa-form-control-background-color);
+	--pf-v5-c-menu-toggle--BorderRadius: var(--wa-border-radius-s);
+	--pf-v5-c-menu-toggle--before--BorderTopColor: var(--wa-form-control-border-color);
+	--pf-v5-c-menu-toggle--before--BorderRightColor: var(--wa-form-control-border-color);
+	--pf-v5-c-menu-toggle--before--BorderLeftColor: var(--wa-form-control-border-color);
+	--pf-v5-c-menu-toggle--after--BorderBottomColor: var(--wa-form-control-border-color);
+	--pf-v5-c-menu-toggle--hover--after--BorderBottomColor: var(--wa-color-text-normal);
+}
+
+.pf-v5-c-menu:not(.pf-m-plain) {
+	--pf-v5-c-menu--BackgroundColor: var(--wa-color-surface-raised);
+	--pf-v5-c-menu--BoxShadow: var(--wa-shadow-s);
+	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+	border-radius: var(--wa-border-radius-m);
+}
+
+.pf-v5-c-menu {
+	--pf-v5-c-menu__list-item--hover--BackgroundColor: var(--wa-color-neutral-fill-normal);
+	--pf-v5-c-menu__list-item--focus-within--BackgroundColor: var(--wa-color-neutral-fill-normal);
+}
+
+.pf-v5-c-menu .pf-v5-c-menu__item {
+	text-decoration: none;
+}
+
+.pf-v5-c-menu .pf-v5-c-menu__item:focus-visible {
+	outline-offset: calc(-1 * var(--wa-focus-ring-width));
+}
+
+span.pf-v5-c-label {
+	--pf-v5-c-label--BorderRadius: var(--wa-border-radius-s);
+	--pf-v5-c-label--FontSize: var(--wa-font-size-xs);
+	--pf-v5-c-label__content--before--BorderWidth: var(--wa-border-width-s);
+	--pf-v5-c-label--m-blue--BackgroundColor: var(--wa-color-brand-fill-quiet);
+	--pf-v5-c-label--m-blue__content--Color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-label--m-blue__icon--Color: var(--wa-color-brand-on-quiet);
+	--pf-v5-c-label--m-blue__content--before--BorderColor: var(--wa-color-brand-border-normal);
+	--pf-v5-c-label--m-green--BackgroundColor: var(--wa-color-success-fill-quiet);
+	--pf-v5-c-label--m-green__content--Color: var(--wa-color-success-on-quiet);
+	--pf-v5-c-label--m-green__icon--Color: var(--wa-color-success-on-quiet);
+	--pf-v5-c-label--m-green__content--before--BorderColor: var(--wa-color-success-border-normal);
+}
+
+:root .pf-v5-c-backdrop {
+	--pf-v5-c-backdrop--BackgroundColor: var(--wa-color-overlay-modal);
+}
+
+:root .pf-v5-c-modal-box {
+	--pf-v5-c-modal-box--BackgroundColor: var(--wa-color-surface-raised);
+	--pf-v5-c-modal-box--BoxShadow: var(--wa-shadow-l);
+	--pf-v5-c-modal-box__title--FontSize: var(--wa-font-size-l);
+	--pf-v5-c-modal-box__close--Top: calc(var(--wa-space-l) - var(--pf-v5-global--spacer--form-element));
+	--pf-v5-c-modal-box__close--Right: var(--wa-space-l);
+	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+	border-radius: var(--wa-border-radius-l);
+}
+
+:root .pf-v5-c-modal-box__title {
+	font-weight: var(--wa-font-weight-bold);
+}
+
+:root .pf-v5-c-modal-box__footer {
+	justify-content: flex-end;
 }
