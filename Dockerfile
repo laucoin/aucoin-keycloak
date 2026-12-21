@@ -8,6 +8,6 @@ RUN --mount=type=secret,id=node_auth_token,env=NODE_AUTH_TOKEN,required=true pnp
 COPY META-INF/ jar/META-INF/
 RUN cp -R themes jar/theme && cd jar && zip -qr ../aucoin-keycloak-themes.jar .
 
-FROM quay.io/keycloak/keycloak:26.8.3
+FROM quay.io/keycloak/keycloak:26.8.4
 LABEL org.opencontainers.image.source=https://github.com/laucoin/aucoin-keycloak
 COPY --from=themes --chown=keycloak:keycloak /build/aucoin-keycloak-themes.jar /opt/keycloak/providers/
