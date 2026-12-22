@@ -143,6 +143,7 @@ jobs:
           gh release upload "$VERSION" "$RUNNER_TEMP/$JAR" --clobber --repo "$GITHUB_REPOSITORY"
       - if: steps.release.outputs.version
         name: Garder les dernières versions
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -152,5 +153,14 @@ jobs:
           printf '%s\n' "$LIST" | while read -r ID VERSION; do
             printf '%s\n' "$KEEP" | grep -qxF "$VERSION" || gh api -X DELETE "$PACKAGE/$ID"
           done
-          UNTAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags == []) | .id')
-          for ID in $UNTAGGED; do gh api -X DELETE "$PACKAGE/$ID"; done
+          TAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags != []) | .metadata.container.tags[0]')
+          REFERENCED=""
+          for TAG in $TAGGED; do
+            CHILDREN=$(docker buildx imagetools inspect --raw "$IMAGE:$TAG" | jq -r '.manifests[]?.digest')
+            REFERENCED="$REFERENCED$CHILDREN"$'\n'
+          done
+          UNTAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags == []) | "\(.id) \(.name)"')
+          printf '%s\n' "$UNTAGGED" | while read -r ID DIGEST; do
+            [ -n "$ID" ] || continue
+            printf '%s' "$REFERENCED" | grep -qxF "$DIGEST" || gh api -X DELETE "$PACKAGE/$ID"
+          done
