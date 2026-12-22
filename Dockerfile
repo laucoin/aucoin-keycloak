@@ -11,4 +11,5 @@ RUN cp -R themes jar/theme && cd jar && zip -qr ../aucoin-keycloak-themes.jar .
 FROM quay.io/keycloak/keycloak:26.8.3
 LABEL org.opencontainers.image.source=https://github.com/laucoin/aucoin-keycloak
 ENV KC_SPI_THEME__DEFAULT=aucoin
+ENV KC_SPI_THEME__WELCOME_THEME=keycloak
 COPY --from=themes --chown=keycloak:keycloak /build/aucoin-keycloak-themes.jar /opt/keycloak/providers/
