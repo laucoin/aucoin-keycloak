@@ -1,3 +1,14 @@
+## [1.1.0](https://github.com/laucoin/aucoin-keycloak/compare/1.0.0...1.1.0) (2026-12-22)
+
+### Features
+
+* **#67:** applique le thème aucoin par défaut ([#68](https://github.com/laucoin/aucoin-keycloak/issues/68)) ([30eec01](https://github.com/laucoin/aucoin-keycloak/commit/30eec0155caa3055dec392cc2ac77cf52937e7d7)), closes [#67](https://github.com/laucoin/aucoin-keycloak/issues/67), references [#67](https://github.com/laucoin/aucoin-keycloak/issues/67)
+
+### Bug Fixes
+
+* **#69:** rend la page d'accueil de Keycloak avec son thème d'origine ([#71](https://github.com/laucoin/aucoin-keycloak/issues/71)) ([e455a92](https://github.com/laucoin/aucoin-keycloak/commit/e455a92203591d16ce0c7e78d52daf4a78f03191)), closes [#69](https://github.com/laucoin/aucoin-keycloak/issues/69), references [#69](https://github.com/laucoin/aucoin-keycloak/issues/69) [#68](https://github.com/laucoin/aucoin-keycloak/issues/68)
+* **#70:** colle le bandeau de connexion du thème aucoin en haut de la page ([#72](https://github.com/laucoin/aucoin-keycloak/issues/72)) ([ffc5f5d](https://github.com/laucoin/aucoin-keycloak/commit/ffc5f5de28d955394a27c8cc0f5991d2bf2e5e4e)), closes [#70](https://github.com/laucoin/aucoin-keycloak/issues/70), references [#70](https://github.com/laucoin/aucoin-keycloak/issues/70)
+
 ## 1.0.0 (2026-12-19)
 
 ### Features
