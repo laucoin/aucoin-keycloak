@@ -16,7 +16,7 @@ concurrency:
 env:
   IMAGE: ghcr.io/${{ github.repository }}
   PACKAGE: /users/${{ github.repository_owner }}/packages/container/${{ github.event.repository.name }}/versions
-  KEYCLOAK_VERSION: 's|^FROM quay\.io/keycloak/keycloak:\([0-9][0-9.]*\)\( .*\)\{0,1\}$|\1|p'
+  KEYCLOAK_VERSION: 's|^FROM quay\.io/keycloak/keycloak:\([0-9][0-9.]*\(-[0-9][0-9]*\)\{0,1\}\)\( .*\)\{0,1\}$|\1|p'
   VERSIONS_KEPT: 5
   ORPHAN_GRACE_MINUTES: 60
   JAR: aucoin-keycloak-themes.jar
@@ -121,7 +121,8 @@ jobs:
           docker manifest inspect "$IMAGE:$VERSION-kc$KEYCLOAK" > /dev/null 2>&1 && exit 0
           git checkout --quiet "$VERSION"
           [ -f Dockerfile ] || exit 0
-          sed -i "s|^\(FROM quay\.io/keycloak/keycloak:\)[0-9][0-9.]*|\1$KEYCLOAK|" Dockerfile
+          sed -i "s|^\(FROM quay\.io/keycloak/keycloak:\)[0-9][0-9.]*\(-[0-9][0-9]*\)\{0,1\}|\1$KEYCLOAK|" Dockerfile
+          [ "$(sed -n "$KEYCLOAK_VERSION" Dockerfile)" = "$KEYCLOAK" ] || { echo "::error::Keycloak $KEYCLOAK not set in the Dockerfile of $VERSION"; exit 1; }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "keycloak=$KEYCLOAK" >> "$GITHUB_OUTPUT"
       - if: steps.release.outputs.version
