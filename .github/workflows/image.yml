@@ -18,6 +18,7 @@ env:
   PACKAGE: /users/${{ github.repository_owner }}/packages/container/${{ github.event.repository.name }}/versions
   KEYCLOAK_VERSION: 's|^FROM quay\.io/keycloak/keycloak:\([0-9][0-9.]*\)\( .*\)\{0,1\}$|\1|p'
   VERSIONS_KEPT: 5
+  ORPHAN_GRACE_MINUTES: 60
   JAR: aucoin-keycloak-themes.jar
 
 jobs:
@@ -150,17 +151,25 @@ jobs:
           LIST=$(gh api "$PACKAGE" --paginate --jq '.[] | {id, v: ([.metadata.container.tags[] |
             capture("^(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)(-kc.+)?$").v][0])} | select(.v) | "\(.id) \(.v)"')
           KEEP=$(printf '%s\n' "$LIST" | cut -d' ' -f2 | sort -uV | tail -n "$VERSIONS_KEPT")
-          printf '%s\n' "$LIST" | while read -r ID VERSION; do
-            printf '%s\n' "$KEEP" | grep -qxF "$VERSION" || gh api -X DELETE "$PACKAGE/$ID"
-          done
-          TAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags != []) | .metadata.container.tags[0]')
+          while read -r ID VERSION; do
+            grep -qxF "$VERSION" <<< "$KEEP" || gh api -X DELETE "$PACKAGE/$ID"
+          done <<< "$LIST"
+      - if: steps.release.outputs.version
+        name: Supprimer les images orphelines
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CUTOFF=$(date -u -d "-$ORPHAN_GRACE_MINUTES minutes" +%Y-%m-%dT%H:%M:%SZ)
+          UNTAGGED=$(gh api "$PACKAGE?per_page=100" --paginate --jq '.[] | select(.metadata.container.tags == []) | "\(.id) \(.name) \(.created_at)"')
+          TAGGED=$(gh api "$PACKAGE?per_page=100" --paginate --jq '.[] | select(.metadata.container.tags != []) | .name')
           REFERENCED=""
-          for TAG in $TAGGED; do
-            CHILDREN=$(docker buildx imagetools inspect --raw "$IMAGE:$TAG" | jq -r '.manifests[]?.digest')
-            REFERENCED="$REFERENCED$CHILDREN"$'\n'
-          done
-          UNTAGGED=$(gh api "$PACKAGE" --paginate --jq '.[] | select(.metadata.container.tags == []) | "\(.id) \(.name)"')
-          printf '%s\n' "$UNTAGGED" | while read -r ID DIGEST; do
+          while read -r DIGEST; do
+            [ -n "$DIGEST" ] || continue
+            REFERENCED+=$(docker buildx imagetools inspect --raw "$IMAGE@$DIGEST" | jq -r '.manifests[]?.digest')$'\n'
+          done <<< "$TAGGED"
+          while read -r ID DIGEST CREATED; do
             [ -n "$ID" ] || continue
-            printf '%s' "$REFERENCED" | grep -qxF "$DIGEST" || gh api -X DELETE "$PACKAGE/$ID"
-          done
+            [[ "$CREATED" < "$CUTOFF" ]] || continue
+            grep -qxF "$DIGEST" <<< "$REFERENCED" || gh api -X DELETE "$PACKAGE/$ID"
+          done <<< "$UNTAGGED"
