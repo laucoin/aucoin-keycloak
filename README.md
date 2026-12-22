@@ -104,7 +104,8 @@ Deux possibilités, selon qu'on déploie son propre Keycloak ou qu'on ajoute les
 | Image Docker   | Un Keycloak déployé à partir de ce dépôt         | Suivies ici : Dependabot, image reconstruite |
 | JAR des thèmes | Un Keycloak existant, géré par quelqu'un d'autre | À la charge de l'exploitant de ce Keycloak   |
 
-Dans les deux cas, le thème se choisit ensuite par realm : console d'admin, _Realm settings_ > _Themes_.
+Dans les deux cas, le thème se choisit ensuite par realm : console d'admin, _Realm settings_ > _Themes_. Avec l'image
+Docker, un realm sans thème choisi prend `aucoin`, en local comme en remote.
 
 #### Image Docker
 
