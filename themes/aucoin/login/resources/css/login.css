@@ -30,6 +30,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--wa-space-xs) var(--wa-space-m);
+	margin-block-start: 0;
 	padding-block: var(--wa-space-xs);
 	padding-inline: var(--wa-space-m);
 	color: var(--wa-color-brand-on-loud);
