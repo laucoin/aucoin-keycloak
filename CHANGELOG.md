@@ -1,3 +1,10 @@
+## [1.1.1](https://github.com/laucoin/aucoin-keycloak/compare/1.1.0...1.1.1) (2026-12-27)
+
+### Bug Fixes
+
+* **#81:** reporte la charte d'aucoin-design-system 1.3.0 dans le thème aucoin ([#82](https://github.com/laucoin/aucoin-keycloak/issues/82)) ([51c2404](https://github.com/laucoin/aucoin-keycloak/commit/51c24041a236665d5fc7d301201bee752a8e6c22)), closes [#81](https://github.com/laucoin/aucoin-keycloak/issues/81), references [#81](https://github.com/laucoin/aucoin-keycloak/issues/81)
+* **#83:** reporte la charte d'aucoin-design-system 1.5.0 dans le thème aucoin ([#84](https://github.com/laucoin/aucoin-keycloak/issues/84)) ([a863b92](https://github.com/laucoin/aucoin-keycloak/commit/a863b92cccead7e97f5c88a7f7ed324af9766a9d)), closes [#83](https://github.com/laucoin/aucoin-keycloak/issues/83), references [#83](https://github.com/laucoin/aucoin-keycloak/issues/83)
+
 ## [1.1.0](https://github.com/laucoin/aucoin-keycloak/compare/1.0.0...1.1.0) (2026-12-22)
 
 ### Features
