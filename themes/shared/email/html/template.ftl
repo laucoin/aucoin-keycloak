@@ -14,7 +14,7 @@
 			border-radius: ${brand.style.buttonRadius};
 			background: ${brand.light.button};
 			color: ${brand.light.buttonText};
-			font-weight: ${brand.style.boldWeight};
+			font-weight: ${brand.style.buttonWeight};
 			text-decoration: none;
 			word-break: break-word;
 		}
@@ -68,7 +68,7 @@
 							style="
 								color: ${brand.style.headerText};
 								font-size: ${brand.style.headerSize};
-								font-weight: ${brand.style.boldWeight};
+								font-weight: ${brand.style.headerWeight};
 							">${realmName}</td>
 					</tr>
 				</table>

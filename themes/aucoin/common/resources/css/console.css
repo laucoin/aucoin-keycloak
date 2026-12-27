@@ -78,10 +78,6 @@ body {
 	padding-inline: var(--wa-space-xs);
 }
 
-.pf-v5-c-page__sidebar .pf-v5-c-nav__section-title {
-	font-weight: var(--wa-font-weight-bold);
-}
-
 .pf-v5-c-page__sidebar .pf-v5-c-nav__link {
 	border-radius: var(--wa-border-radius-s);
 }

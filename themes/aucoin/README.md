@@ -6,7 +6,7 @@ sans ses composants : ce sont des web components en JavaScript
 
 | Élément         | Valeur                                                                                                                     |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Source          | `@laucoin/aucoin-design-system` 1.2.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens`                        |
+| Source          | `@laucoin/aucoin-design-system` 1.3.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens`                        |
 | Base Keycloak   | 26.8.3                                                                                                                     |
 | Types           | `login` et `email` (héritent de [`shared`](../shared/README.md)), `account` (de `keycloak.v3`), `admin` (de `keycloak.v2`) |
 | Pages réécrites | Aucune en propre ; connexion et emails viennent de [`shared`](../shared/README.md)                                         |
@@ -19,7 +19,8 @@ sans ses composants : ce sont des web components en JavaScript
   reprennent `ads-callout` (fond teinté, bordure, texte assorti), les champs et boutons `ads-input` et `ads-button`.
   Dans les consoles, menus, fenêtres, étiquettes, interrupteurs, bulles, infobulles et onglets reprennent `ads-menu`,
   `ads-dialog`, `ads-tag`, `ads-switch`, `ads-popover`, `ads-tooltip` et `ads-tab-group`. Les étiquettes violettes, cyan
-  et dorées gardent les couleurs de PatternFly : le design system n'a pas d'état équivalent.
+  et dorées gardent les couleurs de PatternFly : le design system n'a pas d'état équivalent. Les titres y prennent les
+  graisses du design system, mais gardent la taille de PatternFly.
 - `login/resources/css/login.css` règle la page de connexion : un bandeau à la couleur de l'application, puis une
   colonne centrée à même la page, sans carte ni ombre. Champs et boutons ont la hauteur minimale de cible du design
   system (`--size-touch-minimum`, 48 px).
@@ -90,8 +91,8 @@ Le gabarit et son fonctionnement sont dans [`shared`](../shared/README.md). Les 
   ([ADR-005](../../docs/adr/005-couleurs-en-dur-dans-les-emails.md)) : à chaque montée, les comparer à `tokens.css` et
   `dark.css`. `aucoinButtonPadding` est calculé : en hauteur, pour un bouton de 48 px (`--size-touch-minimum`) ; sur les
   côtés, une fois la taille du texte, comme `ads-button`.
-- Le bouton est en Atkinson Hyperlegible, pas en Figtree comme `ads-button` : un email n'embarque aucune police, les
-  deux laisseraient place à la même police courante.
+- Un email n'embarque aucune police : Inter ne s'affiche que si elle est installée sur l'appareil, sinon une police
+  courante la remplace.
 - `email/resources/img/logo.png` est copié d'`@laucoin/aucoin-design-tokens` par `pnpm install` (jamais commité).
 - L'en-tête garde en sombre sa sarcelle du mode clair et son logo blanc : une messagerie ne change pas d'image de façon
   fiable, et le logo blanc ne se lirait pas sur la sarcelle du mode sombre (2,07:1).
@@ -99,8 +100,8 @@ Le gabarit et son fonctionnement sont dans [`shared`](../shared/README.md). Les 
 
 ## Contrastes
 
-Calculés sur les valeurs du design system 1.2.0. Lien, bouton et éléments actifs y sont en sarcelle ; les autres
-couleurs sont dans le tableau par client.
+Calculés sur les valeurs du design system 1.3.0, dont les couleurs sont celles de la 1.2.0. Lien, bouton et éléments
+actifs y sont en sarcelle ; les autres couleurs sont dans le tableau par client.
 
 | Où                                      | Clair   | Sombre  | Minimum |
 | --------------------------------------- | ------- | ------- | ------- |
@@ -175,7 +176,7 @@ L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-off
 | ------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `22.5rem`                       | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`                            |
 | `32px`                          | Taille du logo des emails, entre les 20 px et les 80 px que permet le design system              |
-| `'Segoe UI', Arial, sans-serif` | Polices des emails quand Atkinson Hyperlegible est absente                                       |
+| `'Segoe UI', Arial, sans-serif` | Polices des emails quand Inter est absente                                                       |
 | `900`                           | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur                      |
 | `15%`                           | Part du texte mêlée au fond du menu utilisateur, au survol et à l'appui, recopiée d'`ads-navbar` |
 

@@ -6,6 +6,10 @@
 	content: url("../aucoin-design-system/svg/dark/aucoin.svg");
 }
 
+.pf-v5-c-title.pf-m-3xl {
+	--pf-v5-global--FontWeight--bold: var(--wa-font-weight-heading);
+}
+
 :root:root .w-tc-editor {
 	--color-canvas-subtle: var(--wa-color-surface-lowered);
 	--color-fg-default: var(--wa-color-text-normal);

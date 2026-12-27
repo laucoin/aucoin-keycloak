@@ -61,9 +61,23 @@ body {
 	outline-offset: var(--wa-focus-ring-offset);
 }
 
+:root:root :is(h1, h2, h3, h4, h5, h6, .pf-v5-c-title, .pf-v5-c-card__title-text) {
+	font-weight: var(--wa-font-weight-bold);
+}
+
+:root:root :is(.pf-v5-c-content h1, .pf-v5-c-title.pf-m-2xl) {
+	font-weight: var(--wa-font-weight-heading);
+}
+
+:root:root .pf-v5-c-menu__group-title {
+	font-weight: var(--wa-font-weight-semibold);
+}
+
 .pf-v5-c-button {
 	--button-hover-color: color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-mix-hover));
 	--button-active-color: color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-mix-active));
+	--pf-v5-c-button--BorderRadius: var(--wa-form-control-border-radius);
+	--pf-v5-c-button--after--BorderRadius: var(--wa-form-control-border-radius);
 	--pf-v5-c-button--m-primary--BackgroundColor: var(--wa-color-brand-fill-loud);
 	--pf-v5-c-button--m-primary--hover--BackgroundColor: var(--button-hover-color);
 	--pf-v5-c-button--m-primary--focus--BackgroundColor: var(--wa-color-brand-fill-loud);
@@ -216,7 +230,16 @@ a.pf-v5-c-button {
 	--pf-v5-c-menu__list-item--focus-within--BackgroundColor: var(--wa-color-neutral-fill-normal);
 }
 
+.pf-v5-c-menu .pf-v5-c-menu__list {
+	padding: var(--wa-space-2xs);
+}
+
+.pf-v5-c-menu .pf-v5-c-menu__list-item {
+	border-radius: var(--ads-border-radius-option);
+}
+
 .pf-v5-c-menu .pf-v5-c-menu__item {
+	border-radius: inherit;
 	text-decoration: none;
 }
 
@@ -224,8 +247,13 @@ a.pf-v5-c-button {
 	outline-offset: calc(-1 * var(--wa-focus-ring-width));
 }
 
+:root .pf-v5-c-chip {
+	--pf-v5-c-chip--BorderRadius: var(--ads-border-radius-chip);
+	--pf-v5-c-chip--before--BorderRadius: var(--ads-border-radius-chip);
+}
+
 span.pf-v5-c-label {
-	--pf-v5-c-label--BorderRadius: var(--wa-border-radius-s);
+	--pf-v5-c-label--BorderRadius: var(--ads-border-radius-chip);
 	--pf-v5-c-label--FontSize: var(--wa-font-size-xs);
 	--pf-v5-c-label__content--before--BorderWidth: var(--wa-border-width-s);
 	--pf-v5-c-label--BackgroundColor: var(--wa-color-neutral-fill-quiet);
@@ -255,15 +283,11 @@ span.pf-v5-c-label {
 :root .pf-v5-c-modal-box {
 	--pf-v5-c-modal-box--BackgroundColor: var(--wa-color-surface-raised);
 	--pf-v5-c-modal-box--BoxShadow: var(--wa-shadow-l);
-	--pf-v5-c-modal-box__title--FontSize: var(--wa-font-size-l);
+	--pf-v5-c-modal-box__title--FontSize: var(--wa-font-size-xl);
 	--pf-v5-c-modal-box__close--Top: calc(var(--wa-space-l) - var(--pf-v5-global--spacer--form-element));
 	--pf-v5-c-modal-box__close--Right: var(--wa-space-l);
 	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
 	border-radius: var(--wa-border-radius-l);
-}
-
-:root .pf-v5-c-modal-box__title {
-	font-weight: var(--wa-font-weight-bold);
 }
 
 :root .pf-v5-c-modal-box__footer {
@@ -275,6 +299,14 @@ span.pf-v5-c-label {
 	--pf-v5-c-text-input-group__text--before--BorderWidth: var(--wa-border-width-s);
 	--pf-v5-c-text-input-group__text--before--BorderColor: var(--wa-form-control-border-color);
 	--pf-v5-c-text-input-group__text--after--BorderBottomColor: var(--wa-form-control-border-color);
+	border-radius: var(--wa-form-control-border-radius);
+}
+
+.pf-v5-c-text-input-group__main,
+.pf-v5-c-text-input-group__text,
+.pf-v5-c-text-input-group__text::before,
+.pf-v5-c-text-input-group__text::after {
+	border-radius: inherit;
 }
 
 :root .pf-v5-c-table {
@@ -313,7 +345,7 @@ span.pf-v5-c-label {
 :root .pf-v5-c-popover {
 	--pf-v5-c-popover--BoxShadow: var(--wa-shadow-s);
 	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
-	border-radius: var(--wa-border-radius-l);
+	border-radius: var(--wa-panel-border-radius);
 }
 
 :root .pf-v5-c-popover__content {
@@ -376,6 +408,10 @@ span.pf-v5-c-label {
 }
 
 :root .pf-v5-c-toggle-group {
+	--pf-v5-c-toggle-group__item--first-child__button--BorderTopLeftRadius: var(--wa-form-control-border-radius);
+	--pf-v5-c-toggle-group__item--first-child__button--BorderBottomLeftRadius: var(--wa-form-control-border-radius);
+	--pf-v5-c-toggle-group__item--last-child__button--BorderTopRightRadius: var(--wa-form-control-border-radius);
+	--pf-v5-c-toggle-group__item--last-child__button--BorderBottomRightRadius: var(--wa-form-control-border-radius);
 	--pf-v5-c-toggle-group__button--hover--BackgroundColor: var(--wa-color-neutral-fill-normal);
 	--pf-v5-c-toggle-group__button--focus--BackgroundColor: var(--wa-color-neutral-fill-normal);
 	--pf-v5-c-toggle-group__button--m-selected--BackgroundColor: var(--wa-form-control-activated-color);
