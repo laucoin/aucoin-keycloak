@@ -30,6 +30,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--wa-space-xs) var(--wa-space-m);
+	min-block-size: var(--ads-navbar-minimum);
 	margin-block-start: 0;
 	padding-block: var(--wa-space-xs);
 	padding-inline: var(--wa-space-m);
@@ -42,9 +43,9 @@
 	--logo: url("../aucoin-design-system/svg/light/aucoin-on-fill.svg");
 	flex: none;
 	box-sizing: content-box;
-	inline-size: var(--wa-space-xl);
-	block-size: var(--wa-space-xl);
-	padding: calc(var(--wa-space-xl) / 4);
+	inline-size: var(--size-logo);
+	block-size: var(--size-logo);
+	padding: calc(var(--size-logo) / 4);
 	background: var(--logo) center / contain no-repeat content-box;
 }
 
@@ -111,7 +112,7 @@ strong.aucoin-header__client,
 	align-self: center;
 	justify-self: center;
 	box-sizing: content-box;
-	inline-size: min(100% - 2 * var(--space-screen), 22.5rem);
+	inline-size: min(100% - 2 * var(--space-screen), var(--layout-column-narrow));
 	max-inline-size: none;
 	margin: 0;
 	padding-block: var(--wa-space-3xl);
@@ -157,10 +158,6 @@ strong.aucoin-header__client,
 	margin-block-start: var(--wa-space-xs);
 }
 
-.pf-v5-c-form__label-text {
-	font-weight: var(--wa-form-control-label-font-weight);
-}
-
 .pf-v5-c-data-list,
 .pf-v5-c-data-list__item {
 	border-radius: var(--wa-border-radius-m);
@@ -203,7 +200,7 @@ strong.aucoin-header__client,
 	line-height: var(--wa-line-height-normal);
 	text-align: start;
 	background-color: var(--wa-color-surface-default);
-	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+	border: var(--wa-border-width-s) solid var(--ads-interactive-border-color);
 	border-radius: var(--wa-panel-border-radius);
 	cursor: pointer;
 }

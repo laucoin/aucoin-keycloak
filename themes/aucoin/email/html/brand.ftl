@@ -1,8 +1,8 @@
 <#assign logoName = msg("aucoinEmailLogo")>
 <#assign logo = {
 	"alt": realmName?lower_case?contains(logoName?lower_case)?then("", logoName),
-	"width": "32",
-	"height": "32"
+	"width": properties.aucoinSizeLogo?remove_ending("px"),
+	"height": properties.aucoinSizeLogo?remove_ending("px")
 }>
 <#assign style = {
 	"font": properties.aucoinFontFamilyText,
