@@ -125,6 +125,10 @@ a.pf-v5-c-button {
 	text-decoration: none;
 }
 
+.pf-v5-c-form__label-text {
+	font-weight: var(--wa-form-control-label-font-weight);
+}
+
 .pf-v5-c-form-control {
 	--pf-v5-c-form-control--BackgroundColor: var(--wa-form-control-background-color);
 	--pf-v5-c-form-control--Color: var(--wa-form-control-value-color);
@@ -220,7 +224,7 @@ a.pf-v5-c-button {
 
 .pf-v5-c-menu:not(.pf-m-plain) {
 	--pf-v5-c-menu--BackgroundColor: var(--wa-color-surface-raised);
-	--pf-v5-c-menu--BoxShadow: var(--wa-shadow-s);
+	--pf-v5-c-menu--BoxShadow: var(--ads-shadow-menu);
 	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
 	border-radius: var(--wa-border-radius-m);
 }
@@ -235,7 +239,7 @@ a.pf-v5-c-button {
 }
 
 .pf-v5-c-menu .pf-v5-c-menu__list-item {
-	border-radius: var(--ads-border-radius-option);
+	border-radius: var(--ads-menu-item-radius);
 }
 
 .pf-v5-c-menu .pf-v5-c-menu__item {
@@ -250,6 +254,7 @@ a.pf-v5-c-button {
 :root .pf-v5-c-chip {
 	--pf-v5-c-chip--BorderRadius: var(--ads-border-radius-chip);
 	--pf-v5-c-chip--before--BorderRadius: var(--ads-border-radius-chip);
+	font-weight: var(--wa-font-weight-semibold);
 }
 
 span.pf-v5-c-label {
@@ -274,6 +279,7 @@ span.pf-v5-c-label {
 	--pf-v5-c-label--m-red__content--Color: var(--wa-color-danger-on-quiet);
 	--pf-v5-c-label--m-red__icon--Color: var(--wa-color-danger-on-quiet);
 	--pf-v5-c-label--m-red__content--before--BorderColor: var(--wa-color-danger-border-normal);
+	font-weight: var(--wa-font-weight-semibold);
 }
 
 :root .pf-v5-c-backdrop {
@@ -314,28 +320,29 @@ span.pf-v5-c-label {
 }
 
 :root .pf-v5-c-switch {
-	--pf-v5-c-switch__toggle--BackgroundColor: var(--wa-form-control-background-color);
-	--pf-v5-c-switch__toggle--before--BackgroundColor: var(--wa-form-control-border-color);
+	--pf-v5-c-switch__toggle--Width: var(--ads-switch-width);
+	--pf-v5-c-switch__toggle--Height: var(--ads-switch-height);
+	--pf-v5-c-switch__toggle--before--Width: var(--ads-switch-thumb-size);
+	--pf-v5-c-switch__input--checked__toggle--before--TranslateX: calc(
+		var(--ads-switch-width) - var(--ads-switch-height)
+	);
+	--pf-v5-c-switch__toggle--BackgroundColor: var(--ads-switch-off-color);
+	--pf-v5-c-switch__toggle--before--BackgroundColor: var(--ads-switch-thumb-color);
 	--pf-v5-c-switch__input--not-checked__label--Color: var(--wa-color-text-normal);
 	--pf-v5-c-switch__input--focus__toggle--OutlineWidth: var(--wa-focus-ring-width);
 	--pf-v5-c-switch__input--focus__toggle--OutlineOffset: var(--wa-focus-ring-offset);
 	--pf-v5-c-switch__input--focus__toggle--OutlineColor: var(--wa-color-focus);
-	--pf-v5-c-switch__input--disabled__toggle--before--BackgroundColor: var(--ads-disabled-content);
+	--pf-v5-c-switch__input--disabled__toggle--BackgroundColor: var(--ads-disabled-content);
+	--pf-v5-c-switch__input--disabled__toggle--before--BackgroundColor: var(--ads-switch-thumb-color);
 	--pf-v5-c-switch__toggle--before--BoxShadow: none;
-	--pf-v5-c-switch__toggle-icon--Color: var(--wa-color-brand-on-loud);
+	--pf-v5-c-switch__toggle-icon--Color: var(--ads-switch-thumb-color);
+	align-items: center;
 }
 
-.pf-v5-c-switch__toggle {
-	box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--wa-form-control-border-color);
-}
-
-.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle {
-	--pf-v5-c-switch__toggle--before--BackgroundColor: var(--wa-color-brand-on-loud);
-	box-shadow: none;
-}
-
-.pf-v5-c-switch__input:disabled ~ .pf-v5-c-switch__toggle {
-	box-shadow: none;
+.pf-v5-c-switch__input:disabled:not(:checked) ~ .pf-v5-c-switch__toggle {
+	--pf-v5-c-switch__input--disabled__toggle--BackgroundColor: var(--wa-form-control-background-color);
+	--pf-v5-c-switch__input--disabled__toggle--before--BackgroundColor: var(--ads-disabled-content);
+	box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--ads-disabled-content);
 }
 
 .pf-v5-c-banner.pf-m-gold {
@@ -343,7 +350,7 @@ span.pf-v5-c-label {
 }
 
 :root .pf-v5-c-popover {
-	--pf-v5-c-popover--BoxShadow: var(--wa-shadow-s);
+	--pf-v5-c-popover--BoxShadow: var(--ads-shadow-menu);
 	border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
 	border-radius: var(--wa-panel-border-radius);
 }
@@ -429,6 +436,7 @@ span.pf-v5-c-label {
 	}
 
 	.pf-v5-c-switch__toggle {
+		--pf-v5-c-switch__toggle-icon--Color: ButtonText;
 		outline: var(--wa-border-width-s) solid ButtonText;
 	}
 
@@ -438,6 +446,7 @@ span.pf-v5-c-label {
 	}
 
 	.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle {
+		--pf-v5-c-switch__toggle-icon--Color: HighlightText;
 		background-color: Highlight;
 		forced-color-adjust: none;
 	}

@@ -6,7 +6,7 @@ sans ses composants : ce sont des web components en JavaScript
 
 | Élément         | Valeur                                                                                                                     |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Source          | `@laucoin/aucoin-design-system` 1.3.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens`                        |
+| Source          | `@laucoin/aucoin-design-system` 1.5.0, avec les jetons et polices d'`@laucoin/aucoin-design-tokens`                        |
 | Base Keycloak   | 26.8.3                                                                                                                     |
 | Types           | `login` et `email` (héritent de [`shared`](../shared/README.md)), `account` (de `keycloak.v3`), `admin` (de `keycloak.v2`) |
 | Pages réécrites | Aucune en propre ; connexion et emails viennent de [`shared`](../shared/README.md)                                         |
@@ -20,7 +20,9 @@ sans ses composants : ce sont des web components en JavaScript
   Dans les consoles, menus, fenêtres, étiquettes, interrupteurs, bulles, infobulles et onglets reprennent `ads-menu`,
   `ads-dialog`, `ads-tag`, `ads-switch`, `ads-popover`, `ads-tooltip` et `ads-tab-group`. Les étiquettes violettes, cyan
   et dorées gardent les couleurs de PatternFly : le design system n'a pas d'état équivalent. Les titres y prennent les
-  graisses du design system, mais gardent la taille de PatternFly.
+  graisses du design system, mais gardent la taille de PatternFly. Les cases à cocher, les lignes de menu et la largeur
+  des fenêtres gardent aussi les mesures de PatternFly. Un menu d'actions n'a pas les 220 px minimum d'`ads-menu` :
+  Keycloak ne le replace pas, il sortirait de l'écran.
 - `login/resources/css/login.css` règle la page de connexion : un bandeau à la couleur de l'application, puis une
   colonne centrée à même la page, sans carte ni ombre. Champs et boutons ont la hauteur minimale de cible du design
   system (`--size-touch-minimum`, 48 px).
@@ -37,7 +39,7 @@ sans ses composants : ce sont des web components en JavaScript
   barre du haut sarcelle et menu latéral sur le fond des panneaux. La page courante s'y distingue par sa couleur, sa
   graisse et un trait, comme dans `ads-nav-item`. Le logo de la barre passe à sa version encre en mode sombre.
 - `admin/resources/css/admin.css` règle ce qui n'existe que dans la console d'administration : logo de l'accueil d'un
-  realm, éditeur de code, recherche d'évènements, interrupteur de l'aide et schéma d'un flux d'authentification.
+  realm, éditeur de code, recherche d'évènements et schéma d'un flux d'authentification.
 
 ## Réglage du realm
 
@@ -72,6 +74,7 @@ version 146 ne connaît pas `@scope`, dont le design system se sert : toutes les
 | Bouton principal au survol                           | 8,45:1 / 9,03:1 | 9,98:1 / 9,06:1 | 10,40:1 / 8,31:1 | 8,26:1 / 8,67:1 |
 | Bouton principal à l'appui                           | 6,19:1 / 5,78:1 | 7,36:1 / 5,79:1 | 7,72:1 / 5,28:1  | 5,99:1 / 5,49:1 |
 | Titre d'une méthode à l'appui, message d'information | 5,97:1 / 6,21:1 | 7,13:1 / 6,24:1 | 7,44:1 / 5,78:1  | 5,80:1 / 6,06:1 |
+| Bordure d'une méthode, au survol                     | 3,17:1 / 3,52:1 | 3,48:1 / 3,51:1 | 3,53:1 / 3,27:1  | 3,08:1 / 3,34:1 |
 
 Le bandeau n'a aucun élément au clavier : l'anneau de focus ne s'y lirait pas (moins de 1,6:1).
 
@@ -80,8 +83,9 @@ Le bandeau n'a aucun élément au clavier : l'anneau de focus ne s'y lirait pas 
 Elles sont toujours en sarcelle : la couleur par client ne vaut que pour la connexion. Aucune page n'est réécrite.
 
 À vérifier à chaque montée de Keycloak, car rien ne garantit ces noms : les classes `kc-dropdown-panel*`,
-`keycloak__dashboard_icon`, `keycloak_help-header-switch`, `keycloak__authentication__*_node` et `react-flow__*`, les
-variables de l'éditeur de code (`w-tc-editor`) et la structure des onglets.
+`keycloak__dashboard_icon`, `keycloak_help-header-switch` (Keycloak y peint la pastille de la couleur de l'icône),
+`keycloak__authentication__*_node` et `react-flow__*`, les variables de l'éditeur de code (`w-tc-editor`) et la
+structure des onglets.
 
 ## Emails
 
@@ -100,8 +104,8 @@ Le gabarit et son fonctionnement sont dans [`shared`](../shared/README.md). Les 
 
 ## Contrastes
 
-Calculés sur les valeurs du design system 1.3.0, dont les couleurs sont celles de la 1.2.0. Lien, bouton et éléments
-actifs y sont en sarcelle ; les autres couleurs sont dans le tableau par client.
+Calculés sur les valeurs du design system 1.5.0. Lien, bouton et éléments actifs y sont en sarcelle ; les autres
+couleurs sont dans le tableau par client.
 
 | Où                                      | Clair   | Sombre  | Minimum |
 | --------------------------------------- | ------- | ------- | ------- |
@@ -126,38 +130,42 @@ actifs y sont en sarcelle ; les autres couleurs sont dans le tableau par client.
 | Description d'une méthode, à l'appui    | 6,29:1  | 6,22:1  | 4,5:1   |
 | Application d'authentification choisie  | 6,92:1  | 8,81:1  | 4,5:1   |
 | Bordure d'une application non choisie   | 3,66:1  | 7,43:1  | 3:1     |
+| Bordure d'une méthode de connexion      | 3,29:1  | 3,33:1  | 3:1     |
+| Bordure d'une méthode, au survol        | 3,17:1  | 3,52:1  | 3:1     |
 
 Consoles :
 
-| Où                                                        | Clair   | Sombre  | Minimum |
-| --------------------------------------------------------- | ------- | ------- | ------- |
-| Barre du haut : texte, logo, anneau de focus              | 6,92:1  | 8,81:1  | 4,5:1   |
-| Menu utilisateur, au survol et à l'appui                  | 4,92:1  | 6,43:1  | 4,5:1   |
-| Menu latéral                                              | 15,10:1 | 14,13:1 | 4,5:1   |
-| Menu latéral, au survol et à l'appui                      | 14,25:1 | 10,99:1 | 4,5:1   |
-| Page courante : texte et trait                            | 5,97:1  | 6,21:1  | 4,5:1   |
-| Anneau de focus dans le menu latéral                      | 5,17:1  | 8,47:1  | 3:1     |
-| Anneau de focus sur la page courante                      | 4,88:1  | 6,59:1  | 3:1     |
-| Bouton de suppression                                     | 8,15:1  | 7,63:1  | 4,5:1   |
-| Bouton de suppression au survol                           | 9,77:1  | 8,04:1  | 4,5:1   |
-| Bouton de suppression à l'appui                           | 7,23:1  | 5,07:1  | 4,5:1   |
-| Texte d'une fenêtre                                       | 16,52:1 | 15,59:1 | 4,5:1   |
-| Étiquette bleue                                           | 5,97:1  | 6,21:1  | 4,5:1   |
-| Étiquette verte                                           | 7,92:1  | 8,15:1  | 4,5:1   |
-| Bordure d'un menu à choix                                 | 3,66:1  | 7,43:1  | 3:1     |
-| Étiquette neutre                                          | 15,10:1 | 14,13:1 | 4,5:1   |
-| Étiquette orange                                          | 7,68:1  | 9,46:1  | 4,5:1   |
-| Étiquette rouge                                           | 8,86:1  | 7,25:1  | 4,5:1   |
-| Onglet courant                                            | 6,92:1  | 8,81:1  | 4,5:1   |
-| Onglet survolé                                            | 15,10:1 | 14,13:1 | 4,5:1   |
-| Titre de groupe du menu latéral                           | 6,67:1  | 8,00:1  | 4,5:1   |
-| Bandeau d'avertissement                                   | 5,93:1  | 10,86:1 | 4,5:1   |
-| Contour d'un interrupteur arrêté, d'un champ de recherche | 3,66:1  | 7,43:1  | 3:1     |
-| Interrupteur en marche, et son rond                       | 6,92:1  | 8,81:1  | 3:1     |
-| Schéma d'un flux : texte d'une étape                      | 16,52:1 | 15,59:1 | 4,5:1   |
-| Schéma d'un flux : bordure d'une étape                    | 3,66:1  | 7,43:1  | 3:1     |
-| Schéma d'un flux : anneau de focus                        | 5,66:1  | 9,34:1  | 3:1     |
-| Anneau de focus de l'éditeur de code                      | 5,17:1  | 8,47:1  | 3:1     |
+| Où                                           | Clair   | Sombre  | Minimum |
+| -------------------------------------------- | ------- | ------- | ------- |
+| Barre du haut : texte, logo, anneau de focus | 6,92:1  | 8,81:1  | 4,5:1   |
+| Menu utilisateur, au survol et à l'appui     | 4,92:1  | 6,43:1  | 4,5:1   |
+| Menu latéral                                 | 15,10:1 | 14,13:1 | 4,5:1   |
+| Menu latéral, au survol et à l'appui         | 14,25:1 | 10,99:1 | 4,5:1   |
+| Page courante : texte et trait               | 5,97:1  | 6,21:1  | 4,5:1   |
+| Anneau de focus dans le menu latéral         | 5,17:1  | 8,47:1  | 3:1     |
+| Anneau de focus sur la page courante         | 4,88:1  | 6,59:1  | 3:1     |
+| Bouton de suppression                        | 8,15:1  | 7,63:1  | 4,5:1   |
+| Bouton de suppression au survol              | 9,77:1  | 8,04:1  | 4,5:1   |
+| Bouton de suppression à l'appui              | 7,23:1  | 5,07:1  | 4,5:1   |
+| Texte d'une fenêtre                          | 16,52:1 | 15,59:1 | 4,5:1   |
+| Étiquette bleue                              | 5,97:1  | 6,21:1  | 4,5:1   |
+| Étiquette verte                              | 7,92:1  | 8,15:1  | 4,5:1   |
+| Bordure d'un menu à choix                    | 3,66:1  | 7,43:1  | 3:1     |
+| Étiquette neutre                             | 15,10:1 | 14,13:1 | 4,5:1   |
+| Étiquette orange                             | 7,68:1  | 9,46:1  | 4,5:1   |
+| Étiquette rouge                              | 8,86:1  | 7,25:1  | 4,5:1   |
+| Onglet courant                               | 6,92:1  | 8,81:1  | 4,5:1   |
+| Onglet survolé                               | 15,10:1 | 14,13:1 | 4,5:1   |
+| Titre de groupe du menu latéral              | 6,67:1  | 8,00:1  | 4,5:1   |
+| Bandeau d'avertissement                      | 5,93:1  | 10,86:1 | 4,5:1   |
+| Contour d'un champ de recherche              | 3,66:1  | 7,43:1  | 3:1     |
+| Interrupteur arrêté, et son rond             | 3,66:1  | 7,43:1  | 3:1     |
+| Interrupteur arrêté, sur un panneau          | 3,35:1  | 6,73:1  | 3:1     |
+| Interrupteur en marche, et son rond          | 6,92:1  | 8,81:1  | 3:1     |
+| Schéma d'un flux : texte d'une étape         | 16,52:1 | 15,59:1 | 4,5:1   |
+| Schéma d'un flux : bordure d'une étape       | 3,66:1  | 7,43:1  | 3:1     |
+| Schéma d'un flux : anneau de focus           | 5,66:1  | 9,34:1  | 3:1     |
+| Anneau de focus de l'éditeur de code         | 5,17:1  | 8,47:1  | 3:1     |
 
 Emails :
 
@@ -174,8 +182,6 @@ L'anneau de focus du bouton principal est détaché du bouton (`--focus-ring-off
 
 | Valeur                          | Usage                                                                                            |
 | ------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `22.5rem`                       | Largeur de la colonne du formulaire, la même que dans le thème `sgdf`                            |
-| `32px`                          | Taille du logo des emails, entre les 20 px et les 80 px que permet le design system              |
 | `'Segoe UI', Arial, sans-serif` | Polices des emails quand Inter est absente                                                       |
 | `900`                           | Graisse de Font Awesome, police d'icônes de Keycloak, pour l'icône d'erreur                      |
 | `15%`                           | Part du texte mêlée au fond du menu utilisateur, au survol et à l'appui, recopiée d'`ads-navbar` |
